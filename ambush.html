@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>The Ambush</title>
+<style>
+/* VOICE: tense, cockpit. IDEA: a fighter canopy over a burning spaceport, War Thunder style aiming.
+   PICTURE: the live 3D view. COLOUR: dusk navy sky, ember ground, Thal green enemies, Vorrani gold HUD.
+   TYPE: monospace. LAYOUT: full-screen view, crisp HUD overlay, cards over it. */
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#050812;color:#e6e8f0;font:16px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#v{image-rendering:pixelated;image-rendering:crisp-edges}
+.card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,440px);max-height:92vh;overflow:auto;background:#0f1730f2;border:3px solid #3d5185;padding:16px 16px 12px;z-index:5}
+.card h2{margin:0 0 8px;font-size:20px;color:#ffcf5a}.card p{margin:0 0 10px}.card .ph{color:#8d98b8;font-size:12px}
+.card button{display:block;width:100%;min-height:44px;margin:8px 0 0;background:#24325e;color:#e6e8f0;border:3px solid #4f66a8;font:inherit;text-align:left;padding:8px 10px;cursor:pointer}
+.card button small{display:block;color:#9fd0c0;font-size:13px}.card button.bad small{color:#ff9a5c}.card button:focus-visible{outline:3px solid #ffcf5a}
+.card .row{display:flex;gap:8px}.card .row button{flex:1;text-align:center}
+.who{color:#e8c468}.mor{color:#7fe0a8}
+#fire{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 18px);width:86px;height:86px;border-radius:50%;background:#a01a2cdd;border:4px solid #ff6b5e;color:#fff;font:700 15px ui-monospace,monospace;z-index:3}
+#tip{position:fixed;left:10px;right:110px;bottom:calc(env(safe-area-inset-bottom) + 6px);font-size:11px;color:#aab4d4;z-index:3;pointer-events:none}
+.hide{display:none!important}
+</style></head><body>
+<canvas id="v"></canvas><canvas id="o"></canvas>
+<button id="fire" class="hide" aria-label="Fire">FIRE</button><div id="tip" class="hide"></div>
+<div id="ui"></div>
+<div id="admgate" style="position:fixed;inset:0;z-index:99;background:#050812;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center"><div><h2 style="color:#ffcf5a;margin:0 0 10px">The Ambush</h2><p id="admmsg">Checking admin sign-in...</p><p><a href="/" style="color:#9fd0c0">Back to the game</a></p></div></div>
+<script>
+// Admin only: the game's Admin menu passes the sign-in here; the server must accept the password before the prototype shows.
+(async()=>{const m=document.getElementById('admmsg'),deny=t=>{m.textContent=t||'Admin only. Sign in on the Admin screen in the game, then open The Ambush from there.'};
+ let a=null;try{a=JSON.parse(sessionStorage.getItem('ss2_adm')||'null')}catch(e){}
+ if(!a||!a.pass)return deny();
+ try{const r=await fetch('/api/systems',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({id:a.id,op:'admin',pass:a.pass,act:'list'})});const j=await r.json();
+  if(j&&j.ok!==false){document.getElementById('admgate').remove();return}deny(j&&j.msg?j.msg+' Admin only.':'')}catch(e){deny('No connection to the server. Admin only.')}})();
+</script>
+<script>
+{
+// =================== setup ===================
+const V=document.getElementById('v'),O=document.getElementById('o'),g=V.getContext('2d'),o=O.getContext('2d'),ui=document.getElementById('ui'),Q=new URLSearchParams(location.search),BOT=Q.has('bot');
+const $=id=>document.getElementById(id);
+let W,H,LW,LH,SC,F,CY;
+function fit(){W=innerWidth;H=innerHeight;LW=Math.round(clamp(W/1.6,240,340));SC=W/LW;LH=Math.round(H/SC);V.width=LW;V.height=LH;const d=Math.min(2,devicePixelRatio||1);O.width=W*d;O.height=H*d;o.setTransform(d,0,0,d,0,0);F=LW*1.2;CY=LH*.44}
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,TAU=Math.PI*2,lerp=(a,b,t)=>a+(b-a)*t;
+addEventListener('resize',fit);fit();
+const v3=(x,y,z)=>({x,y,z}),add=(a,b)=>v3(a.x+b.x,a.y+b.y,a.z+b.z),sub=(a,b)=>v3(a.x-b.x,a.y-b.y,a.z-b.z),mul=(a,s)=>v3(a.x*s,a.y*s,a.z*s),dot=(a,b)=>a.x*b.x+a.y*b.y+a.z*b.z,
+ len=a=>Math.hypot(a.x,a.y,a.z),nrm=a=>{const l=len(a)||1;return mul(a,1/l)},crs=(a,b)=>v3(a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x),UP=v3(0,1,0);
+const fwdOf=(yaw,pit)=>v3(Math.cos(pit)*Math.sin(yaw),Math.sin(pit),Math.cos(pit)*Math.cos(yaw));
+function basis(f){const r=nrm(crs(UP,f)),u=crs(f,r);return {f,r,u}}
+const wrapA=a=>((a+Math.PI*3)%TAU)-Math.PI;
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+// colours
+const SUN=nrm(v3(-.55,.42,.72)),FOG=[122,62,52],SKY=[[8,10,26],[14,18,42],[26,26,62],[52,36,78],[98,52,82],[150,74,70],[196,104,70],[232,150,90]];
+const rgb=c=>`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`,mix=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];
+// =================== meshes ===================
+// part tags: 'eng','lw','rw','tail','cab','body'
+function hull(z0,z1,w0,h0,w1,h1,y=0){const v=[[-w0,y-h0,z0],[w0,y-h0,z0],[w0,y+h0,z0],[-w0,y+h0,z0],[-w1,y-h1,z1],[w1,y-h1,z1],[w1,y+h1,z1],[-w1,y+h1,z1]];
+ return [[0,1,2],[0,2,3],[4,6,5],[4,7,6],[0,4,5],[0,5,1],[3,2,6],[3,6,7],[0,3,7],[0,7,4],[1,5,6],[1,6,2]].map(t=>t.map(i=>v[i]))}
+function plate(pts,y,th){const top=pts.map(([x,z])=>[x,y+th,z]),bot=pts.map(([x,z])=>[x,y-th,z]),T=[];for(let i=1;i<pts.length-1;i++){T.push([top[0],top[i],top[i+1]]);T.push([bot[0],bot[i+1],bot[i]])}
+ for(let i=0;i<pts.length;i++){const j=(i+1)%pts.length;T.push([top[i],bot[i],bot[j]]);T.push([top[i],bot[j],top[j]])}return T}
+function fin(pts,x,th){return plate(pts.map(([y,z])=>[y,z]),0,th).map(t=>t.map(([a,b,c])=>[x+b*0,a,c]).map((p,k)=>p))}
+function vplate(pts,x,th){const T=[],a=pts.map(([y,z])=>[x-th,y,z]),b=pts.map(([y,z])=>[x+th,y,z]);for(let i=1;i<pts.length-1;i++){T.push([a[0],a[i],a[i+1]]);T.push([b[0],b[i+1],b[i]])}for(let i=0;i<pts.length;i++){const j=(i+1)%pts.length;T.push([a[i],b[i],b[j]]);T.push([a[i],b[j],a[j]])}return T}
+const P_=(part,col,tris)=>tris.map(t=>({part,col,t}));
+// Thal fighter (Mor, wingman): long dart, swept wings, twin fins, glowing engine block
+const THAL=[...P_('body',[150,170,160],hull(4.6,-2.2,.18,.2,.75,.55)),...P_('cab',[60,110,120],hull(2.6,.2,.12,.25,.38,.35,.42)),
+ ...P_('lw',[120,200,150],plate([[-.6,1.6],[-4.6,-1.8],[-4.4,-2.5],[-.7,-1.6]],-.1,.07)),...P_('rw',[120,200,150],plate([[.6,1.6],[.7,-1.6],[4.4,-2.5],[4.6,-1.8]],-.1,.07)),
+ ...P_('tail',[110,180,140],vplate([[.4,-1.2],[2.1,-2.6],[2.1,-3.1],[.4,-2.4]],-.55,.06)),...P_('tail',[110,180,140],vplate([[.4,-1.2],[2.1,-2.6],[2.1,-3.1],[.4,-2.4]],.55,.06)),
+ ...P_('eng',[70,90,90],hull(-1.6,-3,.62,.48,.55,.42))];
+// Vorrani fighter (Dreth): forward-swept wings, gold carapace
+const VOR=[...P_('body',[200,160,80],hull(3.8,-2.4,.2,.22,.7,.6)),...P_('cab',[90,60,30],hull(2.2,.4,.12,.2,.35,.32,.45)),
+ ...P_('lw',[230,190,100],plate([[-.6,-1.2],[-4.2,.9],[-4.3,.3],[-.7,-2]],0,.07)),...P_('rw',[230,190,100],plate([[.6,-1.2],[.7,-2],[4.3,.3],[4.2,.9]],0,.07)),
+ ...P_('tail',[210,170,90],vplate([[.4,-1.4],[1.8,-2.6],[1.8,-3],[.4,-2.3]],0,.06)),...P_('eng',[90,70,40],hull(-1.8,-3.1,.6,.5,.5,.45))];
+const BOXT=hull(1,-1,1,1,1,1);
+// =================== world ===================
+const STARS=[...Array(260)].map((_,i)=>{const a=rnd(i)*TAU,z=.08+rnd(i+999)*.92;return {d:v3(Math.cos(a)*Math.sqrt(1-z*z),z,Math.sin(a)*Math.sqrt(1-z*z)),b:rnd(i+77)}});
+const GIANT=nrm(v3(.75,.32,.58)),MOON=nrm(v3(-.35,.55,-.76));
+const HANGARS=[[-70,0,-20,14,8,18],[70,0,-30,16,9,14],[-62,0,40,10,6,12],[60,0,48,12,7,10],[0,0,-78,22,6,10],[-20,0,82,8,10,8]];
+const WRECKS=[[-28,6],[18,-14],[34,30],[-10,40],[6,-50],[-44,-34]];
+const TOWERS=[[-8,0,-8]];
+// =================== state ===================
+let S=null,run=false,last=0,mode='stick',tilt0=null,inv=1,held=false,stick=null;
+function card(h){ui.innerHTML=`<div class="card">${h}</div>`}
+function hud(on){for(const id of ['fire','tip'])$(id).classList.toggle('hide',!on)}
+function mods(){return {eng:{hp:100,w:.32},lw:{hp:100,w:.2},rw:{hp:100,w:.2},tail:{hp:100,w:.14},cab:{hp:100,w:.14}}}
+function newState(){return {t:40,phase:1,cin:-1,hull:100,yaw:0,pit:-.04,bank:0,ay:0,ap:-.04,inX:0,inY:0,pos:v3(0,70,-280),spd:46,heat:0,jam:0,
+ C:{pos:v3(10,45,140),yaw:Math.PI,pit:-.15,spd:41,mode:'strafe',mt:6},ph:0,
+ mor:{m:mods(),pos:v3(0,0,0),f:v3(0,0,1),cd:1,fire:0,trail:[]},wing:{hp:90,pos:v3(0,0,0),f:v3(0,0,1),cd:1.5,dead:0,trail:[]},
+ dreth:{pos:v3(-30,65,-240),f:v3(0,0,1),trail:[]},bul:[],eb:[],pt:[],cool:0,cut:-1,hitT:0,shake:0,msgs:[],muz:0,flash:0}}
+function dmgPct(){const m=S.mor.m;let d=0;for(const k in m)d+=(100-m[k].hp)*m[k].w;return Math.min(100,d)}
+// =================== screens (all text = PLACEHOLDER) ===================
+function intro(){hud(false);run=false;S=newState();render();
+ card(`<h2>Distress call: Feyra Port</h2><p>A neutral Federation world that sells you hulls and guns. Two unmarked ships in pirate paint are strafing its spaceport, flying so close they read as one.</p>
+ <p><span class="who">Dreth</span>: "That weave. I taught it to one cadet in my life. That's Mor."</p><p class="ph">Placeholder text: names and lines are yours to write.</p>
+ <button id="b1">Launch with Dreth<small>Phase 1: shoot down Mor's wingman while Mor duels Dreth. Phase 2: you and Dreth against Mor; only your guns count. Under 40% damage to Mor you lose (penalty, Dreth injured); 80%+ cripples him and gives you the choices.</small></button>
+ <button id="b2" class="bad">Stay out of it<small>Mor turns back and firebombs the garrison: the ships you were buying burn.</small></button>`);
+ $('b1').onclick=controls;$('b2').onclick=()=>result('refuse')}
+function controls(){let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
+ const canTilt=!framed&&typeof DeviceOrientationEvent!=='undefined'&&matchMedia('(pointer:coarse)').matches;
+ card(`<h2>Controls</h2><p>Like War Thunder: you move the <b>steering circle</b>, and your fighter turns to follow it. The small <b>cross</b> is where your guns point. Fire in bursts: the guns overheat.</p>
+ ${canTilt?`<p><b>Tilt:</b> hold the phone the way you like, then Calibrate. Tilt to swing the circle; hold a thumb anywhere to fire.</p>`:''}${framed?'<p class="ph">Tilt is blocked inside this preview. Open ambush.html on your own site to fly with tilt.</p>':''}
+ <p><b>Touch:</b> drag on the left to move the circle; hold FIRE. Keyboard: arrows + Space.</p>
+ ${canTilt?'<button id="ct">Calibrate tilt and launch</button>':''}<button id="cs">Use touch and launch</button>
+ <div class="row"><button id="iv">Pitch: ${inv>0?'normal':'inverted'}</button></div>`);
+ if($('ct'))$('ct').onclick=async()=>{try{if(DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')throw 0}mode='tilt'}catch(e){mode='stick'}start()};
+ $('cs').onclick=()=>{mode='stick';start()};$('iv').onclick=()=>{inv=-inv;controls()}}
+function start(){if(mode==='tilt'){let got=false;addEventListener('deviceorientation',()=>{got=true},{once:true});setTimeout(()=>{if(!got&&run&&mode==='tilt'){mode='stick';$('tip').textContent='No tilt signal: switched to touch. Drag left side · hold FIRE'}},1500)}
+ ui.innerHTML='';hud(true);S=newState();tilt0=null;$('tip').textContent=mode==='tilt'?'Tilt moves the circle · hold anywhere to fire':BOT?'':'Drag left side to move the circle · hold FIRE';
+ run=true;last=performance.now();requestAnimationFrame(loop)}
+// =================== input ===================
+addEventListener('deviceorientation',e=>{if(!run||mode!=='tilt'||e.gamma==null)return;const ang=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
+ let gx=e.gamma,by=e.beta;if(ang===90){gx=e.beta;by=-e.gamma}else if(ang===-90||ang===270){gx=-e.beta;by=e.gamma}
+ if(!tilt0)tilt0={g:gx,b:by};S.inX=clamp((gx-tilt0.g)/24,-1,1);S.inY=clamp((by-tilt0.b)/20,-1,1)*inv});
+O.addEventListener('pointerdown',e=>{if(!run)return;if(mode==='tilt'){held=true;return}if(e.clientX<W*.62)stick={id:e.pointerId,x:e.clientX,y:e.clientY};else held=true});
+addEventListener('pointermove',e=>{if(!run||!stick||e.pointerId!==stick.id)return;const dx=e.clientX-stick.x,dy=e.clientY-stick.y;stick.x=e.clientX;stick.y=e.clientY;
+ // mouse-aim: the finger drags the steering circle across the sky
+ S.ay+=dx*.0065;S.ap=clamp(S.ap-dy*.0065*inv,-1.2,1.2)});
+const up=e=>{if(stick&&e.pointerId===stick.id)stick=null;else held=false};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+$('fire').addEventListener('pointerdown',e=>{e.stopPropagation();held=true});$('fire').addEventListener('pointerup',()=>held=false);
+const K={};addEventListener('keydown',e=>{K[e.key]=1;if(e.key===' ')e.preventDefault()});addEventListener('keyup',e=>{K[e.key]=0});
+// =================== simulation ===================
+function loop(now){if(!run)return;const dt=Math.min(.04,(now-last)/1000);last=now;step(dt);if(run){render();requestAnimationFrame(loop)}}
+function steerTo(A,goal,dt,rate){const d=sub(goal,A.pos),ty=Math.atan2(d.x,d.z),tp=Math.atan2(d.y,Math.hypot(d.x,d.z));const dy=wrapA(ty-A.yaw);A.yaw+=clamp(dy,-rate*dt,rate*dt);A.pit+=clamp(tp-A.pit,-rate*.8*dt,rate*.8*dt);A.pit=clamp(A.pit,-.9,.9);return dy}
+function msg(t,c){if(t==='HIT'){if(S.ph-(S.lastHit||-9)<.7)return;S.lastHit=S.ph}S.msgs.unshift({t,c:c||'#ffffff',a:0});S.msgs=S.msgs.slice(0,4)}
+function puff(p,v,kind,life,size){if(S.pt.length<520)S.pt.push({p,v,k:kind,t:0,l:life,s:size})}
+const tgt=()=>S.phase===1?S.wing:S.mor;
+function step(dt){S.ph+=dt;
+ if(S.phase===2&&dmgPct()>=80&&S.cut<0){S.cut=0;held=false;S.mor.m.eng.fire=1;for(let i=0;i<16;i++)puff(S.mor.pos,v3((Math.random()-.5)*30,(Math.random()-.2)*24,(Math.random()-.5)*30),'deb',2.4,.5);msg('SEVERE DAMAGE','#ff6b5e')}
+ worldFx(dt);
+ if(S.cut>=0){S.cut+=dt;cutStep(dt);return}
+ if(S.cin>=0){S.cin+=dt;cinStep(dt);if(S.cin>=5.4)startPhase2();return}
+ S.t-=dt;S.cool-=dt;S.jam=Math.max(0,S.jam-dt);S.heat=Math.max(0,S.heat-dt*(S.jam?.5:.38));
+ // ---- input -> steering circle (instructor) ----
+ if(mode==='stick'&&!BOT){const kx=(K.ArrowRight?1:0)-(K.ArrowLeft?1:0),ky=(K.ArrowUp?1:0)-(K.ArrowDown?1:0);S.ay+=kx*1.4*dt;S.ap=clamp(S.ap+ky*1.1*dt,-1.2,1.2)}
+ if(mode==='tilt'&&!BOT){S.ay=S.yaw+S.inX*.75;S.ap=clamp(S.pit-S.inY*.6,-1.2,1.2)}
+ if(K[' '])held=true;
+ if(BOT)bot(dt);
+ fly(dt);const pf=fwdOf(S.yaw,S.pit);
+ // ---- guns: 2 cannons, overheat ----
+ const T=tgt();
+ if((held||(BOT&&S.botFire))&&S.cool<=0&&!S.jam){S.cool=.1;S.heat+=.072;S.muz=.06;S.shake=Math.min(1,S.shake+.25);const B=basis(pf);let dir=pf;
+  const tg=lead(T.pos,S.C,250),td=nrm(sub(tg,S.pos));if(dot(td,pf)>Math.cos(.06))dir=nrm(add(mul(pf,.45),mul(td,.55)));
+  for(const sd of [-1,1])S.bul.push({p:add(add(S.pos,mul(B.r,sd*1.6)),mul(B.u,-.9)),v:add(mul(dir,250),mul(pf,S.spd)),t:0});
+  if(S.heat>=1){S.jam=2.2;S.heat=1;msg('GUNS OVERHEATED','#ff9a5c')}}
+ S.muz=Math.max(0,S.muz-dt);S.shake=Math.max(0,S.shake-dt*3);
+ // ---- the enemy you fight: C drives the wingman (phase 1) or Mor (phase 2) ----
+ const C=S.C,live=S.phase===2||(S.wing.hp>0&&!S.wesc);
+ if(live){C.mt-=dt;const dP=len(sub(S.pos,C.pos));
+  if(C.mt<=0){C.mode=C.mode==='strafe'?'attack':C.mode==='attack'?'evade':'strafe';C.mt=C.mode==='strafe'?7:C.mode==='attack'?6:4}
+  if(dP<22&&C.mode!=='evade'){C.mode='evade';C.mt=2.5}if(dP<26)C.pos=add(C.pos,mul(nrm(sub(C.pos,S.pos)),(26-dP)*Math.min(1,dt*6)));
+  if(dot(nrm(sub(C.pos,S.pos)),pf)>.85&&dP<150&&C.mode!=='evade'&&Math.random()<dt*.5){C.mode='evade';C.mt=3.5}
+  const goal=C.mode==='strafe'?v3(0,22,0):C.mode==='attack'?add(S.pos,mul(pf,-30)):add(C.pos,v3(Math.sin(S.ph*.7)*200,40+Math.sin(S.ph)*30,Math.cos(S.ph*.7)*200));
+  const m=S.mor.m,hurt=S.phase===2,turnK=hurt?.55+.45*Math.min(m.lw.hp,m.rw.hp,m.tail.hp+30)/100:1,spdK=hurt?.7+.3*m.eng.hp/100:1;
+  const cdy=steerTo(C,goal,dt,(C.mode==='evade'?1.25:1)*turnK);if(C.mode==='strafe'&&len(sub(C.pos,v3(0,22,0)))<40){C.mode='attack';C.mt=6}
+  C.pos=add(C.pos,mul(fwdOf(C.yaw,C.pit),C.spd*spdK*dt));C.pos.y=clamp(C.pos.y,12,240);C.bank=lerp(C.bank||0,-cdy*.9,Math.min(1,dt*3))}
+ const cf=fwdOf(C.yaw,C.pit),CB=basis(cf),D=S.dreth;
+ if(S.phase===1){
+  if(S.wing.hp>0&&!S.wesc){S.wing.pos=C.pos;S.wing.f=cf;S.wing.bank=C.bank}
+  // far off, Mor and Dreth duel: two specks circling, trading tracers
+  const far=v3(380*Math.cos(S.ph*.2),95+15*Math.sin(S.ph*.8),380*Math.sin(S.ph*.2)+260),a=S.ph*1.3;
+  S.mor.pos=add(far,v3(Math.cos(a)*45,Math.sin(a*1.4)*12,Math.sin(a)*45));S.mor.f=nrm(v3(-Math.sin(a),.1*Math.cos(a*1.4),Math.cos(a)));S.mor.bank=-.7;
+  D.pos=add(far,v3(Math.cos(a-.6)*45,Math.sin((a-.6)*1.4)*12,Math.sin(a-.6)*45));D.f=nrm(v3(-Math.sin(a-.6),.1*Math.cos((a-.6)*1.4),Math.cos(a-.6)));D.bank=-.7;
+  if(Math.random()<dt*2.2){const[fr,to]=Math.random()<.5?[D,S.mor]:[S.mor,D];S.eb.push({p:fr.pos,v:mul(nrm(sub(add(to.pos,v3((Math.random()-.5)*8,(Math.random()-.5)*8,0)),fr.pos)),150),t:0,fake:1,d:fr===D})}}
+ else{S.mor.pos=C.pos;S.mor.f=cf;S.mor.bank=C.bank;
+  // Dreth chases Mor with you; his shots never count (only yours do)
+  const dg=add(C.pos,add(mul(cf,-40),mul(CB.r,16))),dd=nrm(sub(dg,D.pos));D.f=nrm(add(mul(D.f,.94),mul(dd,.06)));D.pos=add(D.pos,mul(D.f,47*dt));D.bank=-dot(dd,basis(D.f).r)*1.2;
+  if(Math.random()<dt*1.6&&len(sub(D.pos,S.mor.pos))<160)S.eb.push({p:D.pos,v:mul(nrm(sub(add(S.mor.pos,v3((Math.random()-.5)*10,(Math.random()-.5)*10,0)),D.pos)),150),t:0,fake:1,d:1})}
+ if(S.wing.dead&&!S.wing.gone){S.wing.vy-=20*dt;S.wing.pos=add(S.wing.pos,add(mul(S.wing.f,30*dt),v3(0,S.wing.vy*dt,0)));S.wing.bank=(S.wing.bank||0)+dt*3;if(Math.random()<dt*30)puff(S.wing.pos,v3(0,2,0),'smoke',2.2,2);if(S.wing.pos.y<0)S.wing.gone=1}
+ // ---- enemy fire: only the one you fight, only when its nose points at you ----
+ if(live){T.cd=(T.cd||1)-dt;const to=sub(S.pos,T.pos),dl=len(to);if(T.cd<=0&&dl<170&&dot(nrm(to),T.f)>Math.cos(.22)){T.cd=S.phase===2?.55:.7;S.eb.push({p:T.pos,v:add(mul(nrm(add(to,mul(pf,S.spd*dl/150))),150),v3((Math.random()-.5)*6,(Math.random()-.5)*6,0)),t:0})}}
+ // ---- your bullets hit only the current target ----
+ for(const b of S.bul){const a0=b.p;b.p=add(b.p,mul(b.v,dt));b.t+=dt;if(b.dead||!live)continue;
+  if(S.phase===2){const hp=closest(S.mor.pos,a0,b.p);if(len(sub(hp,S.mor.pos))<4.8){b.dead=1;hitMor(hp)}}
+  else if(segD(S.wing.pos,a0,b.p)<4.4){b.dead=1;S.wing.hp=Math.max(0,S.wing.hp-2.6*(+Q.get('dmg')||1));spark(S.wing.pos);if(Math.random()<.2)msg('HIT','#ffffff');
+   if(S.wing.hp===0){S.wing.dead=1;S.wing.vy=0;msg('WINGMAN DOWN: THE HARMONY BREAKS','#ffcf5a');for(let i=0;i<14;i++)puff(S.wing.pos,v3((Math.random()-.5)*20,(Math.random()-.5)*20,(Math.random()-.5)*20),'fire',.8,1.5)}}}
+ S.bul=S.bul.filter(b=>!b.dead&&b.t<1.1);
+ for(const b of S.eb){b.t+=dt;if(b.t<0)continue;const a0=b.p;b.p=add(b.p,mul(b.v,dt));if(!b.fake&&!b.dead&&segD(S.pos,a0,b.p)<3.2){b.dead=1;S.hull=Math.max(0,S.hull-6);S.hitT=.35;S.shake=1}}
+ S.eb=S.eb.filter(b=>!b.dead&&b.t<1.6);S.hitT=Math.max(0,S.hitT-dt);
+ if(S.hull<=0)return end('lost');
+ if(S.phase===1){if(!S.p1end&&S.wing.hp<=0)S.p1end=1.6;if(!S.p1end&&S.t<=0){S.wesc=1;S.p1end=1.4;msg('THE WINGMAN BREAKS OFF AND RUNS','#9aa6c0')}
+  if(S.p1end){S.p1end-=dt;if(S.wesc){S.wing.pos=add(S.wing.pos,mul(S.wing.f,90*dt))}if(S.p1end<=0){if(S.wesc)S.wing.gone=1;startCine()}}}
+ else if(S.t<=0)end('time')}
+function fly(dt){const dyA=wrapA(S.ay-S.yaw);if(Math.abs(dyA)>1.1)S.ay=S.yaw+Math.sign(dyA)*1.1;S.ap=clamp(S.ap,S.pit-.9,S.pit+.9);
+ const yr=clamp(wrapA(S.ay-S.yaw)*2.6,-1.6,1.6),pr=clamp((S.ap-S.pit)*2.6,-1.2,1.2);
+ S.yaw+=yr*dt;S.pit=clamp(S.pit+pr*dt,-1.15,1.15);S.bank+=(-yr*.42-S.bank)*Math.min(1,dt*4);
+ if(S.pos.y<16){S.pit=Math.max(S.pit,.2);S.ap=Math.max(S.ap,.2)}if(S.pos.y>280){S.pit=Math.min(S.pit,-.1);S.ap=Math.min(S.ap,-.1)}
+ S.pos=add(S.pos,mul(fwdOf(S.yaw,S.pit),S.spd*dt))}
+// ---- cutscene between the phases (your lore): Mor gets on Dreth's tail, hesitates, fires a moment too late ----
+function startCine(){S.cin=0;held=false;S.bul=[];S.eb=S.eb.filter(b=>b.fake&&false);S.ay=S.yaw;S.ap=S.pit=clamp(S.pit,-.2,.2);msg('','#fff')}
+function cinStep(dt){const e=S.cin;S.ay=S.yaw;S.ap=S.pit;fly(dt);S.bank*=.9;const pf=fwdOf(S.yaw,S.pit),B=basis(pf),D=S.dreth;
+ const dp=add(add(add(S.pos,mul(pf,105)),mul(B.r,16)),mul(B.u,8));
+ D.pos=e<3?dp:add(D.pos,mul(add(B.u,mul(B.r,.7)),55*dt));D.f=pf;D.bank=e<3?.1*Math.sin(e*3):-1.2;
+ S.mor.pos=add(add(S.pos,mul(pf,68+Math.min(e,1)*0)),add(mul(B.r,6),mul(B.u,3)));S.mor.f=nrm(sub(D.pos,S.mor.pos));S.mor.bank=0;
+ if(e>3.15&&!S.evShot){S.evShot=1;for(let i=0;i<4;i++)S.eb.push({p:S.mor.pos,v:mul(nrm(sub(add(dp,mul(B.u,-5-i*2)),S.mor.pos)),160),t:-i*.07,fake:1})}
+ for(const b of S.eb){b.t+=dt;if(b.t>=0)b.p=add(b.p,mul(b.v,dt))}S.eb=S.eb.filter(b=>b.t<1.6)}
+function startPhase2(){S.cin=-1;S.phase=2;S.t=35;const C=S.C;C.pos=S.mor.pos;C.yaw=S.yaw+.5;C.pit=.05;C.mode='evade';C.mt=3;C.bank=0;S.mor.cd=1.2;msg('PHASE 2: MOR','#7fe0a8');msg('Only your guns can hurt him','#9aa6c0')}
+function hitMor(hp){const E=S.mor,B=basis(E.f),d=sub(hp,E.pos),x=dot(d,B.r)/1.6,y=dot(d,B.u)/1.6,z=dot(d,B.f)/1.6;
+ const part=z<-1.5?(y>.5?'tail':'eng'):x<-1.2?'lw':x>1.2?'rw':z>1?'cab':['eng','lw','rw','cab'][Math.random()*4|0];
+ const mm=E.m[part],before=mm.hp,k=+Q.get('dmg')||1;mm.hp=Math.max(0,mm.hp-(part==='eng'?9:part==='cab'?8:8.5)*k);spark(hp);
+ const nm={eng:'ENGINE',lw:'LEFT WING',rw:'RIGHT WING',tail:'TAIL',cab:'COCKPIT'}[part];
+ if(before>=50&&mm.hp<50)msg('CRITICAL HIT: '+nm,'#ff9a5c');else if(Math.random()<.18)msg('HIT','#ffffff');
+ if(part==='eng'&&!E.m.eng.fire&&mm.hp<40&&Math.random()<.25){E.m.eng.fire=1;msg('SET AFIRE!','#ff6b5e')}
+ if(dmgPct()>=60&&!S.sev){S.sev=1;msg('SEVERE DAMAGE','#ff6b5e')}}
+function spark(p){for(let i=0;i<5;i++)puff(p,v3((Math.random()-.5)*26,(Math.random()-.5)*26,(Math.random()-.5)*26),'spark',.25,.25)}
+function worldFx(dt){const E=S.mor;
+ // fire on the engine burns on (it keeps doing damage), smoke when hurt
+ if(E.m.eng.fire){E.m.eng.hp=Math.max(0,E.m.eng.hp-dt*2.2);if(Math.random()<dt*40)puff(add(E.pos,mul(E.f,-3)),v3(0,1,0),Math.random()<.5?'fire':'smoke',Math.random()<.5?.35:1.8,1.4)}
+ else if(E.m.eng.hp<65&&Math.random()<dt*(E.m.eng.hp<40?22:10))puff(add(E.pos,mul(E.f,-3)),v3(0,1,0),'smoke',1.6,1.1);
+ for(const w of ['lw','rw'])if(E.m[w].hp<45&&Math.random()<dt*8)puff(add(E.pos,mul(basis(E.f).r,(w==='lw'?-3:3))),v3(0,1,0),'smoke',1.2,.8);
+ // the spaceport keeps burning
+ for(let i=0;i<WRECKS.length;i++)if(Math.random()<dt*7){const [x,z]=WRECKS[i];puff(v3(x+(Math.random()-.5)*4,1,z+(Math.random()-.5)*4),v3((Math.random()-.5)*2,9+Math.random()*5,(Math.random()-.5)*2),Math.random()<.35?'fire':'smoke',Math.random()<.35?.7:4.2,Math.random()<.35?2.2:4)}
+ for(const p of S.pt){p.t+=dt;p.p=add(p.p,mul(p.v,dt));if(p.k==='deb')p.v.y-=14*dt;if(p.k==='smoke')p.v=mul(p.v,.985)}S.pt=S.pt.filter(p=>p.t<p.l);
+ for(const [E2,key] of [[S.mor,'mor'],[S.wing,'wing'],[S.dreth,'dreth']]){const B=basis(E2.f);E2.trail.push([add(E2.pos,mul(B.r,-4.4*1.6)),add(E2.pos,mul(B.r,4.4*1.6))]);if(E2.trail.length>14)E2.trail.shift()}
+ S.msgs.forEach(m=>m.a+=dt);S.msgs=S.msgs.filter(m=>m.a<2.2)}
+function cutStep(dt){const e=S.cut,pf=fwdOf(S.yaw,S.pit),B=basis(pf);S.bank*=.9;S.pos=add(S.pos,mul(pf,S.spd*.6*dt));
+ const tgt=add(add(S.pos,mul(pf,55+e*10)),add(mul(B.r,Math.sin(e*3)*4),mul(B.u,2+Math.sin(e*2.3)*2)));S.mor.pos=add(S.mor.pos,mul(sub(tgt,S.mor.pos),Math.min(1,dt*2.5)));
+ const w=e*4.2;S.mor.f=nrm(add(pf,add(mul(B.r,Math.sin(w)*.35),mul(B.u,Math.cos(w*1.3)*.25))));S.mor.bank=Math.sin(w*1.7)*.9;S.mor.m.lw.hp=Math.min(S.mor.m.lw.hp,15);
+ if(Math.random()<dt*5)puff(add(S.mor.pos,v3((Math.random()-.5)*4,(Math.random()-.5)*4,(Math.random()-.5)*4)),v3(0,0,0),'fire',.6,2.2);
+ if(S.wing.hp>0){S.wing.pos=add(S.mor.pos,add(mul(B.r,-10),mul(B.u,-3)));S.wing.f=pf}
+ S.dreth.pos=add(add(S.pos,mul(pf,30)),add(mul(B.r,-16),mul(B.u,-5)));S.dreth.f=pf;S.dreth.bank=0;
+ if(e>3.2&&!S.jumped){S.jumped=1;S.jf=1}if(S.jf)S.jf=Math.max(0,S.jf-dt*1.4);
+ if(e>4.4)end('crippled')}
+function closest(p,a,b){const ab=sub(b,a),t=clamp(dot(sub(p,a),ab)/(dot(ab,ab)||1),0,1);return add(a,mul(ab,t))}
+function segD(p,a,b){return len(sub(p,closest(p,a,b)))}
+function lead(p,C,bs){const d=len(sub(p,S.pos)),t=d/bs;return add(p,mul(fwdOf(C.yaw,C.pit),C.spd*t))}
+function bot(dt){const tg=lead(tgt().pos,S.C,250),d=sub(tg,S.pos);S.ay=Math.atan2(d.x,d.z);S.ap=Math.atan2(d.y,Math.hypot(d.x,d.z));
+ S.botFire=dot(nrm(d),fwdOf(S.yaw,S.pit))>Math.cos(.08)&&len(d)<230&&S.heat<.85}
+// =================== rendering ===================
+let CAM;
+function cam(){const f=fwdOf(S.yaw,S.pit),B=basis(f),sh=S.shake*.006,bk=S.bank+(Math.random()-.5)*sh,cb=Math.cos(bk),sb=Math.sin(bk),jx=(Math.random()-.5)*S.shake*1.2,jy=(Math.random()-.5)*S.shake*1.2;
+ return CAM={B,cb,sb,toC(w,dir){const d=dir?w:sub(w,S.pos);const x=dot(d,B.r),y=dot(d,B.u);return [x*cb-y*sb,x*sb+y*cb,dot(d,B.f)]},
+  pc(c){if(c[2]<.6)return null;return [LW/2+c[0]/c[2]*F+jx,CY-c[1]/c[2]*F+jy,c[2]]},proj(w,dir){return this.pc(this.toC(w,dir))}}}
+function fogc(col,z){return mix(col,FOG,clamp((z-60)/1500,0,1)*.85)}
+function clipPoly(cs){const out=[],N=.6;for(let i=0;i<cs.length;i++){const a=cs[i],b=cs[(i+1)%cs.length];if(a[2]>=N)out.push(a);if((a[2]>=N)!==(b[2]>=N)){const t=(N-a[2])/(b[2]-a[2]);out.push([lerp(a[0],b[0],t),lerp(a[1],b[1],t),N])}}return out}
+function polyW(ws,col,dir){const cs=clipPoly(ws.map(w=>CAM.toC(w,dir)));if(cs.length<3)return;g.fillStyle=col;g.beginPath();cs.forEach((c,i)=>{const p=CAM.pc(c);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.fill()}
+function render(){if(!S)return;const c=cam();g.imageSmoothingEnabled=false;
+ // ---- sky: stepped dusk bands parallel to the horizon ----
+ const fh=nrm(v3(c.B.f.x,0,c.B.f.z)),rh=nrm(crs(UP,fh));g.fillStyle=rgb(SKY[7]);g.fillRect(0,0,LW,LH);
+ const band=el=>{const d=add(mul(fh,Math.cos(el)),mul(UP,Math.sin(el)));const a=c.proj(add(mul(d,1),mul(rh,-3)),1),b=c.proj(add(mul(d,1),mul(rh,3)),1);return a&&b?[a,b]:null};
+ const EL=[1.2,.7,.42,.26,.16,.09,.045,.012];
+ for(let i=EL.length-1;i>=0;i--){const ln=band(EL[i]);if(!ln)continue;halfPlane(ln[0],ln[1],rgb(SKY[i+0]),false)}
+ // stars, nebula, gas giant, moon, sun glow
+ for(const s of STARS){const p=c.proj(s.d,1);if(p&&p[0]>=0&&p[0]<LW&&p[1]>=0&&p[1]<LH){const k=s.d.y;g.fillStyle=s.b>.85?'#ffffff':s.b>.5?'#9aa6c8':'#4a5680';g.globalAlpha=clamp(k*3,0,1);g.fillRect(p[0]|0,p[1]|0,s.b>.93?2:1,1)}}g.globalAlpha=1;
+ const gp=c.proj(GIANT,1);if(gp){const R=F*.16;for(let i=0;i<7;i++){g.fillStyle=['#7a4a6a','#8c5a72','#9c6a78','#8a5068','#b07a80','#94607a','#6a3e5c'][i];g.beginPath();g.ellipse(gp[0],gp[1]+R*(i-3)*.27,Math.sqrt(Math.max(0,1-((i-3)*.27)**2))*R,R*.15,0,0,TAU);g.fill()}
+  g.fillStyle='#00000055';g.beginPath();g.arc(gp[0]+R*.35,gp[1]+R*.2,R*.9,0,TAU);g.fill();g.strokeStyle='#d8b0a088';g.lineWidth=2;g.beginPath();g.ellipse(gp[0],gp[1],R*1.75,R*.32,-.25-c.sb*0,0,TAU);g.stroke()}
+ const mp0=c.proj(MOON,1);if(mp0){g.fillStyle='#c8c8d8';g.beginPath();g.arc(mp0[0],mp0[1],F*.025,0,TAU);g.fill();g.fillStyle='#9a9ab0';g.fillRect(mp0[0]-1,mp0[1]-2,2,2)}
+ const sp=c.proj(SUN,1);if(sp){for(const [r,a] of [[F*.2,.08],[F*.1,.16],[F*.04,.4]]){g.fillStyle=`rgba(255,190,120,${a})`;g.beginPath();g.arc(sp[0],sp[1],r,0,TAU);g.fill()}g.fillStyle='#fff2d0';g.beginPath();g.arc(sp[0],sp[1],F*.018,0,TAU);g.fill()}
+ // ---- ground: haze below the horizon, then textured tiles near you ----
+ const hz=band(0);if(hz){halfPlane(hz[0],hz[1],rgb(mix([60,30,28],FOG,.75)),true);g.strokeStyle='#ffb07a88';g.beginPath();g.moveTo(hz[0][0]-(hz[1][0]-hz[0][0])*99,hz[0][1]-(hz[1][1]-hz[0][1])*99);g.lineTo(hz[1][0]+(hz[1][0]-hz[0][0])*99,hz[1][1]+(hz[1][1]-hz[0][1])*99);g.stroke()}
+ const TS=48,cx0=Math.round(S.pos.x/TS),cz0=Math.round(S.pos.z/TS),tiles=[];
+ for(let i=-14;i<=14;i++)for(let j=-14;j<=14;j++){const x=(cx0+i)*TS,z=(cz0+j)*TS,cc=v3(x+TS/2,0,z+TS/2),d=len(sub(cc,S.pos));if(d>760)continue;tiles.push([d,x,z])}
+ tiles.sort((a,b)=>b[0]-a[0]);
+ for(const [d,x,z] of tiles){const n=rnd(Math.floor(x/TS)*73+Math.floor(z/TS)*19),pad=Math.abs(x+TS/2)<100&&Math.abs(z+TS/2)<100;
+  let col=pad?[58,52,56]:n<.25?[92,46,34]:n<.5?[78,40,32]:n<.75?[104,58,40]:[70,44,38];if(!pad&&rnd(n*91)<.08)col=[54,60,40];
+  polyW([v3(x,0,z),v3(x+TS,0,z),v3(x+TS,0,z+TS),v3(x,0,z+TS)],rgb(fogc(col,d)))}
+ // runway with lights
+ polyW([v3(-9,.1,-110),v3(9,.1,-110),v3(9,.1,110),v3(-9,.1,110)],rgb(fogc([34,32,38],len(S.pos))));
+ for(let z=-104;z<=104;z+=13){const p=c.proj(v3(0,.2,z));if(p&&p[2]<700){g.fillStyle=(Math.floor(performance.now()/300)+z/13)%4<1?'#ffe9a0':'#8a7a50';g.fillRect(p[0]|0,p[1]|0,p[2]<120?2:1,1)}}
+ // ---- 3D objects (hangars, ships) sorted by depth ----
+ const tris=[];
+ const addMesh=(mesh,pos,f,bank,sc,dmg,fogOn)=>{const B=basis(f),cb=Math.cos(bank||0),sb=Math.sin(bank||0),r=add(mul(B.r,cb),mul(B.u,sb)),u=add(mul(B.u,cb),mul(B.r,-sb));
+  for(const T of mesh){if(dmg&&dmg[T.part]!==undefined&&dmg[T.part]<=0&&(T.part==='lw'||T.part==='rw'))continue;
+   const w=T.t.map(v=>add(pos,add(add(mul(r,v[0]*sc),mul(u,v[1]*sc)),mul(B.f,v[2]*sc)))),cs=w.map(x=>c.toC(x));if(cs.some(q=>q[2]<(sc>1.2?4:.6)))continue;
+   const n=nrm(crs(sub(w[1],w[0]),sub(w[2],w[0]))),vd=nrm(sub(S.pos,w[0])),li=.32+.58*Math.max(0,dot(n,SUN)*(dot(n,vd)<0?-1:1))+.18*Math.pow(1-Math.abs(dot(n,vd)),3);
+   let col=T.col.map(x=>x*li);if(dmg&&dmg[T.part]!==undefined){const h=dmg[T.part]/100;col=mix([40,30,28],col,.35+.65*h)}
+   const z=(cs[0][2]+cs[1][2]+cs[2][2])/3;tris.push({z,cs,col:fogOn?fogc(col,z):col})}};
+ for(const [x,y,z,w,h,d] of HANGARS)addMesh(BOXT.map(t=>({t:t.map(([a,b,cc])=>[a*w,b*h+h,cc*d]),col:[96,92,104],part:'x'})),v3(x,y,z),v3(0,0,1),0,1,null,1);
+ for(const [x,z] of WRECKS)addMesh(BOXT.map(t=>({t:t.map(([a,b,cc])=>[a*3,b*1.2+1.2,cc*5]),col:[40,34,32],part:'x'})),v3(x,0,z),nrm(v3(Math.sin(x),0,Math.cos(z))),.3,1,null,1);
+ const mdm={};for(const k in S.mor.m)mdm[k]=S.mor.m[k].hp;
+ if(!S.jumped)addMesh(THAL,S.mor.pos,S.mor.f,S.mor.bank,1.6,mdm,1);
+ if(!S.wing.gone)addMesh(THAL,S.wing.pos,S.wing.f,S.wing.bank,1.5,S.wing.hp>0?null:{body:20,cab:20,eng:10,tail:20,lw:30,rw:30},1);
+ addMesh(VOR,S.dreth.pos,S.dreth.f,S.dreth.bank,1.6,null,1);
+ tris.sort((a,b)=>b.z-a.z);for(const t of tris){const p=t.cs.map(q=>c.pc(q));g.fillStyle=rgb(t.col);g.beginPath();g.moveTo(p[0][0],p[0][1]);g.lineTo(p[1][0],p[1][1]);g.lineTo(p[2][0],p[2][1]);g.closePath();g.fill()}
+ // wingtip contrails + engine glows
+ for(const [E,col] of [[S.mor,'#dfffee'],[S.wing,'#dfffee'],[S.dreth,'#fff2c0']]){if(E===S.wing&&S.wing.hp<=0)continue;if(E===S.mor&&S.jumped)continue;g.strokeStyle=col;g.globalAlpha=.35;g.lineWidth=1;
+  for(const side of [0,1]){g.beginPath();let st=0;for(const tp of E.trail){const p=c.proj(tp[side]);if(!p){st=0;continue}st++?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke()}g.globalAlpha=1;
+  const p=c.proj(add(E.pos,mul(E.f,-4.8)));if(p){const s=Math.max(1,F*.9/p[2]),fl=.8+Math.random()*.4;g.fillStyle=E===S.dreth?'#ffb060':'#80ffd0';g.fillRect(p[0]-s*fl/2,p[1]-s*fl/2,s*fl,s*fl);g.fillStyle='#ffffff';g.fillRect(p[0]-s*.2,p[1]-s*.2,s*.4,s*.4)}}
+ // particles
+ const ps=S.pt.map(p=>({p,c:c.toC(p.p)})).filter(q=>q.c[2]>1).sort((a,b)=>b.c[2]-a.c[2]);
+ for(const {p,c:cc} of ps){const q=c.pc(cc),k=p.t/p.l,s=Math.min(18,Math.max(1,p.s*(p.k==='smoke'?(1+k*2.2):1)*F/cc[2]));
+  if(p.k==='smoke'){const v=lerp(70,40,k);g.globalAlpha=(1-k)*.7;g.fillStyle=rgb(fogc([v,v-4,v+2],cc[2]))}
+  else if(p.k==='fire'){g.globalAlpha=1-k*.6;g.fillStyle=k<.3?'#fff0b0':k<.6?'#ffb040':'#e05030'}
+  else if(p.k==='spark'){g.globalAlpha=1-k;g.fillStyle='#ffffff'}else{g.globalAlpha=1-k*.5;g.fillStyle=k<.2?'#ffcf5a':'#4a5a50'}
+  g.fillRect(q[0]-s/2|0,q[1]-s/2|0,Math.ceil(s),Math.ceil(s))}g.globalAlpha=1;
+ // tracers
+ for(const b of S.bul){const a=c.proj(b.p),z=c.proj(sub(b.p,mul(b.v,.025)));if(a&&z){g.strokeStyle='#ffe28a';g.lineWidth=1;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(z[0],z[1]);g.stroke();g.fillStyle='#fff';g.fillRect(a[0]|0,a[1]|0,1,1)}}
+ for(const b of S.eb){if(b.t<0)continue;const a=c.proj(b.p),z=c.proj(sub(b.p,mul(b.v,.035)));if(a&&z){g.strokeStyle=b.d?'#ffd080':'#7fffb8';g.lineWidth=Math.max(1,Math.min(3,60/a[2]));g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(z[0],z[1]);g.stroke()}}
+ if(S.jumped&&S.jf>0){const p=c.proj(S.mor.pos);if(p){g.fillStyle='#ffffff';g.fillRect(p[0]-1,0,2,p[1])}g.fillStyle=`rgba(220,255,235,${S.jf*.5})`;g.fillRect(0,0,LW,LH)}
+ if(S.muz>0){g.fillStyle='#fff6c0';for(const sx of [.3,.7]){g.beginPath();g.arc(LW*sx,LH*.76,4+Math.random()*3,0,TAU);g.fill()}}
+ cockpit();
+ if(S.hitT){g.fillStyle=`rgba(255,40,40,${S.hitT*.7})`;g.fillRect(0,0,LW,LH)}
+ overlay()}
+function halfPlane(a,b,col,below){const lx=b[0]-a[0],ly=b[1]-a[1],ll=Math.hypot(lx,ly)||1,ux=lx/ll,uy=ly/ll;let nx=-uy,ny=ux;const dn=CAM.toC(v3(0,-1,0),1);const s=(nx*dn[0]+ny*(-dn[1]))<0?-1:1;nx*=below?s:-s;ny*=below?s:-s;
+ const BIG=5000;g.fillStyle=col;g.beginPath();g.moveTo(a[0]-ux*BIG,a[1]-uy*BIG);g.lineTo(a[0]+ux*BIG,a[1]+uy*BIG);g.lineTo(a[0]+ux*BIG+nx*BIG,a[1]+uy*BIG+ny*BIG);g.lineTo(a[0]-ux*BIG+nx*BIG,a[1]-uy*BIG+ny*BIG);g.fill()}
+// cockpit: bevelled canopy frame, rivets, glare, dashboard with gauges + radar
+function cockpit(){const sh=S.shake*1.2,j=()=>(Math.random()-.5)*sh;g.save();g.translate(j(),j());
+ const fr='#141a2c',lt='#2c3654',dk='#090c16';
+ const poly=(pts,col)=>{g.fillStyle=col;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x*LW,y*LH):g.moveTo(x*LW,y*LH));g.fill()};
+ poly([[0,0],[.06,0],[.21,.74],[0,.8]],fr);poly([[.06,0],[.075,0],[.225,.74],[.21,.74]],lt);
+ poly([[1,0],[.94,0],[.79,.74],[1,.8]],fr);poly([[.94,0],[.925,0],[.775,.74],[.79,.74]],lt);
+ poly([[0,0],[1,0],[1,.03],[0,.03]],fr);poly([[0,.03],[1,.03],[1,.037],[0,.037]],lt);
+ g.fillStyle='#ffffff10';g.beginPath();g.moveTo(LW*.28,0);g.lineTo(LW*.34,0);g.lineTo(LW*.16,LH*.55);g.lineTo(LW*.12,LH*.55);g.fill();g.beginPath();g.moveTo(LW*.72,0);g.lineTo(LW*.75,0);g.lineTo(LW*.86,LH*.3);g.lineTo(LW*.84,LH*.3);g.fill();
+ poly([[0,1],[0,.8],[.21,.74],[.79,.74],[1,.8],[1,1]],dk);poly([[0,.8],[.21,.74],[.79,.74],[1,.8],[1,.81],[.79,.755],[.21,.755],[0,.81]],lt);
+ g.fillStyle='#3a4670';for(let i=0;i<6;i++){g.fillRect(LW*(.025+i*.004*0)+0,LH*(.1+i*.11),1,1);g.fillRect(LW*.975-1,LH*(.1+i*.11),1,1)}
+ // gauges
+ const gauge=(x,v,lab,col)=>{const gx=LW*x,gy=LH*.875,r=Math.min(LW*.075,LH*.045);g.fillStyle='#05070e';g.beginPath();g.arc(gx,gy,r,0,TAU);g.fill();g.strokeStyle='#3a4670';g.stroke();
+  for(let i=0;i<=8;i++){const a=Math.PI*.75+i/8*Math.PI*1.5;g.fillStyle=i>5?'#a03030':'#6a7698';g.fillRect(gx+Math.cos(a)*r*.82|0,gy+Math.sin(a)*r*.82|0,1,1)}
+  const a=Math.PI*.75+clamp(v,0,1)*Math.PI*1.5;g.strokeStyle=col;g.beginPath();g.moveTo(gx,gy);g.lineTo(gx+Math.cos(a)*r*.75,gy+Math.sin(a)*r*.75);g.stroke()};
+ gauge(.2,S.spd/80,'SPD','#e6e8f0');gauge(.35,S.heat,'GUN','#ff9a5c');gauge(.65,S.hull/100,'HULL','#ffcf5a');
+ // radar
+ const rx=LW/2,ry=LH*.875,rr=Math.min(LW*.1,LH*.055);g.fillStyle='#06120d';g.beginPath();g.arc(rx,ry,rr,0,TAU);g.fill();g.strokeStyle='#2f7a55';g.stroke();g.strokeStyle='#14402c';g.beginPath();g.arc(rx,ry,rr*.5,0,TAU);g.stroke();
+ const sw=(performance.now()/700)%TAU;g.strokeStyle='#2f9a65';g.beginPath();g.moveTo(rx,ry);g.lineTo(rx+Math.cos(sw)*rr,ry+Math.sin(sw)*rr);g.stroke();g.fillStyle='#ffcf5a';g.fillRect(rx-1,ry-1,2,2);
+ for(const [E,col] of [[S.mor,'#7fe0a8'],[S.wing,'#3fb0a0'],[S.dreth,'#e8c468']]){if(E===S.wing&&S.wing.hp<=0)continue;if(E===S.mor&&S.jumped)continue;const d=sub(E.pos,S.pos),cy=Math.cos(-S.yaw),sy=Math.sin(-S.yaw),x=d.x*cy+d.z*sy,z=-d.x*sy+d.z*cy,s=rr/280;let px=x*s,pz=-z*s;const m=Math.hypot(px,pz);if(m>rr-2){px*=(rr-2)/m;pz*=(rr-2)/m}g.fillStyle=col;g.fillRect(rx+px-1|0,ry+pz-1|0,2,2)}
+ g.restore()}
+// crisp overlay: steering circle, gun cross, target box, lead, arrow, damage schematic, messages
+function overlay(){o.clearRect(0,0,W,H);if(!S||(!run&&S.cut<0))return;const c=CAM,X=x=>x*SC,cx=W/2,cy=CY*SC,sat=env=>0;
+ if(S.cut<0&&S.cin<0){
+  // gun cross (nose) and steering circle (where the instructor is taking you)
+  const gs=W*.03;o.strokeStyle=S.jam?'#ff6b5e':'#ffcf5a';o.lineWidth=2;o.beginPath();o.moveTo(cx-gs,cy);o.lineTo(cx-gs*.35,cy);o.moveTo(cx+gs*.35,cy);o.lineTo(cx+gs,cy);o.moveTo(cx,cy-gs);o.lineTo(cx,cy-gs*.35);o.moveTo(cx,cy+gs*.35);o.lineTo(cx,cy+gs);o.stroke();
+  const ap=c.proj(fwdOf(S.ay,S.ap),1);if(ap){o.strokeStyle='#ffffffcc';o.lineWidth=2;o.beginPath();o.arc(X(ap[0]),X(ap[1]),W*.04,0,TAU);o.stroke();o.fillStyle='#ffffff';o.fillRect(X(ap[0])-1,X(ap[1])-1,3,3)}
+  // overheat bar under the cross
+  o.fillStyle='#00000088';o.fillRect(cx-30,cy+gs+8,60,5);o.fillStyle=S.jam?'#ff6b5e':S.heat>.7?'#ff9a5c':'#ffcf5a';o.fillRect(cx-30,cy+gs+8,60*S.heat,5)}
+ // target box + lead marker (green circle, as in arcade)
+ const TT=tgt(),tname=S.phase===1?'WINGMAN':'MOR',tshow=S.cin<0&&!(S.phase===1&&(S.wing.dead||S.wesc));const mp=S.jumped||!tshow?null:c.proj(TT.pos);
+ if(mp&&mp[0]>0&&mp[0]<LW&&mp[1]>0&&mp[1]<LH){const s=Math.max(16,1100/mp[2]);o.strokeStyle='#7fe0a8';o.lineWidth=1.5;o.strokeRect(X(mp[0])-s/2,X(mp[1])-s/2,s,s);o.fillStyle='#7fe0a8';o.font='11px ui-monospace,monospace';o.textAlign='center';o.fillText(tname+' '+Math.round(mp[2])+'m',X(mp[0]),X(mp[1])-s/2-4);
+  if(S.cut<0){const lp=c.proj(lead(TT.pos,S.C,250));if(lp){o.strokeStyle='#7fe0a8';o.beginPath();o.arc(X(lp[0]),X(lp[1]),6,0,TAU);o.stroke();o.beginPath();o.moveTo(X(mp[0]),X(mp[1]));o.lineTo(X(lp[0]),X(lp[1]));o.globalAlpha=.4;o.stroke();o.globalAlpha=1}}}
+ else if(!S.jumped&&tshow){const r=c.toC(TT.pos);let ax=r[0],ay=-r[1];if(r[2]<0&&Math.hypot(ax,ay)<1e-3)ay=1;const an=Math.atan2(ay,ax),R=Math.min(W,H)*.32;o.save();o.translate(cx+Math.cos(an)*R,cy+Math.sin(an)*R);o.rotate(an);o.fillStyle='#7fe0a8';o.beginPath();o.moveTo(16,0);o.lineTo(-8,-10);o.lineTo(-8,10);o.fill();o.restore()}
+ // top bar: Mor's damage schematic (part colours) + %, wingman, hull, time
+ const top=8+(parseInt(getComputedStyle(document.body).paddingTop)||0);o.fillStyle='#050812cc';o.fillRect(0,0,W,46+top);
+ const pc=hp=>hp>75?'#d8e8e0':hp>50?'#ffcf5a':hp>25?'#ff9a5c':hp>0?'#ff4b3e':'#303038',m=S.mor.m,sx=14,sy=top+6;
+ if(S.phase===2){o.fillStyle=pc(m.cab.hp);o.fillRect(sx+13,sy,6,8);o.fillStyle=pc(m.lw.hp);o.fillRect(sx,sy+8,13,5);o.fillStyle=pc(m.rw.hp);o.fillRect(sx+19,sy+8,13,5);o.fillStyle='#9aa6c0';o.fillRect(sx+13,sy+8,6,6);
+ o.fillStyle=pc(m.eng.hp);o.fillRect(sx+13,sy+14,6,8);o.fillStyle=pc(m.tail.hp);o.fillRect(sx+9,sy+22,14,4);if(m.eng.fire){o.fillStyle=Math.random()<.5?'#ff6b5e':'#ffcf5a';o.fillRect(sx+14,sy+26,4,5)}
+ o.textAlign='left';o.font='bold 13px ui-monospace,monospace';const dp=Math.round(dmgPct());o.fillStyle=dp>=80?'#ff6b5e':dp>=40?'#ffcf5a':'#e6e8f0';o.fillText('MOR '+dp+'%',sx+40,sy+12);
+ o.font='10px ui-monospace,monospace';o.fillStyle='#8d98b8';o.fillText(dp>=80?'CRIPPLED':dp>=40?'40% reached · 80% = crippled':'need 40%',sx+40,sy+26);}else{o.textAlign='left';o.font='bold 13px ui-monospace,monospace';o.fillStyle='#ffcf5a';o.fillText('PHASE 1: BREAK THE WEAVE',sx,sy+12);o.font='10px ui-monospace,monospace';o.fillStyle='#8d98b8';o.fillText(S.wing.hp>0&&!S.wesc?'Shoot down Mor\'s wingman':S.wesc?'The wingman got away':'Wingman down',sx,sy+26)}
+ const bar=(x,lab,v,col)=>{o.fillStyle='#8d98b8';o.fillText(lab,x,sy+8);o.fillStyle='#1b2440';o.fillRect(x,sy+12,W*.18,6);o.fillStyle=col;o.fillRect(x,sy+12,W*.18*v,6)};
+ o.font='10px ui-monospace,monospace';o.textAlign='left';if(S.phase===1)bar(W*.55,'WINGMAN',S.wing.hp/90,'#3fb0a0');bar(W*.76,'HULL',S.hull/100,'#ffcf5a');o.textAlign='right';o.font='bold 13px ui-monospace,monospace';o.fillStyle='#e6e8f0';o.fillText(Math.max(0,Math.ceil(S.t))+'s',W-8,sy+34);
+ // messages (War Thunder style hit calls)
+ o.textAlign='center';o.font='bold 14px ui-monospace,monospace';S.msgs.forEach((m,i)=>{o.globalAlpha=clamp(2.2-m.a,0,1);o.fillStyle=m.c;o.fillText(m.t,cx,cy+W*.12+i*18)});o.globalAlpha=1;
+ o.font='bold 15px ui-monospace,monospace';
+ if(S.cin>=0){o.fillStyle='#000';o.fillRect(0,0,W,H*.11);o.fillRect(0,H*.89,W,H*.11);const e=S.cin-.3,l=e<0?['']:e<1.4?["MOR IS ON DRETH'S TAIL"]:e<2.8?['...he doesn\'t fire.']:['Dreth breaks away.','Mor fires, a moment too late.'];o.fillStyle=e<1.4?'#ff6b5e':e<2.8?'#e6e8f0':'#ffcf5a';l.forEach((t,i)=>o.fillText(t,cx,H*.2+i*20))}
+ if(S.cut>=0){o.fillStyle=S.jumped?'#e6e8f0':'#ff6b5e';(S.jumped?['He jumps out, burning.']:S.cut<1.6?["MOR'S SHIP IS CRIPPLED"]:['He breaks off','and runs for the jump point.']).forEach((t,i)=>o.fillText(t,cx,H*.2+i*20))}
+ if(S.jam&&S.cut<0){o.fillStyle='#ff6b5e';o.font='bold 12px ui-monospace,monospace';o.fillText('GUNS COOLING',cx,cy+W*.03+30)}}
+// =================== results (PLACEHOLDER texts; effects are proposals) ===================
+function end(why){run=false;held=false;stick=null;hud(false);render();o.clearRect(0,0,W,H);const d=dmgPct(),wk=S.wing.hp<=0;result(why==='lost'?'lost':why==='crippled'?'crippled':d>=40?'hurt':'short',d,wk)}
+function result(k,d,wk){const T={refuse:['You stay out of it','Mor turns back and firebombs the garrison. The ships you were buying burn on the pad.','Proposed: −2 Fleet (the hulls you would have bought).'],
+ lost:['Mor gets away clean','Your fighter limps home on one engine. <span class="who">Dreth</span> lands behind you with a splinter in his side.','Minigame lost: minigame penalty (−power) + Dreth injured. No choices.'],
+ short:['He gets away clean','Your guns barely scratch his paint. Mor is back on his bridge by morning, and <span class="who">Dreth</span> comes home with a splinter in his side.','Minigame lost (under 40% damage): minigame penalty (−power) + Dreth injured. No choices.'],
+ hurt:['He gets away, hurt','His ship trails smoke into the jump. Tav hears Mor is "resting" for a while. Without wreckage, you have nothing you can use.','No penalty (40%+ damage). Proposed: Mor out ~2 turns (Thal Readiness lower). No choices: only crippling him (80%+) gives you those.'],
+ crippled:['Crippled: he runs','You shot his ship to pieces. He jumps out trailing fire, and leaves half his hull on the tarmac: Thal parts, Thal serials. You have proof.','Proposed: Mor out ~4 turns (Thal Readiness much lower; better Summit odds).']}[k];
+ card(`<h2>${T[0]}</h2>${d!=null?`<p>Damage to Mor: <b>${Math.round(d)}%</b>${wk?' · <span class="mor">wingman shot down</span>':''}</p>`:''}<p>${T[1]}</p>${wk?'<p>The wingman does not jump out. Mor will know who fired that shot.</p>':S.wesc?'<p>The wingman got away.</p>':''}<p class="ph">${T[2]}</p>
+ ${k!=='crippled'?'<button id="again">Play again</button>':`<p>You have his wreckage. You know it was <span class="mor">Mor</span>. What do you do with it?</p>
+ <button data-s="expose">Expose him<small>His wreckage goes to every court. War Tension up; Marrane weakened.</small></button>
+ <button data-s="keep">Keep his secret<small>Mor owes you. He keeps his debts in a ledger.</small></button>
+ <button data-s="hold">Hold it for the Summit<small>Leverage at Kessar Reach.</small></button>`}`);
+ if($('again'))$('again').onclick=intro;ui.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s={expose:'You expose him.',keep:'You keep his secret. Somewhere, a debt is written down.',hold:'You hold it. Kessar Reach is a long way off.'}[b.dataset.s];
+  card(`<h2>${s}</h2><p class="ph">End of prototype. Effects are proposals; they get measured before anything goes in the game.</p><button id="again">Play again</button>`);$('again').onclick=intro})}
+window.__st=()=>S?{ph:S.phase,cin:S.cin,t:S.t,w:S.wing.hp,d:dmgPct(),hull:S.hull,run}:null;
+intro();
+if(BOT)setTimeout(()=>{$('b1').click();setTimeout(()=>{mode='stick';start()},300)},800);
+}
+</script></body></html>
