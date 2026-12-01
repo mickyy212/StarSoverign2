@@ -3731,7 +3731,8 @@ const CQ={"bsHead": {"veteran": "What war did you fight in?", "survivor": "What 
 const CQ_CUT=['q3','q6','q8','q10'],CQ_K=1.4;CQ.q=CQ.q.filter(q=>!CQ_CUT.includes(q.id));
 if(CQ.prom)PROM=CQ.prom;if(CQ.ars)ARS=CQ.ars;for(const a of ARS)for(const [t,i] of a.src.slice())if(DIY_BOTH[t]===i&&DIY_BOTH_IX[t]!=null)a.src.push([t,DIY_BOTH_IX[t]]);if(CQ.arsPh)ARS_PH=CQ.arsPh;if(CQ.sum){SUM_DEM=CQ.sum.dem||SUM_DEM;SUM_CINE=CQ.sum.cine||SUM_CINE;OLIVE_VOX=CQ.sum.vox||OLIVE_VOX;SUM_AFTER=CQ.sum.after||SUM_AFTER;if(CQ.sum.det){DET_FLEET=CQ.sum.det.fleet||DET_FLEET;DET_DEAD=CQ.sum.det.dead||DET_DEAD}}
 let PID=null,ID_NEXT=null,CQCUR=null;
-function idWanted(){return !TUT&&emp&&EK()==='Vorrani'&&dlcShown()}
+// DLC only (user 12-01): the main game never asks for the backstory or religion. The DLC asks them at its start (startDLC needId / mmQuick).
+function idWanted(){return false}
 function idBS(){if(!PID||!trait)return null;const L=CQ.bs[trait.id]||[];return L.find(b=>b.id===PID.bs)||(PID.bs?L[0]:null)||null}
 function idPick(next){ID_NEXT=next;PID={};const L=CQ.bs[trait.id]||[];
  app.innerHTML=`<h1>${emp.name}</h1><p class="sub">You are the ${leaderTitle()}, ${trait.name}.</p><div class="card"><div class="turn">Your story</div><h2>${CQ.bsHead[trait.id]}</h2><p class="note">Characters in the Cold War will remember this.</p>${L.map((b,i)=>`<button onclick="idBsPick(${i})"><b>${b.name}</b><small>${b.desc}</small></button>`).join('')}</div>`;window.scrollTo(0,0)}
