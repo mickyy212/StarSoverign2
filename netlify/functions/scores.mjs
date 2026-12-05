@@ -18,18 +18,18 @@ const lifeOf = (runs) => { const z = () => ({ Easy: { w: 0, n: 0 }, Normal: { w:
 const cleanId = (v) => String(v || "").replace(/[^A-Za-z0-9-]/g, "").slice(0, 40);
 
 export default async (req) => {
-  const store = getStore("scoreboard");
+  const store = getStore({ name: "scoreboard", consistency: "strong" });
   const headers = { "Cache-Control": "no-store" };
   const meta = (await store.get("_meta", { type: "json" })) || { clearedAt: 0 };
 
   // accounts the admin deleted (kept by the Systems admin, by public pid): their runs are refused and their device wipes itself
-  const deleted = (await getStore("systems").get("deleted", { type: "json" })) || {};
+  const deleted = (await getStore({ name: "systems", consistency: "strong" }).get("deleted", { type: "json" })) || {};
   if (req.method === "GET") {
     const me = new URL(req.url).searchParams.get("me") || "";
     if (me && deleted[pidOf(cleanId(me))]) return Response.json({ rows: [], deleted: true, clearedAt: meta.clearedAt || 0, keep: KEEP }, { headers });
     // admin credit resets (everyone, or this player): the newest one that applies to this device
-    let credReset = 0; if (me) { const cr = (await getStore("systems").get("credreset", { type: "json" })) || {}; credReset = Math.max(cr.all || 0, (cr.p || {})[pidOf(cleanId(me))] || 0); }
-    let achReset = 0; if (me) { const ar = (await getStore("systems").get("achreset", { type: "json" })) || {}; achReset = Math.max(ar.all || 0, (ar.p || {})[pidOf(cleanId(me))] || 0); }
+    let credReset = 0; if (me) { const cr = (await getStore({ name: "systems", consistency: "strong" }).get("credreset", { type: "json" })) || {}; credReset = Math.max(cr.all || 0, (cr.p || {})[pidOf(cleanId(me))] || 0); }
+    let achReset = 0; if (me) { const ar = (await getStore({ name: "systems", consistency: "strong" }).get("achreset", { type: "json" })) || {}; achReset = Math.max(ar.all || 0, (ar.p || {})[pidOf(cleanId(me))] || 0); }
     const { blobs } = await store.list();
     const rows = await Promise.all(blobs.filter((b) => b.key !== "_meta").map(async (b) => {
       const r = await store.get(b.key, { type: "json" }); if (!r) return null;
@@ -43,7 +43,7 @@ export default async (req) => {
   if (req.method === "POST") {
     let body; try { body = await req.json(); } catch { return new Response("Bad request", { status: 400 }); }
     if (body.op === "clear") { // admin only: same password as the Systems admin (default 1234)
-      const sys = getStore("systems"), now = Date.now();
+      const sys = getStore({ name: "systems", consistency: "strong" }), now = Date.now();
       const adm = (await sys.get("admin", { type: "json" })) || { pass: hashPass("1234"), fails: [] };
       adm.fails = (adm.fails || []).filter((t) => now - t < 10 * 60000);
       if (adm.fails.length >= 5) return Response.json({ ok: false, msg: "Too many wrong passwords. Try again in 10 minutes." }, { headers });

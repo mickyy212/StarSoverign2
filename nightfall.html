@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Star Sovereign: Nightfall</title>
+<!-- Star Sovereign: Systems — NIGHTFALL client (S2-S6, 12-04). Talks to /api/nightfall (netlify/functions/nightfall.mjs).
+     Screens: lobby, Home (diorama, Ward vs Surge, people, districts, today's orders), Fleet, Galaxy (map + diplomacy), Council,
+     Sovereign (story, codex, research, chronicle, admin), Dawn report (pixel replay), the Reflection (live rounds), week result.
+     Your identity is the main game's arcade name (localStorage 'ss2arcade'). Admin tools appear when opened from the admin panel. -->
+<style>
+@font-face{font-family:SP;src:url(SovereignPixel.ttf)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#05070f;color:#e4ecf7;font-family:SP,monospace;-webkit-font-smoothing:none}
+body{display:flex;justify-content:center;min-height:100vh}
+#app{width:100%;max-width:480px;min-height:100vh;background:#070b16;position:relative;padding-bottom:64px}
+canvas{image-rendering:pixelated;display:block;width:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select{font:inherit;color:#e4ecf7;background:#0a0f20;border:2px solid #3d5185;padding:6px 8px}
+.top{display:flex;align-items:center;gap:6px;padding:10px 12px 6px;position:sticky;top:0;background:#070b16;z-index:5}
+.chip{background:#111a2e;border:2px solid #24324f;box-shadow:2px 2px 0 #02040a;padding:4px 7px;font-size:13px;white-space:nowrap}
+.chip b{color:#ffd166}.day{color:#7fd0e0}
+.orders{margin-left:auto;display:flex;gap:4px;align-items:center;font-size:12px;color:#9aa3c4}
+.ord{width:14px;height:14px;background:#ffd166;box-shadow:inset -2px -2px 0 #b8862e,2px 2px 0 #02040a}
+.ord.used{background:#2a3352;box-shadow:inset -2px -2px 0 #1a2038}
+.res{display:flex;gap:5px;padding:6px 12px 2px;flex-wrap:wrap}
+.res .chip{flex:1;min-width:0;text-align:center;font-size:12px;padding:4px 2px}
+.res i{font-style:normal;display:block;font-size:10px;color:#93a6c6}
+.card{margin:8px 12px;background:#111a2e;border:2px solid #3d5185;padding:8px 10px;box-shadow:3px 3px 0 #02040a}
+.card h3{font-size:12px;color:#93a6c6;font-weight:normal;letter-spacing:1px;margin-bottom:6px;text-transform:uppercase}
+.card p{font-size:13px;line-height:1.45}
+.bars{position:relative;height:18px;margin:6px 0 4px;background:#0a0f20;border:2px solid #24324f}
+.bars .w{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#8fe3ff,#3b9fd8)}
+.bars .w.low{background:linear-gradient(#ffb0a0,#d8503b)}
+.bars .s{position:absolute;top:-6px;bottom:-6px;width:3px;background:#ff5d6c;box-shadow:0 0 6px #ff5d6c}
+.mrow{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.warn{color:#ff9a8c}.good{color:#6ee7a8}.gold{color:#ffd166}.cy{color:#7fd0e0}.dim{color:#93a6c6}.pur{color:#c99bff}
+.row{display:flex;gap:8px;align-items:center;background:#152040;border:2px solid #24324f;padding:7px 9px;margin-top:6px;font-size:13px;box-shadow:2px 2px 0 #02040a}
+.row small,.btn small{display:block;color:#93a6c6;font-size:11px;margin-top:2px}
+.row .grow{flex:1;min-width:0}
+.btn{background:#ffd166;color:#1a1206;padding:6px 8px;font-size:12px;box-shadow:inset -2px -2px 0 #b8862e,2px 2px 0 #02040a;white-space:nowrap}
+.btn.b{background:#7fd0e0;box-shadow:inset -2px -2px 0 #3d8a9a,2px 2px 0 #02040a}
+.btn.r{background:#ff8a7a;box-shadow:inset -2px -2px 0 #b3473b,2px 2px 0 #02040a}
+.btn.g{background:#152040;color:#e4ecf7;border:2px solid #3d5185;box-shadow:2px 2px 0 #02040a}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.on{outline:2px solid #ffd166}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}
+.tile{background:#152040;border:2px solid #3d5185;padding:7px 6px;font-size:12px;text-align:center;box-shadow:2px 2px 0 #02040a}
+.tile small{display:block;font-size:10px;color:#93a6c6;margin-top:2px}
+.tile.o{border-color:#ffd166}.tile:disabled{opacity:.45}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:30px;height:30px;background:#24324f;font-size:16px;box-shadow:2px 2px 0 #02040a}
+.step b{min-width:22px;text-align:center;font-weight:normal;font-size:15px}
+.olist{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.otag{font-size:12px;padding:4px 6px;background:#1d2a4c;border:2px solid #ffd166}
+.otag button{margin-left:6px;color:#ff9a8c}
+.title{font-size:20px;color:#ffd166;text-shadow:2px 2px 0 #3a2400;padding:12px 12px 2px}
+.sub{font-size:12px;color:#93a6c6;padding:0 12px 6px;line-height:1.4}
+.log{margin:8px 12px}
+.log p{font-size:13px;line-height:1.45;padding:6px 8px;border-left:4px solid #3d5185;background:#0e1528;margin-bottom:5px}
+.log p.r{border-color:#ff5d6c}.log p.g{border-color:#6ee7a8}.log p.y{border-color:#ffd166}.log p.c{border-color:#7fd0e0}.log p.p{border-color:#c76bff}
+.big{display:block;width:calc(100% - 24px);margin:8px 12px;text-align:center;background:#ffd166;color:#1a1206;padding:11px;font-size:15px;box-shadow:inset -3px -3px 0 #b8862e,3px 3px 0 #02040a}
+.big.alt{background:#152040;color:#e4ecf7;box-shadow:inset -3px -3px 0 #0a0f20,3px 3px 0 #02040a;border:2px solid #3d5185}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:#0b1124;border-top:3px solid #24324f;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;text-align:center;padding:8px 0 10px;font-size:11px;color:#8494b3}
+nav button.on{color:#ffd166;background:#111a2e}
+nav span{display:block;font-size:16px;margin-bottom:2px}
+.hp{height:8px;background:#0a0f20;border:1px solid #3d5185;position:relative;flex:1}
+.hp i{position:absolute;left:0;top:0;bottom:0;background:#c76bff}
+.hp i.w{background:#6ee7a8}
+#toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);max-width:440px;width:calc(100% - 24px);background:#2a1420;border:2px solid #ff5d6c;padding:8px 10px;font-size:13px;z-index:30;display:none;box-shadow:3px 3px 0 #02040a}
+#toast.ok{background:#12261d;border-color:#6ee7a8}
+#modal{position:fixed;inset:0;background:rgba(3,5,12,.86);z-index:20;display:none;overflow:auto}
+#modal .box{max-width:480px;margin:0 auto;min-height:100%;background:#070b16;padding-bottom:20px}
+.saved{font-size:11px;color:#93a6c6;padding:0 12px}
+.tag{display:inline-block;font-size:11px;padding:2px 5px;border:2px solid #24324f;background:#0a0f20;margin:2px 3px 0 0}
+.codex p{margin-top:6px}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+a{color:#7fd0e0}
+</style></head><body>
+<div id="app"><div id="scr"><p class="sub" style="padding-top:40px">Opening the rifts…</p></div></div>
+<nav id="nav" style="display:none"></nav>
+<div id="toast"></div>
+<div id="modal"><div class="box" id="mbox"></div></div>
+<script>
+'use strict';
+// ---------------- identity, calls ----------------
+const ARC = 'ss2arcade';
+let ME = null; try { const a = JSON.parse(localStorage.getItem(ARC)); if (a && a.id && a.name) ME = { id: a.id, name: a.name }; } catch (e) {}
+let ADM = null; try { ADM = JSON.parse(sessionStorage.getItem('ss2_adm') || 'null'); } catch (e) {}
+const LOCAL = /^(localhost|127\.)/.test(location.hostname);
+let V = null, LIST = null, DRAFT = null, EST = null, REVEAL = {}, TAB = 'home', SKEW = 0, SAVE_T = null, SAVE_STATE = '', POLL = null, LAST_SAVE_ERR = '';
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const now = () => Date.now() + SKEW;
+async function api(op, extra) {
+  for (let k = 0; k < 4; k++) {
+    try { const r = await fetch('/api/nightfall', { method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store', body: JSON.stringify({ id: ME.id, op, ...(extra || {}) }) });
+      const j = await r.json(); if (j.now) SKEW = j.now - Date.now(); if (j.busy) { await new Promise((ok) => setTimeout(ok, 300 + Math.random() * 500)); continue; } return j; }
+    catch (e) { if (k === 3) return { ok: false, msg: 'No connection. Check your signal and try again.' }; await new Promise((ok) => setTimeout(ok, 600)); }
+  }
+  return { ok: false, msg: 'The galaxy is busy. Try again in a moment.' };
+}
+function toast(msg, good) { const t = document.getElementById('toast'); t.textContent = msg; t.className = good ? 'ok' : ''; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => (t.style.display = 'none'), 3200); }
+
+// ---------------- names and numbers ----------------
+const RARE = { plasma: 'Plasma', crystal: 'Crystal', spice: 'Spice', alloy: 'Alloy', relic: 'Relic' };
+const RARE_IC = { plasma: '◆', crystal: '◇', spice: '✦', alloy: '▣', relic: '❖' };
+const SHIP = { c: { n: 'Corvette', atk: 2, hull: 3, ore: 2, power: 1, slot: 1, beats: 'Dreadnoughts' }, f: { n: 'Frigate', atk: 4, hull: 7, ore: 4, power: 2, slot: 2, beats: 'Corvettes' },
+  d: { n: 'Dreadnought', atk: 8, hull: 16, ore: 8, power: 4, slot: 4, beats: 'Frigates' }, w: { n: 'Warden', atk: 2, hull: 8, ore: 2, power: 2, slot: 2, beats: 'nothing: +2 Ward each' } };
+const DIST = { farm: ['Farms', 'food'], mine: ['Mines', 'ore'], reactor: ['Reactors', 'power'], yard: ['Yard', 'ship slots'], ward: ['Ward', '+4 Ward a level'], guns: ['Guns', 'home defence'] };
+const B_COST = 7;
+const LAW_N = { bonds: 'War Bonds', ceasefire: 'Ceasefire', rations: 'Rationing', markets: 'Open Markets', tithe: 'Ward Tithe' };
+function nameOf(pid) { if (!V) return pid; if (V.me && pid === V.me.pid) return 'You'; const o = V.others.find((x) => x.pid === pid); if (o) return o.name;
+  const h = (V.houses || []).find((x) => x.id === pid); if (h) return h.name; if (pid === 'herald') return (V.herald && V.herald.name) || 'the Herald'; if (pid === 'origin') return 'Amaranth'; return pid; }
+const fmtGoods = (o) => Object.entries(o || {}).filter(([, n]) => n).map(([k, n]) => `${n} ${RARE[k] || k[0].toUpperCase() + k.slice(1)}`).join(', ');
+const fleetTxt = (f) => ['c', 'f', 'd', 'w'].filter((k) => f && f[k]).map((k) => `${f[k]} ${SHIP[k].n}${f[k] > 1 ? 's' : ''}`).join(', ') || 'no ships';
+const sum = (o) => Object.values(o || {}).reduce((a, b) => a + (+b || 0), 0);
+function countdown(t) { const s = Math.max(0, Math.round((t - now()) / 1000)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  return h ? `${h}h ${String(m).padStart(2, '0')}m` : m ? `${m}m ${String(sec).padStart(2, '0')}s` : `${sec}s`; }
+const fill = (t, w) => String(t || '').split('{world}').join(w);
+
+// ---------------- boot ----------------
+async function boot() {
+  if (!ME) return showNameGate();
+  const j = await api('list'); if (!j.ok && !j.galaxies) return fatal(j.msg);
+  LIST = j; if (!j.live && !ADM && !LOCAL) return fatal('Nightfall is not open yet. It is being tested and will appear in Systems multiplayer when it launches.');
+  if (j.where) return enter(); showLobby();
+}
+function fatal(msg) { document.getElementById('scr').innerHTML = `<div class="title">Nightfall</div><p class="sub">${esc(msg)}</p><a class="big alt" href="index.html">Back to Star Sovereign</a>`; }
+function showNameGate() { document.getElementById('scr').innerHTML = `<div class="title">Nightfall</div><p class="sub">Name your sovereign. This is the same name the main game uses on the scoreboard.</p>
+  <div class="card"><input id="nm" maxlength="16" placeholder="Your name" style="width:100%"><button class="big" onclick="setName()">Continue</button></div>`; }
+function setName() { const v = document.getElementById('nm').value.trim().replace(/[^A-Za-z0-9 '-]/g, '').slice(0, 16); if (v.length < 2) return toast('Pick a name of at least 2 letters.');
+  let a = {}; try { a = JSON.parse(localStorage.getItem(ARC)) || {}; } catch (e) {} a.id = a.id || (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); a.name = v;
+  localStorage.setItem(ARC, JSON.stringify(a)); ME = { id: a.id, name: v }; boot(); }
+
+// ---------------- lobby ----------------
+function showLobby(msg) {
+  stopPoll(); document.getElementById('nav').style.display = 'none';
+  const L = LIST, gs = L.galaxies || [];
+  document.getElementById('scr').innerHTML = `<div class="title">Nightfall</div>
+  <p class="sub">Every night at Nightfall a Rift Surge hits every world. By day you plan; at Nightfall it all happens at once. On day 7 the rifts send a mirror of every fleet, and the galaxy fights it together.</p>
+  ${msg ? `<p class="sub warn">${esc(msg)}</p>` : ''}
+  <div class="card"><h3>Galaxies</h3>${gs.map((g) => `<div class="row"><div class="grow">${esc(g.name)} ${g.main ? '<span class="tag gold">Main</span>' : ''}
+    <small>${g.players}/${g.max} sovereigns · week ${g.week}, ${g.phase === 'reflect' ? 'the Reflection' : 'day ' + g.day} · tier ${g.tier} · Nightfall ${g.hour}:00 New York</small></div>
+    <button class="btn" onclick="joinUI('${g.id}')" ${g.players >= g.max ? 'disabled' : ''}>Land</button></div>`).join('') || '<p class="dim">No galaxies yet.</p>'}</div>
+  <div class="card"><h3>Your world</h3><p class="dim" style="font-size:12px">Pick the rare good your star makes (if it's free in that galaxy).</p>
+    <div class="grid3">${Object.keys(RARE).map((k) => `<button class="tile${k === (window.STAR || 'plasma') ? ' o' : ''}" onclick="STAR='${k}';showLobby()">${RARE_IC[k]} ${RARE[k]}</button>`).join('')}</div></div>
+  ${L.canCreate ? `<div class="card"><h3>Start your own galaxy</h3><input id="gname" maxlength="24" placeholder="Galaxy name" style="width:100%"><div class="row"><span class="grow">Nightfall hour (New York)</span><input id="ghour" type="number" min="0" max="23" value="21" style="width:70px"></div>
+    <button class="big alt" onclick="mkGalaxy()">Create galaxy</button></div>` : ''}
+  <a class="big alt" href="index.html">Back to Star Sovereign</a>`;
+}
+async function joinUI(gid) { const r = await api('join', { gid, name: ME.name, star: window.STAR || 'plasma' }); if (!r.ok) return toast(r.msg); toast(r.msg, true); V = r.view; startPlay(); }
+async function mkGalaxy() { const r = await api('mkgalaxy', { name: document.getElementById('gname').value, hour: document.getElementById('ghour').value, by: ME.name }); if (!r.ok) return toast(r.msg);
+  toast(r.msg, true); LIST = r; if (r.made) joinUI(r.made); else showLobby(); }
+async function enter() { const r = await api('view'); if (!r.ok) { LIST = r.galaxies ? r : LIST; return showLobby(r.msg); } V = r.view; startPlay(); }
+
+// ---------------- the plan draft ----------------
+function freshDraft() { const p = V.me.plan; DRAFT = p ? JSON.parse(JSON.stringify(p)) : { assign: { ...V.me.assign }, orders: [] };
+  for (const k of ['orders', 'pacts', 'offers', 'accept', 'aid']) DRAFT[k] = DRAFT[k] || []; DRAFT.day = V.day; DRAFT.week = V.week; EST = null; }
+function ordersLeft() { return V.me.orders - DRAFT.orders.length; }
+function addOrder(o) { if (V.phase !== 'day') return; if (ordersLeft() <= 0) return toast('No Orders left today. Remove one first, or bank them for tomorrow.'); DRAFT.orders.push(o); changed(); }
+function rmOrder(i) { DRAFT.orders.splice(i, 1); changed(); }
+function changed(now) { SAVE_STATE = 'saving'; render(); clearTimeout(SAVE_T); SAVE_T = setTimeout(savePlan, now ? 0 : 450); }
+async function savePlan() {
+  const send = { ...DRAFT }; delete send.day; delete send.week;
+  const r = await api('plan', { plan: send });
+  if (r.ok) { SAVE_STATE = 'saved'; LAST_SAVE_ERR = ''; EST = r.est; if (r.reveal) Object.assign(REVEAL, r.reveal); const keep = DRAFT; V = r.view; DRAFT = keep; }
+  else { SAVE_STATE = 'error'; LAST_SAVE_ERR = r.msg; toast('Not saved: ' + r.msg); if (/locked|Nightfall has come/.test(r.msg || '')) return refresh(); }
+  render();
+}
+function orderLabel(o) { return o.k === 'build' ? `Build ${DIST[o.b][0]}` : o.k === 'train' ? `Train ${fleetTxt(o.ships)}` : o.k === 'strike' ? `Strike ${nameOf(o.t)}` : o.k === 'hunt' ? `Hunt ${nameOf('herald')}`
+  : o.k === 'scout' ? `Scout ${nameOf(o.t)}` : o.k === 'ally' ? `Ally ${nameOf(o.t)}` : o.k === 'lance' ? 'Forge Rift Lance' : o.k === 'fortify' ? 'Fortify the Ward' : o.k === 'expedition' ? 'Expedition' : o.k; }
+
+// ---------------- play loop ----------------
+function startPlay() { freshDraft(); document.getElementById('nav').style.display = 'flex'; TAB = 'home'; render(); checkOverlays(); startPoll(); }
+function startPoll() { stopPoll(); POLL = setInterval(tick, 1000); }
+function stopPoll() { clearInterval(POLL); POLL = null; }
+let lastRefresh = 0;
+async function tick() {
+  if (!V) return; const due = V.phase === 'day' ? V.nights[V.day - 1] : V.reflection && V.reflection.deadline;
+  const every = V.phase === 'reflect' ? 4000 : 60000;
+  if ((due && now() > due + 1500 && now() - lastRefresh > 3000) || now() - lastRefresh > every) await refresh();
+  const c = document.getElementById('cd'); if (c && due) c.textContent = countdown(due);
+}
+async function refresh() { lastRefresh = now(); const r = await api('view'); if (!r.ok) { if (r.gone) { LIST = r; return showLobby(r.msg); } return; }
+  const oldKey = V ? `${V.week}:${V.day}:${V.phase}:${V.reflection ? V.reflection.round : 0}` : '';
+  V = r.view; const key = `${V.week}:${V.day}:${V.phase}:${V.reflection ? V.reflection.round : 0}`;
+  if (key !== oldKey) { if (!DRAFT || DRAFT.day !== V.day || DRAFT.week !== V.week) freshDraft(); render(); checkOverlays(); } else if (!document.querySelector('input:focus')) render(); }
+
+// ---------------- overlays: dawn report, week result ----------------
+const seenKey = () => `nf-seen-${V.id}`;
+function seen() { try { return JSON.parse(localStorage.getItem(seenKey()) || '{}'); } catch (e) { return {}; } }
+function markSeen(k, v) { const s = seen(); s[k] = v; try { localStorage.setItem(seenKey(), JSON.stringify(s)); } catch (e) {} }
+function checkOverlays() {
+  const s = seen();
+  if (V.last && V.last.result && s.week !== V.last.result.week && V.week === V.last.result.week + 1 && (s.dawn || s.intro) && V.last.result.week >= +(String(s.intro || s.dawn).split(':')[0] || 0)) return showWeekResult(); // only for players who were here that week
+  if (V.phase === 'day' && V.report && s.dawn !== `${V.week}:${V.report.night}`) return showDawn();
+  if (V.phase === 'day' && V.day === 1 && s.intro !== `${V.week}`) return showIntro();
+}
+function closeModal() { document.getElementById('modal').style.display = 'none'; cancelAnimationFrame(REPLAY.raf); }
+function openModal(html) { const m = document.getElementById('modal'); document.getElementById('mbox').innerHTML = html; m.style.display = 'block'; m.scrollTop = 0; }
+function showIntro() { const st = V.story || {};
+  openModal(`<div class="title">${esc(st.cycle > 1 ? 'Cycle ' + roman(st.cycle) + ' · ' : '')}Chapter ${st.chapter} of ${st.of}</div><div class="sub gold" style="font-size:16px">${esc(st.title)}</div>
+  <canvas id="introc" width="180" height="90"></canvas><div class="card"><p>${esc(st.intro)}</p>${st.finaleNote ? `<p class="pur" style="margin-top:8px">${esc(st.finaleNote)}</p>` : ''}</div>
+  <div class="card"><h3>The Oracle</h3><p class="pur">"${esc(V.oracle)}"</p></div><button class="big" onclick="markSeen('intro','${V.week}');closeModal();checkOverlays()">Begin week ${V.week}</button>`);
+  REPLAY.start('introc', { intro: true });
+}
+const roman = (n) => ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][n] || n;
+function showWeekResult() { const r = V.last.result;
+  openModal(`<div class="title">${r.won ? 'The rifts are sealed' : 'The rifts closed on their own'}</div><div class="sub">Week ${r.week} · ${esc(r.title || '')} · ${r.sealed} of ${r.rifts} rifts sealed · tier ${r.tier}</div>
+  <canvas id="endc" width="180" height="90"></canvas><div class="card"><p>${esc(r.text || '')}</p>${r.movedOn ? '<p class="dim" style="margin-top:6px">Two hard weeks: the story moves on, but this chapter\'s secret stays locked.</p>' : ''}</div>
+  ${(r.codex || []).map((c) => `<div class="card codex"><h3>Codex unlocked</h3><p class="gold">${esc(c.title)}</p><p>${esc(c.text)}</p></div>`).join('')}
+  <button class="big" onclick="markSeen('week',${r.week});closeModal();checkOverlays()">On to week ${r.week + 1}</button>`);
+  REPLAY.start('endc', { end: r.won });
+}
+function evLines(rep) {
+  const me = V.me.pid, out = []; const add = (cls, t) => out.push(`<p class="${cls}">${t}</p>`);
+  for (const e of rep.events) {
+    const mine = [e.who, e.t, e.a, e.b, e.from, e.to].includes(me);
+    if (e.k === 'surge' && e.who === me) add(e.held ? 'g' : 'r', e.held ? `<b class="good">The Ward held.</b> The Surge broke at ${e.surge} against your ${e.ward}.${e.shards ? ` +${e.shards} Rift Shard${e.shards > 1 ? 's' : ''}.` : ''}${e.banked ? ` ${e.banked} Power banked.` : ''}`
+      : `<b class="warn">The Ward fell.</b> Surge ${e.surge} against your ${e.ward}: ${e.lost} ${e.lost > 1 ? 'people were' : 'person was'} taken, and your ${DIST[e.damaged][0]} work at half speed today.`);
+    else if (e.k === 'surge' && !e.held) add('', `${esc(nameOf(e.who))}'s Ward fell (${e.lost} taken).`);
+    else if (e.k === 'raid') add(e.t === me ? (e.win ? 'r' : 'g') : '', e.t === me ? (e.win ? `<b class="warn">${esc(nameOf(e.house))} raided you</b> and took ${esc(fmtGoods(e.loot))}. Your output is cut for 2 nights.` : `<b class="good">You drove off ${esc(nameOf(e.house))}'s raid.</b> +4 Renown.`)
+      : `${esc(nameOf(e.house))} raided ${esc(nameOf(e.t))}: ${e.win ? 'it got through' : 'driven off'}.`);
+    else if (e.k === 'tributepaid' && e.who === me) add('y', `You paid ${esc(nameOf(e.house))} tribute: ${esc(fmtGoods(e.paid))}.`);
+    else if (e.k === 'raidoff') add('g', `${esc(nameOf(e.by))} struck ${esc(nameOf(e.house))} first: the raid on ${esc(nameOf(e.t))} was called off.`);
+    else if (e.k === 'strike' && mine) add(e.from === me ? (e.win ? 'g' : 'r') : (e.win ? 'r' : 'g'), e.from === me ? `Your strike on ${esc(nameOf(e.t))} ${e.win ? `won: +${esc(fmtGoods(e.loot))}` : 'was beaten back'}. Lost ${esc(fleetTxt(e.lostA))}.`
+      : `${esc(nameOf(e.from))} struck you and ${e.win ? `<b class="warn">won</b>, taking ${esc(fmtGoods(e.loot))}` : '<b class="good">lost</b> (+2 Renown)'}. You lost ${esc(fleetTxt(e.lostD))}.`);
+    else if (e.k === 'strike') add('', `${esc(nameOf(e.from))} struck ${esc(nameOf(e.t))}: ${e.win ? 'it worked' : 'beaten back'}.`);
+    else if (e.k === 'hstrike' && e.from === me) add(e.win ? 'g' : 'r', `Your strike on ${esc(nameOf(e.t))} ${e.win ? 'won: ' + esc(fmtGoods(e.loot)) : 'failed'}.`);
+    else if (e.k === 'hunt' && e.who === me) add('p', `You hunted ${esc(nameOf('herald'))}: ${e.dmg} damage (${e.left} hull left). Lost ${esc(fleetTxt(e.lost))}.`);
+    else if (e.k === 'heraldfall') add('p', `<b class="pur">${esc(e.name)} has fallen.</b> ${esc(e.text)}${e.codex ? ' <span class="gold">New codex entry.</span>' : ''}`);
+    else if (e.k === 'heraldnews' || e.k === 'heraldhere') add('p', esc(e.text || `${e.name} is here.`));
+    else if (e.k === 'heraldpress' && e.t === me) add('r', `${esc(nameOf('herald'))} leaned on your world: Surge +${e.add}.`);
+    else if (e.k === 'heraldmend') add('p', `${esc(nameOf('herald'))} mended itself: nobody hunted it.`);
+    else if (e.k === 'trade' && mine) add('c', `Trade with ${esc(nameOf(e.a === me ? e.b : e.a))} settled: ${e.a === me ? `gave ${esc(fmtGoods(e.give))}, got ${esc(fmtGoods(e.want))}` : `gave ${esc(fmtGoods(e.want))}, got ${esc(fmtGoods(e.give))}`}.`);
+    else if (e.k === 'tradefail' && mine) add('r', `Your trade with ${esc(nameOf(e.a === me ? e.b : e.a))} fell through: someone couldn't pay.`);
+    else if (e.k === 'aid' && e.to === me) add('c', `${esc(nameOf(e.who))} sent you ${esc(fmtGoods(e.give))}.`);
+    else if (e.k === 'pact' && mine) add('c', `Pact with ${esc(nameOf(e.a === me ? e.b : e.a))}: no strikes for 3 nights.`);
+    else if (e.k === 'ally' && mine) add('c', `Alliance with ${esc(nameOf(e.a === me ? e.b : e.a))}: shared vision, escorts and Ward Link.`);
+    else if (e.k === 'ally') add('', `${esc(nameOf(e.a))} and ${esc(nameOf(e.b))} are now allies.`);
+    else if (e.k === 'oath') add('r', `${esc(nameOf(e.who))} broke their word and struck ${esc(nameOf(e.t))}. The Houses will remember.`);
+    else if (e.k === 'law') add('y', `The Council ${e.passed ? 'passed' : 'rejected'} <b>${esc(LAW_N[e.law])}</b> (${e.yes}–${e.no}).`);
+    else if (e.k === 'exped' && e.who === me) add('c', e.kind === 'goods' ? `Expedition: +${e.food} Food, +${e.ore} Ore.` : e.kind === 'rare' ? `Expedition: +${e.n} ${RARE[e.rare]}.` : e.kind === 'shard' ? 'Expedition: a Rift Shard.' : e.kind === 'people' ? `Expedition: ${e.n} settlers joined you.` : '<span class="warn">Expedition: your crew came back hurt. Your ships fight at 80% tomorrow.</span>');
+    else if (e.k === 'born' && e.who === me) add('g', `${e.n} ${e.n > 1 ? 'people were' : 'person was'} born.`);
+    else if (e.k === 'hunger' && e.who === me) add('r', `<b class="warn">Not enough Food:</b> short by ${e.short}. Hungry people work slower.`);
+    else if (e.k === 'freed' && e.who === me) add('g', `${esc(nameOf(e.by))} broke ${esc(nameOf(e.house))}'s hold on you: no more tribute.`);
+  }
+  return out.join('');
+}
+function showDawn() { const rep = V.report;
+  openModal(`<div class="title">Dawn · Day ${V.day}</div><div class="sub">What happened at Nightfall ${rep.night}</div><canvas id="dawnc" width="180" height="90"></canvas>
+  <div class="log">${evLines(rep) || '<p>A quiet night.</p>'}${rep.oracle ? `<p class="p">The Rift Oracle: <i class="pur">"${esc(rep.oracle)}"</i></p>` : ''}</div>
+  <button class="big" onclick="markSeen('dawn','${V.week}:${rep.night}');closeModal();checkOverlays()">Start day ${V.day}</button>
+  <button class="big alt" onclick="REPLAY.start('dawnc',{report:V.report})">Watch the replay again</button>`);
+  REPLAY.start('dawnc', { report: rep });
+}
+
+// ---------------- pixel art ----------------
+// Everything is drawn on small canvases (180x90 or 180x100) and scaled up crisp.
+const PAL = { sky0: '#140b2e', sky1: '#2a1450', star: '#c9d6ff', rift: '#c76bff', rift2: '#f0d0ff', ground: '#1d3a24', ground2: '#28502f', dome: '#8fe3ff', domeLow: '#ff8a7a', gold: '#ffd166', red: '#ff5d6c', cy: '#7fd0e0' };
+function rng(seed) { let a = seed >>> 0 || 1; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function px(c, x, y, w, h, col) { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); }
+function sky(c, W, H, t, day, seed) {
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, PAL.sky0); g.addColorStop(1, PAL.sky1); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const r = rng(seed || 7); for (let i = 0; i < 40; i++) { const x = r() * W, y = r() * H * 0.7; if ((Math.floor(t / 400) + i) % 7) px(c, x, y, 1, 1, PAL.star); }
+  // rift cracks: more each day
+  const n = Math.min(6, 1 + Math.floor(day / 1.3)); for (let i = 0; i < n; i++) { let x = 12 + (i * 37 + 19) % (W - 24), y = 2; const flick = Math.sin(t / 180 + i * 2) > -0.3;
+    for (let k = 0; k < 9; k++) { const nx = x + (r() * 6 - 3); px(c, nx, y, 1, 3, flick ? PAL.rift : '#6a3d9a'); if (flick && k % 3 === 0) px(c, nx + 1, y, 1, 1, PAL.rift2); x = nx; y += 3; } }
+}
+function drawWorld(c, W, H, t, o) { // o: {b, assign, people, wardFrac, herald, fleet, flash}
+  sky(c, W, H, t, o.day || 1, 11);
+  if (o.herald) { const hx = W * 0.78 + Math.sin(t / 900) * 3, hy = 18; for (let i = 0; i < 9; i++) px(c, hx - 1, hy + i * 2, 3, 2, '#2b1640'); px(c, hx - 4, hy + 4, 9, 2, '#2b1640'); px(c, hx, hy + 1, 1, 1, Math.sin(t / 200) > 0 ? PAL.red : PAL.gold); }
+  // ground
+  px(c, 0, H - 24, W, 24, PAL.ground); for (let x = 0; x < W; x += 6) px(c, x, H - 24, 3, 1, PAL.ground2);
+  // districts: six buildings, height by level
+  const B = o.b || {}, cols = { farm: '#3fa35b', mine: '#a0794a', reactor: '#3b7fd8', yard: '#8a8fa8', ward: '#7fd0e0', guns: '#d06a6a' };
+  const keys = ['farm', 'mine', 'reactor', 'yard', 'ward', 'guns']; keys.forEach((k, i) => { const L = B[k] || 1, bx = 14 + i * 26, bh = 6 + L * 4, by = H - 24 - bh;
+    px(c, bx, by, 16, bh, cols[k]); px(c, bx, by, 16, 2, '#ffffff22'); for (let w = 0; w < L; w++) px(c, bx + 3 + (w % 3) * 4, by + 4 + Math.floor(w / 3) * 4, 2, 2, Math.sin(t / 500 + i + w) > -0.6 ? '#ffe8a0' : '#6b5a2a');
+    if (k === 'reactor') px(c, bx + 6, by - 4, 4, 4, Math.sin(t / 150) > 0 ? '#8fe3ff' : '#3b9fd8'); if (k === 'guns') px(c, bx + 7, by - 5, 2, 5, '#888'); });
+  // people dots by job
+  const A = o.assign || {}; let dx = 6; for (const k of ['farm', 'mine', 'reactor', 'yard']) { for (let i = 0; i < (A[k] || 0); i++) { px(c, dx, H - 9 + ((i + Math.floor(t / 300)) % 2), 2, 3, cols[k]); dx += 4; } dx += 3; }
+  // parked ships
+  const F = o.fleet || {}; let sx = W - 10; for (const k of ['d', 'f', 'c', 'w']) for (let i = 0; i < Math.min(8, F[k] || 0); i++) { const s = k === 'd' ? 5 : k === 'f' ? 4 : 3; px(c, sx - s, H - 16, s, 2, k === 'w' ? '#6ee7a8' : '#cfd8f0'); sx -= s + 2; }
+  // the Ward dome
+  const fr = Math.max(0.15, Math.min(1.2, o.wardFrac || 0.8)), col = fr >= 1 ? PAL.dome : PAL.domeLow, cx = W / 2, cy = H - 24, rx = W * 0.47, ry = 50 * Math.min(1, 0.6 + fr * 0.4);
+  c.globalAlpha = 0.55 + 0.25 * Math.sin(t / 400); c.fillStyle = col;
+  for (let a = 0; a <= Math.PI; a += 0.012) { const x = cx + Math.cos(a) * rx, y = cy - Math.sin(a) * ry; if (fr >= 1 || Math.sin(a * 23 + t / 300) > -0.4) c.fillRect(Math.round(x), Math.round(y), 1, 1); }
+  c.globalAlpha = 1;
+  if (o.flash) { c.globalAlpha = o.flash; c.fillStyle = o.flashCol || '#ffffff'; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+}
+const ANIM = { raf: 0, cv: null };
+function homeAnim() { cancelAnimationFrame(ANIM.raf); const cv = document.getElementById('home'); if (!cv) return; const c = cv.getContext('2d');
+  const loop = (t) => { if (!document.body.contains(cv)) return; const est = EST || { ward: V.me.wardNow, surge: V.forecast || 1 };
+    drawWorld(c, cv.width, cv.height, t, { b: V.me.b, assign: DRAFT.assign, fleet: V.me.fleet, day: V.day, wardFrac: est.surge ? est.ward / est.surge : 1, herald: V.herald && V.herald.here && V.herald.alive });
+    ANIM.raf = requestAnimationFrame(loop); }; ANIM.raf = requestAnimationFrame(loop); }
+// replays: dawn (Surge on the dome, ships out and back), intro, week end
+const REPLAY = { raf: 0, start(id, o) { cancelAnimationFrame(this.raf); const cv = document.getElementById(id); if (!cv) return; const c = cv.getContext('2d'), W = cv.width, H = cv.height, t0 = performance.now();
+  const me = V.me.pid, ev = (o.report && o.report.events) || [], surge = ev.find((e) => e.k === 'surge' && e.who === me);
+  const outs = ev.filter((e) => (e.k === 'strike' || e.k === 'hstrike') && e.from === me || e.k === 'hunt' && e.who === me), ins = ev.filter((e) => (e.k === 'raid' && e.t === me) || (e.k === 'strike' && e.t === me));
+  const loop = (now) => { if (!document.body.contains(cv)) return; const t = now - t0, T = Math.min(1, t / 6500);
+    if (o.intro || o.end !== undefined) { sky(c, W, H, now, o.intro ? V.day : 7, 3); const r = rng(5);
+      if (o.end === true) { c.globalAlpha = Math.min(1, t / 2500); px(c, 0, 0, W, H, '#0b1a3a'); c.globalAlpha = 1; for (let i = 0; i < 50; i++) px(c, r() * W, r() * H, 1, 1, PAL.star); c.fillStyle = PAL.gold; c.font = '8px SP'; c.textAlign = 'center'; c.fillText('SEALED', W / 2, H / 2); }
+      else { const st = V.story || {}; for (let i = 0; i < 5; i++) { const y = H - 10 - ((t / 40 + i * 30) % (H + 20)); px(c, 20 + i * 34, y, 5, 3, PAL.rift); px(c, 21 + i * 34, y + 3, 3, 2, '#e0c0ff'); }
+        c.fillStyle = PAL.gold; c.font = '8px SP'; c.textAlign = 'center'; c.fillText(o.end === false ? 'THE RIFTS CLOSE' : String(st.title || '').toUpperCase(), W / 2, H - 8); }
+      this.raf = requestAnimationFrame(loop); return; }
+    const held = !surge || surge.held, frac = surge ? surge.ward / Math.max(1, surge.surge) : 1;
+    // phase 1 (0-0.35): ships fly out; phase 2 (0.35-0.6): attacks land; phase 3 (0.6-1): the Surge
+    const fl = T < 0.6 && T > 0.05; let flash = 0, fc = '#fff';
+    if (T > 0.62 && T < 0.9) { flash = Math.max(0, 0.35 - Math.abs(T - 0.7) * 2); fc = held ? '#8fe3ff' : '#ff5d6c'; }
+    drawWorld(c, W, H, now, { b: V.me.b, assign: V.me.assign, fleet: V.me.fleet, day: V.day, wardFrac: T > 0.6 ? (held ? Math.max(1, frac) : Math.min(0.9, frac)) : 1, flash, flashCol: fc, herald: V.herald && V.herald.here && V.herald.alive });
+    if (fl) outs.forEach((e, i) => { const p = Math.min(1, (T - 0.05) / 0.3); for (let k = 0; k < 3; k++) px(c, W * 0.6 + p * W * 0.5 + k * 4, 40 - i * 8 - k * 2, 3, 1, PAL.gold); });
+    if (T > 0.3 && T < 0.6) ins.forEach((e, i) => { const p = (T - 0.3) / 0.3; for (let k = 0; k < 4; k++) px(c, -10 + p * W * 0.5 + k * 3, 20 + i * 10 + k, 3, 1, e.k === 'raid' ? '#ff8a7a' : '#e0b040'); if (p > 0.85) px(c, W * 0.42, 40 + i * 8, 3, 3, e.win ? PAL.red : PAL.cy); });
+    if (T > 0.52 && T < 0.88) { const p = Math.min(1, (T - 0.52) / 0.16), stopY = held ? 18 : H - 24; // bolts stop at the dome if the Ward holds, else hit the ground
+      for (let i = 0; i < 7; i++) { let x = 16 + i * 25 + Math.sin(i * 9) * 6, y = 0; const end = stopY * p + (held ? Math.abs(Math.sin(i)) * 6 : 0);
+        while (y < end) { x += (((i * 7 + y) % 5) - 2) * 0.8; px(c, x, y, 2, 3, (y + i) % 6 < 3 ? '#f0d0ff' : PAL.rift); y += 3; }
+        if (p >= 1 && Math.sin(now / 60 + i) > 0) { const col = held ? '#8fe3ff' : '#ff5d6c'; px(c, x - 2, y, 6, 2, col); px(c, x, y - 2, 2, 6, col); } } }
+    c.fillStyle = '#ffffffcc'; c.font = '8px SP'; c.textAlign = 'left';
+    if (surge && T > 0.6) { c.fillStyle = held ? '#8fe3ff' : '#ff8a7a'; c.fillText(`WARD ${surge.ward}`, 4, 10); c.fillStyle = '#e0c0ff'; c.fillText(`SURGE ${surge.surge}`, 4, 19); }
+    if (t < 9000) this.raf = requestAnimationFrame(loop); };
+  this.raf = requestAnimationFrame(loop); } };
+
+// ---------------- render ----------------
+function topbar() { const P = V.me, used = DRAFT ? DRAFT.orders.length : 0;
+  const due = V.phase === 'day' ? V.nights[V.day - 1] : V.reflection && V.reflection.deadline;
+  return `<div class="top"><span class="chip day">${V.phase === 'reflect' ? 'THE REFLECTION' : `DAY ${V.day}/7`}</span><span class="chip">${V.phase === 'reflect' ? 'Round ends' : 'Nightfall'} <b id="cd">${due ? countdown(due) : ''}</b></span>
+  ${V.phase === 'day' ? `<span class="orders">ORDERS ${Array.from({ length: P.orders }, (_, i) => `<span class="ord${i < used ? ' used' : ''}"></span>`).join('')}</span>` : ''}</div>`; }
+function resBar() { const P = V.me, r = P.res, star = P.star;
+  return `<div class="res"><span class="chip">${r.food}<i>Food</i></span><span class="chip">${r.ore}<i>Ore</i></span><span class="chip">${r.power}<i>Power</i></span>
+  <span class="chip">${(P.rare || {})[star] || 0}<i>${RARE[star]}</i></span><span class="chip">${P.people}/${P.cap}<i>People</i></span><span class="chip">${P.shards}<i>Shards</i></span></div>`; }
+function saveLine() { return `<p class="saved">${SAVE_STATE === 'saving' ? 'Saving your plan…' : SAVE_STATE === 'error' ? `<span class="warn">Not saved: ${esc(LAST_SAVE_ERR)}</span>` : V.me.plan || SAVE_STATE === 'saved' ? 'Plan saved. It runs at Nightfall; you can change it until then.' : 'Nothing planned yet. Your people keep their jobs if you do nothing.'}</p>`; }
+function render() {
+  if (!V) return; const scr = document.getElementById('scr');
+  if (V.phase === 'reflect') { scr.innerHTML = topbar() + reflectHTML(); navHTML(); return; }
+  if (!DRAFT || DRAFT.day !== V.day || DRAFT.week !== V.week) freshDraft();
+  const body = { home: homeHTML, fleet: fleetHTML, galaxy: galaxyHTML, council: councilHTML, sov: sovHTML }[TAB]();
+  scr.innerHTML = topbar() + body; navHTML();
+  if (TAB === 'home') homeAnim(); if (TAB === 'galaxy') drawMap();
+}
+function navHTML() { const n = document.getElementById('nav'); const tabs = [['home', '⌂', 'Home'], ['fleet', '➤', 'Fleet'], ['galaxy', '✦', 'Galaxy'], ['council', '⚖', 'Council'], ['sov', '♛', 'Sovereign']];
+  n.innerHTML = V.phase === 'reflect' ? `<button class="on"><span>◎</span>The Reflection</button><button onclick="TAB='sov';openSov()"><span>♛</span>Story</button>` : tabs.map(([k, ic, l]) => `<button class="${TAB === k ? 'on' : ''}" onclick="TAB='${k}';render();window.scrollTo(0,0)"><span>${ic}</span>${l}</button>`).join(''); }
+function openSov() { openModal(`<div class="title">The story so far</div>${sovStory()}<button class="big" onclick="closeModal()">Back to the Reflection</button>`); }
+
+// ---------------- Home ----------------
+function homeHTML() {
+  const P = V.me, A = DRAFT.assign, est = EST || { ward: P.wardNow, surge: V.forecast || 0, press: 0, jitter: 3 }, short = est.surge - est.ward;
+  const ppl = sum(A), free = P.people - ppl; const yi = P.yields;
+  const raidsOnMe = V.raids.filter((r) => r.target === P.pid); const H = V.herald;
+  const goals = [];
+  if (est.surge && short > -est.jitter) goals.push(`<div class="row"><span>⛨</span><div class="grow">Raise your Ward to ${est.surge + est.jitter}<small>Move people to Reactors, Fortify, or keep ships home.</small></div><button class="btn b" onclick="TAB='home';document.getElementById('ppl').scrollIntoView()">Assign</button></div>`);
+  for (const r of raidsOnMe) goals.push(`<div class="row"><span>⚔</span><div class="grow">${esc(nameOf(r.house))} raids you ${r.night === V.day ? '<b class="warn">tonight</b>' : 'tomorrow night'}<small>Train ships, build Guns, strike it first${(V.houses.find((h) => h.id === r.house) || {}).hollow ? '' : ', or pay tribute'}.</small></div><button class="btn" onclick="TAB='council';render()">Plan</button></div>`);
+  if (H && H.here && H.alive && V.day >= 4 && V.day <= 6) goals.push(`<div class="row"><span class="pur">☗</span><div class="grow">${esc(H.name)} is in the Verge (${H.hull}/${H.hull0} hull)<small>${esc(H.eyeLine || '')} Hunt it, or face it on day 7.</small></div><button class="btn r" onclick="TAB='fleet';render()">Hunt</button></div>`);
+  if (V.law && !DRAFT.vote) goals.push(`<div class="row"><span>⚖</span><div class="grow">The Council votes on ${esc(LAW_N[V.law.key])}<small>${esc(V.law.text)}</small></div><button class="btn b" onclick="TAB='council';render()">Vote</button></div>`);
+  if (V.offers && V.offers.length) goals.push(`<div class="row"><span>⇄</span><div class="grow">${V.offers.length} trade offer${V.offers.length > 1 ? 's' : ''} for you<small>Settle at Nightfall if you accept.</small></div><button class="btn b" onclick="TAB='galaxy';render()">Trade</button></div>`);
+  const step = (k, lab, note) => `<div class="row"><div class="grow">${lab}<small>${note}</small></div><div class="step"><button onclick="asg('${k}',-1)">−</button><b>${A[k] || 0}</b><button onclick="asg('${k}',1)">+</button></div></div>`;
+  return `<canvas id="home" width="180" height="100"></canvas>${resBar()}
+  <div class="card"><h3>Tonight: Rift Surge vs your Ward</h3>
+    <div class="bars"><div class="w${short > 0 ? ' low' : ''}" style="width:${Math.min(100, (est.ward / Math.max(1, est.surge * 1.4)) * 100)}%"></div><div class="s" style="left:${Math.min(98, 100 / 1.4)}%"></div></div>
+    <div class="mrow"><span class="cy">Ward ${est.ward}</span><span class="${short > 0 ? 'warn' : 'good'}">Surge ≈ ${est.surge}${est.press ? ` <span class="pur">(+${est.press} Herald)</span>` : ''} · ${short > 0 ? `short by ${short}` : `${-short} to spare`}</span></div>
+    <p class="dim" style="font-size:11px;margin-top:4px">The Surge varies by ±${est.jitter}. If it breaks through you lose people and a district slows down.</p></div>
+  ${goals.length ? `<div style="margin:0 12px">${goals.join('')}</div>` : ''}
+  <div class="card" id="ppl"><h3>People · ${P.people} (${free > 0 ? `<span class="warn">${free} idle</span>` : 'all working'})</h3>
+    ${step('farm', 'Farms', `${yi.farm} Food each · your people eat ${P.people}`)}${step('reactor', 'Reactors', `${yi.reactor} Power each, all of it into the Ward tonight`)}
+    ${step('mine', 'Mines', `${yi.mine} Ore each`)}${step('yard', 'Yard', '+1 ship slot each when training')}
+    ${EST ? `<p class="dim" style="font-size:12px;margin-top:6px">Tonight: Food ${EST.food >= 0 ? '+' : ''}${EST.food} after eating, Ore +${EST.ore}, Power ${EST.power} to the Ward.</p>` : ''}</div>
+  <div class="card"><h3>Today's Orders (${ordersLeft()} left · unused ones bank, up to 2)</h3>
+    <div class="olist">${DRAFT.orders.map((o, i) => `<span class="otag">${esc(orderLabel(o))}<button onclick="rmOrder(${i})">×</button></span>`).join('') || '<span class="dim" style="font-size:12px">None yet. Build below, or use Fleet and Galaxy.</span>'}</div>
+    <div class="grid3">${Object.keys(DIST).map((k) => { const L = P.b[k] + DRAFT.orders.filter((o) => o.k === 'build' && o.b === k).length, cost = B_COST * L, tier2 = L + 1 >= 4;
+      return `<button class="tile" onclick="build('${k}')" ${L >= 5 ? 'disabled' : ''}>${DIST[k][0]} ${L}${L < 5 ? '→' + (L + 1) : ''}<small>${L >= 5 ? 'max' : `${cost} Ore${tier2 ? ' + 2 rare' : ''}`}</small></button>`; }).join('')}</div>
+    <div class="grid2"><button class="tile" onclick="addOrder({k:'fortify'})" ${DRAFT.orders.some((o) => o.k === 'fortify') ? 'disabled' : ''}>Fortify<small>+${4 + 2 * P.b.ward} Ward tonight</small></button>
+      <button class="tile" onclick="addOrder({k:'expedition'})" ${DRAFT.orders.some((o) => o.k === 'expedition') ? 'disabled' : ''}>Expedition<small>goods, rare, shard… or injury</small></button></div></div>
+  ${saveLine()}`;
+}
+function asg(k, d) { const A = DRAFT.assign, P = V.me; if (d > 0 && sum(A) >= P.people) { const from = ['mine', 'yard', 'farm', 'reactor'].find((x) => x !== k && A[x] > 0); if (!from) return; A[from]--; }
+  A[k] = Math.max(0, (A[k] || 0) + d); changed(); }
+function build(k) { const P = V.me, L = P.b[k] + DRAFT.orders.filter((o) => o.k === 'build' && o.b === k).length; const o = { k: 'build', b: k };
+  if (L + 1 >= 4) { if (V.day < 5) return toast('Level 4 and 5 districts open on day 5.'); const pay = payRare(2, 1, false); if (!pay) return toast('Level 4-5 needs 2 rare goods from other stars. Trade, expedition, or buy from House Ost.'); o.pay = pay; }
+  addOrder(o); }
+function payRare(n, kinds, allowOwn) { const R = { ...V.me.rare }; for (const o of DRAFT.orders) for (const [k, m] of Object.entries(o.pay || {})) R[k] -= m;
+  const ks = Object.keys(R).filter((k) => (allowOwn || k !== V.me.star) && R[k] > 0).sort((a, b) => R[b] - R[a]); const pay = {}; let got = 0;
+  for (const k of ks) { const t = Math.min(R[k], n - got, kinds > 1 && got === 0 ? n - 1 : n); if (t > 0) { pay[k] = t; got += t; } if (got >= n) break; }
+  return got >= n && Object.keys(pay).length >= kinds ? pay : null; }
+
+// ---------------- Fleet ----------------
+let PICK = { c: 0, f: 0, d: 0, w: 0 }, STRIKE_T = '', SENDQ = { c: 0, f: 0, d: 0 };
+function fleetHTML() {
+  const P = V.me, F = P.fleet, slots = EST ? EST.slots : P.slots, used = Object.entries(PICK).reduce((a, [k, n]) => a + n * SHIP[k].slot, 0);
+  const bond = V.active && V.active.key === 'bonds' ? 0.75 : 1, cost = { ore: Object.entries(PICK).reduce((a, [k, n]) => a + Math.ceil(n * SHIP[k].ore * bond), 0), power: Object.entries(PICK).reduce((a, [k, n]) => a + n * SHIP[k].power, 0) };
+  const sent = { c: 0, f: 0, d: 0 }; for (const o of DRAFT.orders) if (o.ships && (o.k === 'strike' || o.k === 'hunt')) for (const k in sent) sent[k] += o.ships[k] || 0;
+  const avail = (k) => (F[k] || 0) - sent[k];
+  const H = V.herald, canHunt = H && H.here && H.alive && V.day >= 4 && V.day <= 6, canStrike = V.day >= 3 && V.day <= 6;
+  const targets = [...V.others.filter((o) => !o.safe && Math.abs(o.tier - P.tierN) <= 1).map((o) => [o.pid, o.name + (o.pact ? ' (pact!)' : o.ally ? ' (ally!)' : '')]), ...V.houses.map((h) => [h.id, h.name])];
+  const sq = (k) => `<div class="row"><div class="grow">${SHIP[k].n}s<small>${avail(k)} at home</small></div><div class="step"><button onclick="SENDQ.${k}=Math.max(0,SENDQ.${k}-1);render()">−</button><b>${SENDQ[k]}</b><button onclick="SENDQ.${k}=Math.min(${avail(k)},SENDQ.${k}+1);render()">+</button></div></div>`;
+  return `${resBar()}<div class="card"><h3>Your fleet</h3>${['c', 'f', 'd', 'w'].map((k) => `<div class="row"><div class="grow">${F[k] || 0} × ${SHIP[k].n}<small>attack ${SHIP[k].atk}, hull ${SHIP[k].hull} · beats ${SHIP[k].beats}</small></div></div>`).join('')}
+    <p class="dim" style="font-size:11px;margin-top:6px">Corvettes beat Dreadnoughts, Dreadnoughts beat Frigates, Frigates beat Corvettes: double damage against the type they counter. Ships at home add half their attack to your Ward.${P.lances ? ` You hold ${P.lances} Rift Lance${P.lances > 1 ? 's' : ''}.` : ''}</p></div>
+  <div class="card"><h3>Train ships (1 Order · ${slots} slots)</h3>${['c', 'f', 'd', 'w'].map((k) => `<div class="row"><div class="grow">${SHIP[k].n}<small>${SHIP[k].slot} slot · ${Math.ceil(SHIP[k].ore * bond)} Ore, ${SHIP[k].power} Power</small></div><div class="step"><button onclick="PICK.${k}=Math.max(0,PICK.${k}-1);render()">−</button><b>${PICK[k]}</b><button onclick="PICK.${k}++;render()">+</button></div></div>`).join('')}
+    <p class="${used > slots || cost.ore > P.res.ore || cost.power > P.res.power ? 'warn' : 'dim'}" style="font-size:12px;margin-top:6px">${used}/${slots} slots · ${cost.ore} Ore, ${cost.power} Power</p>
+    <button class="big" onclick="train()" ${!used || used > slots ? 'disabled' : ''}>Add Train order</button></div>
+  ${canHunt ? `<div class="card" style="border-color:#c76bff"><h3 class="pur">Hunt ${esc(H.name)} · ${H.hull}/${H.hull0} hull</h3><p>${esc(H.eyeLine || '')} Every hunter gets 2 Rift Shards and 3 Renown when it falls. Left alive, it joins the mirrors on day 7. Its return fire is shared by everyone who hunts tonight.</p>
+    <p class="dim" style="font-size:12px;margin-top:4px">Scouted fleet: ${esc(fleetTxt(H.fleet))} · your damage so far ${H.mine}</p>${['c', 'f', 'd'].map(sq).join('')}
+    <button class="big" onclick="sendShips('hunt')" ${DRAFT.orders.some((o) => o.k === 'hunt') ? 'disabled' : ''}>Add Hunt order</button></div>` : ''}
+  <div class="card"><h3>Strike (1 Order${canStrike ? '' : ' · opens on day 3'})</h3>
+    ${canStrike ? `<select id="stt" style="width:100%" onchange="STRIKE_T=this.value">${targets.map(([id, n]) => `<option value="${id}" ${STRIKE_T === id ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+    ${canHunt ? '' : ['c', 'f', 'd'].map(sq).join('')}<p class="dim" style="font-size:11px;margin-top:6px">Win and you take a quarter of their stockpile. Losers keep at least half their ships. Striking someone you have a pact or alliance with breaks your word, and the Houses remember.</p>
+    <button class="big alt" onclick="sendShips('strike')" ${!targets.length ? 'disabled' : ''}>Add Strike order</button>` : '<p class="dim">Worlds are protected for the first two nights.</p>'}</div>
+  <div class="card"><h3>More orders</h3><div class="grid2">
+    <button class="tile" onclick="scoutUI()">Scout<small>1 Order · exact fleet now</small></button>
+    <button class="tile" onclick="lance()" ${V.day < 6 ? 'disabled' : ''}>Rift Lance<small>${V.day < 6 ? 'from day 6' : '8 Power + 3 rare · +10 damage on day 7'}</small></button></div>
+    ${Object.keys(REVEAL).length ? `<div style="margin-top:6px">${Object.entries(REVEAL).map(([t, r]) => `<p style="font-size:12px" class="cy">Scouted ${esc(nameOf(t))}: ${esc(fleetTxt(r.fleet))}, Guns ${r.guns}${r.ward ? `, Ward ${r.ward}` : ''}</p>`).join('')}</div>` : ''}</div>
+  ${V.day >= 5 ? `<div class="card"><h3>Day 7 stance</h3><p style="font-size:12px">What your fleet does in the Reflection if you are not there to choose each round.</p><div class="grid3">
+    ${[['auto', 'Auto'], ['guard', 'Guard'], ['strike', 'Strike']].map(([k, l]) => `<button class="tile${(DRAFT.stance || {}).act === k ? ' o' : ''}" onclick="DRAFT.stance={act:'${k}'};changed()">${l}<small>${k === 'auto' ? 'hit the mirror you hurt most' : k === 'guard' ? 'protect your world' : 'hit the biggest mirror'}</small></button>`).join('')}</div></div>` : ''}
+  <div class="card"><h3>Today's Orders (${ordersLeft()} left)</h3><div class="olist">${DRAFT.orders.map((o, i) => `<span class="otag">${esc(orderLabel(o))}<button onclick="rmOrder(${i})">×</button></span>`).join('') || '<span class="dim" style="font-size:12px">None yet.</span>'}</div></div>${saveLine()}`;
+}
+function train() { const ships = { ...PICK }; if (!sum(ships)) return; addOrder({ k: 'train', ships }); PICK = { c: 0, f: 0, d: 0, w: 0 }; }
+function sendShips(k) { const ships = { ...SENDQ }; if (!sum(ships)) return toast('Pick some ships to send.'); const t = k === 'strike' ? (document.getElementById('stt') || {}).value : undefined;
+  addOrder(k === 'strike' ? { k, t, ships } : { k, ships }); SENDQ = { c: 0, f: 0, d: 0 }; }
+function scoutUI() { const opts = [...V.others.map((o) => [o.pid, o.name]), ...V.houses.map((h) => [h.id, h.name])];
+  openModal(`<div class="title">Scout</div><p class="sub">One Order. You see their exact fleet as soon as the plan saves.</p>${opts.map(([id, n]) => `<button class="big alt" onclick="closeModal();addOrder({k:'scout',t:'${id}'})">${esc(n)}</button>`).join('')}<button class="big" onclick="closeModal()">Cancel</button>`); }
+function lance() { const pay = payRare(3, 2, false) || payRare(3, 2, true); if (!pay) return toast('A Rift Lance needs 3 rare goods of at least 2 kinds.'); addOrder({ k: 'lance', pay }); }
+
+// ---------------- Galaxy ----------------
+let SEL = null;
+function galaxyHTML() {
+  const P = V.me, o = SEL && V.others.find((x) => x.pid === SEL);
+  const pactOut = (pid) => DRAFT.pacts.includes(pid), allyOut = (pid) => DRAFT.orders.some((x) => x.k === 'ally' && x.t === pid);
+  return `<canvas id="map" width="180" height="120" onclick="mapTap(event)"></canvas>
+  <div class="sub" style="padding-top:6px">${V.others.length + 1} sovereigns · tier ${V.tier} · week ${V.week}. Tap a world.</div>
+  ${o ? `<div class="card" style="border-color:#ffd166"><h3>${esc(o.name)} · tier ${o.tier}</h3>
+    <div>${o.ally ? '<span class="tag good">Ally</span>' : ''}${o.pact ? '<span class="tag cy">Pact</span>' : ''}${o.oath ? '<span class="tag warn">Oathbreaker</span>' : ''}${o.safe ? '<span class="tag">Protected</span>' : ''}<span class="tag">Makes ${RARE[o.star]}</span><span class="tag">${o.people} people</span><span class="tag">Renown ${o.renown}</span></div>
+    <p style="font-size:12px;margin-top:6px">Fleet${o.exact ? '' : ' (rough)'}: ${esc(fleetTxt(o.fleet))}</p>
+    <div class="grid2"><button class="tile${pactOut(o.pid) ? ' o' : ''}" onclick="togglePact('${o.pid}')">${pactOut(o.pid) ? 'Pact offered ✓' : V.proposals.pacts.includes(o.pid) ? 'Accept their pact' : 'Offer a pact'}<small>free · no strikes 3 nights</small></button>
+      <button class="tile${allyOut(o.pid) ? ' o' : ''}" onclick="${o.ally ? '' : `allyUI('${o.pid}')`}" ${o.ally ? 'disabled' : ''}>${o.ally ? 'Allies' : allyOut(o.pid) ? 'Alliance asked ✓' : V.proposals.allies.includes(o.pid) ? 'Accept alliance' : 'Propose alliance'}<small>1 Order each · vision, escort, Ward Link</small></button>
+      <button class="tile" onclick="tradeUI('${o.pid}')">Trade<small>free · settles at Nightfall</small></button><button class="tile" onclick="aidUI('${o.pid}')">Send aid<small>free</small></button>
+      ${o.ally ? `<button class="tile" onclick="linkUI('${o.pid}')">Ward Link<small>send Power to their Ward</small></button><button class="tile" onclick="escortUI('${o.pid}')">Escort<small>your ships guard them</small></button>` : ''}</div></div>` : ''}
+  ${V.offers.length ? `<div class="card"><h3>Offers for you</h3>${V.offers.map((x) => `<div class="row"><div class="grow">${esc(nameOf(x.from))} gives ${esc(fmtGoods(x.give))}<small>for your ${esc(fmtGoods(x.want))}</small></div><button class="btn${DRAFT.accept.includes(x.id) ? '' : ' b'}" onclick="toggleAccept('${x.id}')">${DRAFT.accept.includes(x.id) ? 'Accepted ✓' : 'Accept'}</button></div>`).join('')}</div>` : ''}
+  ${DRAFT.offers.length || DRAFT.aid.length || DRAFT.link || DRAFT.escort ? `<div class="card"><h3>Your deals tonight</h3>
+    ${DRAFT.offers.map((x, i) => `<div class="row"><div class="grow">To ${esc(nameOf(x.to))}: ${esc(fmtGoods(x.give))} for ${esc(fmtGoods(x.want))}</div><button class="btn r" onclick="DRAFT.offers.splice(${i},1);changed()">×</button></div>`).join('')}
+    ${DRAFT.aid.map((x, i) => `<div class="row"><div class="grow">Aid to ${esc(nameOf(x.to))}: ${esc(fmtGoods(x.give))}</div><button class="btn r" onclick="DRAFT.aid.splice(${i},1);changed()">×</button></div>`).join('')}
+    ${DRAFT.link ? `<div class="row"><div class="grow">Ward Link: ${DRAFT.link.power} Power to ${esc(nameOf(DRAFT.link.to))}</div><button class="btn r" onclick="DRAFT.link=null;changed()">×</button></div>` : ''}
+    ${DRAFT.escort ? `<div class="row"><div class="grow">Escort ${esc(nameOf(DRAFT.escort.to))}: ${esc(fleetTxt(DRAFT.escort.ships))}</div><button class="btn r" onclick="DRAFT.escort=null;changed()">×</button></div>` : ''}</div>` : ''}
+  <div class="card"><h3>Sovereigns</h3>${V.others.map((x) => `<div class="row" onclick="SEL='${x.pid}';render();window.scrollTo(0,0)"><div class="grow">${esc(x.name)} ${x.ally ? '<span class="good">ally</span>' : x.pact ? '<span class="cy">pact</span>' : ''}${x.oath ? ' <span class="warn">oathbreaker</span>' : ''}
+    <small>tier ${x.tier} · ${x.people} people · fleet ~${sum(x.fleet)} · ${RARE[x.star]}</small></div>${V.proposals.pacts.includes(x.pid) || V.proposals.allies.includes(x.pid) ? '<span class="tag gold">asks you</span>' : ''}</div>`).join('') || '<p class="dim">You are alone here. Invite friends to this galaxy.</p>'}</div>
+  <div class="card"><h3>The Houses</h3>${V.houses.map((h) => `<div class="row"><div class="grow"><span style="color:${h.color}">${esc(h.name)}</span> ${h.hollow ? '<span class="tag pur">hollow</span>' : ''}${h.friend ? '<span class="tag good">friend</span>' : ''}<small>${esc(h.ruler)} · ${h.hollow ? 'takes no tribute' : h.friend ? 'will not raid you' : h.temper} · fleet ~${sum(h.fleet)}</small></div></div>`).join('')}</div>${saveLine()}`;
+}
+function drawMap() { const cv = document.getElementById('map'); if (!cv) return; const c = cv.getContext('2d'), W = cv.width, H = cv.height;
+  c.fillStyle = '#05070f'; c.fillRect(0, 0, W, H); const r = rng(V.id.length * 97 + 3); for (let i = 0; i < 70; i++) px(c, r() * W, r() * H, 1, 1, i % 5 ? '#2a3456' : '#6b78a8');
+  const all = [V.me, ...V.others]; const pos = {}; all.forEach((p, i) => { const a = (i / all.length) * Math.PI * 2 - Math.PI / 2; pos[p.pid] = [W / 2 + Math.cos(a) * W * 0.34, H / 2 + Math.sin(a) * H * 0.34]; });
+  const hp = { h0: [12, H - 12], h1: [W - 14, 12], h2: [W - 14, H - 12] }; V.houses.forEach((h) => (pos[h.id] = hp[h.id]));
+  c.lineWidth = 1; for (const a of V.allies || []) if (pos[a[0]] && pos[a[1]]) { c.strokeStyle = '#6ee7a8'; c.beginPath(); c.moveTo(...pos[a[0]]); c.lineTo(...pos[a[1]]); c.stroke(); }
+  for (const p of V.pacts || []) if (pos[p.a] && pos[p.b]) { c.strokeStyle = '#7fd0e0'; c.setLineDash([2, 2]); c.beginPath(); c.moveTo(...pos[p.a]); c.lineTo(...pos[p.b]); c.stroke(); c.setLineDash([]); }
+  for (const rd of V.raids || []) if (pos[rd.house] && pos[rd.target]) { c.strokeStyle = '#ff5d6c'; c.setLineDash([1, 3]); c.beginPath(); c.moveTo(...pos[rd.house]); c.lineTo(...pos[rd.target]); c.stroke(); c.setLineDash([]); }
+  c.font = '8px SP'; c.textAlign = 'center';
+  for (const p of all) { const [x, y] = pos[p.pid], me = p.pid === V.me.pid; px(c, x - 2, y - 2, 5, 5, me ? '#ffd166' : p.ally ? '#6ee7a8' : '#7fd0e0'); if (SEL === p.pid) { c.strokeStyle = '#ffd166'; c.strokeRect(x - 5, y - 5, 11, 11); }
+    c.fillStyle = me ? '#ffd166' : '#d6dcf2'; c.fillText(me ? 'You' : p.name.slice(0, 9), x, y - 6); }
+  for (const h of V.houses) { const [x, y] = pos[h.id]; px(c, x - 3, y - 3, 6, 6, h.hollow ? '#9fe0ff' : h.color); px(c, x - 1, y - 7, 1, 4, '#ccc'); px(c, x, y - 7, 3, 2, h.color); }
+  if (V.herald && V.herald.here && V.herald.alive) { const x = W / 2, y = H / 2; px(c, x - 3, y - 6, 7, 12, '#2b1640'); px(c, x - 1, y - 4, 3, 1, '#ff5d6c'); c.fillStyle = '#c99bff'; c.fillText(V.herald.name, x, y + 14);
+    if (V.herald.eye && pos[V.herald.eye]) { c.strokeStyle = '#c76bff'; c.setLineDash([1, 2]); c.beginPath(); c.moveTo(x, y); c.lineTo(...pos[V.herald.eye]); c.stroke(); c.setLineDash([]); } }
+  MAPPOS = pos; }
+let MAPPOS = {};
+function mapTap(ev) { const cv = ev.target, b = cv.getBoundingClientRect(), x = (ev.clientX - b.left) * cv.width / b.width, y = (ev.clientY - b.top) * cv.height / b.height;
+  let best = null, bd = 144; for (const o of V.others) { const p = MAPPOS[o.pid]; if (!p) continue; const d = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (d < bd) { bd = d; best = o.pid; } } if (best) { SEL = best; render(); } }
+function togglePact(pid) { const i = DRAFT.pacts.indexOf(pid); if (i >= 0) DRAFT.pacts.splice(i, 1); else DRAFT.pacts.push(pid); changed(); }
+function toggleAccept(id) { const i = DRAFT.accept.indexOf(id); if (i >= 0) DRAFT.accept.splice(i, 1); else DRAFT.accept.push(id); changed(); }
+function allyUI(pid) { const i = DRAFT.orders.findIndex((x) => x.k === 'ally' && x.t === pid); if (i >= 0) return rmOrder(i); addOrder({ k: 'ally', t: pid }); }
+function goodsOpts(sel) { return ['food', 'ore', 'power', ...Object.keys(RARE)].map((k) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${RARE[k] || k[0].toUpperCase() + k.slice(1)}</option>`).join(''); }
+function tradeUI(pid) { const o = V.others.find((x) => x.pid === pid);
+  openModal(`<div class="title">Trade with ${esc(o.name)}</div><p class="sub">Settles at Nightfall if they accept and both of you can still pay. ${esc(o.name)} makes ${RARE[o.star]}.</p>
+  <div class="card"><h3>You give</h3><div class="row"><input id="tgn" type="number" min="1" value="2" style="width:70px"><select id="tgk">${goodsOpts(V.me.star)}</select></div>
+  <h3 style="margin-top:10px">You want</h3><div class="row"><input id="twn" type="number" min="1" value="2" style="width:70px"><select id="twk">${goodsOpts(o.star)}</select></div></div>
+  <button class="big" onclick="DRAFT.offers.push({to:'${pid}',give:{[tgk.value]:+tgn.value},want:{[twk.value]:+twn.value}});closeModal();changed()">Offer trade</button><button class="big alt" onclick="closeModal()">Cancel</button>`); }
+function aidUI(pid) { openModal(`<div class="title">Send aid to ${esc(nameOf(pid))}</div><div class="card"><div class="row"><input id="agn" type="number" min="1" value="5" style="width:70px"><select id="agk">${goodsOpts('food')}</select></div></div>
+  <button class="big" onclick="DRAFT.aid.push({to:'${pid}',give:{[agk.value]:+agn.value}});closeModal();changed()">Send at Nightfall</button><button class="big alt" onclick="closeModal()">Cancel</button>`); }
+function linkUI(pid) { openModal(`<div class="title">Ward Link to ${esc(nameOf(pid))}</div><p class="sub">Your Power goes straight into their Ward tonight.</p><div class="card"><div class="row">Power <input id="lpw" type="number" min="1" max="${V.me.res.power}" value="${Math.min(5, V.me.res.power)}" style="width:80px"></div></div>
+  <button class="big" onclick="DRAFT.link={to:'${pid}',power:+lpw.value};closeModal();changed()">Link Wards</button><button class="big alt" onclick="closeModal()">Cancel</button>`); }
+function escortUI(pid) { const F = V.me.fleet; openModal(`<div class="title">Escort ${esc(nameOf(pid))}</div><p class="sub">These ships spend tonight at their world: they defend it and add to its Ward, not yours.</p>
+  <div class="card">${['c', 'f', 'd', 'w'].map((k) => `<div class="row"><span class="grow">${SHIP[k].n}s (${F[k] || 0})</span><input id="es_${k}" type="number" min="0" max="${F[k] || 0}" value="0" style="width:70px"></div>`).join('')}</div>
+  <button class="big" onclick="sendEscort('${pid}')">Send escort</button><button class="big alt" onclick="closeModal()">Cancel</button>`); }
+function sendEscort(pid) { const v = (k) => +document.getElementById('es_' + k).value || 0; DRAFT.escort = { to: pid, ships: { c: v('c'), f: v('f'), d: v('d'), w: v('w') } }; closeModal(); changed(); }
+
+// ---------------- Council ----------------
+function councilHTML() {
+  const P = V.me, raidsTonight = V.raids.filter((r) => r.target === P.pid && r.night === V.day), raids = V.raids;
+  const price = V.housePrice || 5, buyN = sum(DRAFT.buy || {});
+  return `${resBar()}<div class="card"><h3>The Council</h3>${V.active ? `<p class="gold">In force today: ${esc(V.active.text)}</p>` : '<p class="dim">No law in force today.</p>'}
+    ${V.law ? `<p style="margin-top:8px">Tonight's vote: <b>${esc(LAW_N[V.law.key])}</b>. ${esc(V.law.text)} If it passes it rules tomorrow. The three Houses vote too.</p>
+    <div class="grid2"><button class="tile${DRAFT.vote === 'yes' ? ' o' : ''}" onclick="DRAFT.vote='yes';changed()">Vote yes</button><button class="tile${DRAFT.vote === 'no' ? ' o' : ''}" onclick="DRAFT.vote='no';changed()">Vote no</button></div>` : '<p class="dim" style="margin-top:6px">The Council sits on days 4, 5 and 6.</p>'}
+    ${P.oath ? '<p class="warn" style="margin-top:6px">You broke your word this week: the Council will not count your vote.</p>' : ''}</div>
+  <div class="card"><h3>House raids</h3>${raids.length ? raids.map((r) => { const h = V.houses.find((x) => x.id === r.house) || {}; const me = r.target === P.pid;
+    return `<div class="row"><div class="grow">${esc(h.name)} → ${esc(nameOf(r.target))}<small>night ${r.night}${me ? ' · <span class="warn">you</span>' : ''}${h.hollow ? ' · hollow: no tribute' : ''}</small></div>${me && r.night === V.day && !h.hollow ? `<button class="btn${DRAFT.tribute ? '' : ' g'}" onclick="DRAFT.tribute=!DRAFT.tribute;changed()">${DRAFT.tribute ? 'Paying tribute ✓' : 'Pay tribute'}</button>` : ''}</div>`; }).join('') : '<p class="dim">No raids announced. Houses name their target a day ahead.</p>'}
+    ${raidsTonight.length ? '<p class="dim" style="font-size:11px;margin-top:6px">Tribute hands over 30% of your Food, Ore and Power instead of fighting. Lose a fight and they take 30% and cut your output for 2 nights. Beat the House in a strike tonight and the raid is called off.</p>' : ''}</div>
+  ${(V.houses[1] || {}).hollow ? '' : `<div class="card"><h3>House Ost sells rare goods</h3><p style="font-size:12px">${price} Ore each, up to 4 a day. Arrives at Nightfall.</p>
+    <div class="grid3">${Object.keys(RARE).filter((k) => k !== P.star).map((k) => `<button class="tile${(DRAFT.buy || {})[k] ? ' o' : ''}" onclick="buyRare('${k}')">${RARE_IC[k]} ${RARE[k]}<small>${(DRAFT.buy || {})[k] || 0} bought</small></button>`).join('')}</div>
+    ${buyN ? `<button class="big alt" onclick="DRAFT.buy=null;changed()">Cancel purchase (${buyN * price} Ore)</button>` : ''}</div>`}
+  <div class="card"><h3>Your rare goods</h3><p>${Object.entries(P.rare).filter(([, n]) => n > 0).map(([k, n]) => `${RARE_IC[k]} ${n} ${RARE[k]}`).join(' · ') || 'none'}</p><p class="dim" style="font-size:11px;margin-top:4px">Level 4-5 districts need 2 goods from other stars. Rift Lances need 3 of 2 kinds.</p></div>${saveLine()}`;
+}
+function buyRare(k) { DRAFT.buy = DRAFT.buy || {}; if (sum(DRAFT.buy) >= 4) return toast('House Ost sells at most 4 a day.'); DRAFT.buy[k] = (DRAFT.buy[k] || 0) + 1; changed(); }
+
+// ---------------- Sovereign: story, codex, research, chronicle, admin ----------------
+let PROF = null;
+function sovStory() { const st = V.story || {}, H = V.herald;
+  return `<div class="card"><h3>${st.cycle > 1 ? 'Cycle ' + roman(st.cycle) + ' · ' : ''}Chapter ${st.chapter} of ${st.of}</h3><p class="gold" style="font-size:16px">${esc(st.title)}</p><p style="margin-top:6px">${esc(st.intro)}</p>
+    ${st.finaleNote ? `<p class="pur" style="margin-top:6px">${esc(st.finaleNote)}</p>` : ''}<p class="pur" style="margin-top:8px">"${esc(V.oracle)}"</p></div>
+  ${H ? `<div class="card" style="border-color:#c76bff"><h3 class="pur">${esc(H.name)}</h3><p>${H.alive ? (H.here ? `In the Verge: ${H.hull}/${H.hull0} hull. ${esc(H.eyeLine || '')}` : esc(H.announce)) : 'Slain this week.'}</p></div>` : ''}
+  <div class="card codex"><h3>Codex · ${(V.codex || []).length} entries</h3>${(V.codex || []).slice().reverse().map((c) => `<details><summary class="gold" style="font-size:13px;margin-top:6px">▸ ${esc(c.title)} <span class="dim" style="font-size:11px">week ${c.week}</span></summary><p>${esc(c.text)}</p></details>`).join('') || '<p class="dim">Nothing yet. Slay Heralds and seal the rifts to learn what the glass is hiding.</p>'}</div>`; }
+function sovHTML() { if (!PROF) loadProf();
+  return `${sovStory()}<div class="card"><h3>You</h3><p>${esc(V.me.name)} · ${RARE[V.me.star]} star · tier ${V.me.tierN} · Renown ${V.me.renown} · ${V.me.shards} Rift Shards this week</p>
+    ${PROF ? `<p class="dim" style="font-size:12px;margin-top:4px">${PROF.profile.weeks} weeks played · ${PROF.profile.wins} sealed · ${PROF.profile.techPts} research points</p>` : ''}</div>
+  ${PROF ? `<div class="card"><h3>Research (kept forever)</h3>${Object.entries(PROF.techs).map(([k, t]) => { const L = (PROF.profile.tech || {})[k] || 0;
+    return `<div class="row"><div class="grow">${esc(t.name)} ${L}/${t.max}<small>${esc(t.text)}</small></div><button class="btn" onclick="buyTech('${k}')" ${L >= t.max || PROF.profile.techPts < L + 1 ? 'disabled' : ''}>${L >= t.max ? 'Done' : `${L + 1} pt${L ? 's' : ''}`}</button></div>`; }).join('')}
+    <p class="dim" style="font-size:11px;margin-top:6px">You earn research points at the end of each week: more for a sealed week and for doing more of the work.</p></div>` : ''}
+  <div class="card"><h3>Chronicle</h3>${(V.chronicle || []).slice().reverse().map((c) => `<p style="font-size:12px;margin-bottom:6px" class="${c.won ? 'good' : 'dim'}">${esc(c.text)}</p>`).join('') || '<p class="dim">The first week is still being written.</p>'}</div>
+  ${ADM || LOCAL ? adminHTML() : ''}
+  <button class="big alt" onclick="leave()">Leave this galaxy</button><a class="big alt" href="index.html">Back to Star Sovereign</a>`; }
+async function loadProf() { const r = await api('profile'); if (r.ok) { PROF = r; if (TAB === 'sov') render(); } }
+async function buyTech(k) { const r = await api('tech', { line: k }); toast(r.msg, r.ok); PROF = null; await loadProf(); refresh(); }
+async function leave() { if (!confirm('Leave this galaxy? Your home buildings and research stay with you.')) return; const r = await api('leave'); LIST = r; V = null; showLobby(r.msg); }
+function adminHTML() { return `<div class="card" style="border-color:#ff5d6c"><h3 class="warn">Admin (testing)</h3>
+  <div class="grid2"><button class="tile" onclick="adm('nextnight')">Next Nightfall<small>runs tonight now</small></button><button class="tile" onclick="admStory()">Jump to chapter<small>restarts the week</small></button>
+  <button class="tile" onclick="admLive(true)">Make it live<small>every player sees Nightfall</small></button><button class="tile" onclick="admLive(false)">Hide it<small>admins only</small></button>
+  ${LOCAL ? '<button class="tile" onclick="devBots()">Add 4 bots<small>local test server only</small></button>' : ''}</div></div>`; }
+async function adm(act, extra) { if (!ADM && !LOCAL) return; const r = await api('admin', { pass: (ADM && ADM.pass) || '1234', act, gid: V.id, ...(extra || {}) }); toast(r.msg, r.ok); await refresh(); }
+function admStory() { const ch = prompt('Chapter 1-6?', '1'); if (!ch) return; const cy = prompt('Cycle?', '1') || '1'; adm('story', { chapter: ch, cycle: cy }); }
+async function admLive(on) { const r = await api('admin', { pass: (ADM && ADM.pass) || '1234', act: 'live', on }); toast(r.msg, r.ok); }
+async function devBots() { const r = await fetch('/dev/bots', { method: 'POST', body: JSON.stringify({ n: 4, gid: V.id }) }); toast('Bots: ' + (await r.json()).out.join(' / '), true); refresh(); }
+
+// ---------------- the Reflection ----------------
+let MV = null;
+function reflectHTML() {
+  const R = V.reflection, P = V.me, mine = V.myMove, rifts = R.rifts;
+  const label = (x) => x.name || (x.of === P.pid ? 'Your mirror' : `${nameOf(x.of)}'s mirror`);
+  const rows = rifts.map((x) => { const f = x.hull / Math.max(1, x.hull0); return `<div class="row" ${x.sealed ? '' : `onclick="pickMove('strike','${x.of}')"`} style="${MV && MV.t === x.of && (MV.act === 'strike' || MV.act === 'lance') ? 'border-color:#ffd166' : ''}${x.boss ? ';border-color:#c76bff' : ''}">
+    <div class="grow">${esc(label(x))}${x.boss ? ' <span class="tag pur">boss</span>' : ''}${x.face ? ` <small>wears ${esc(nameOf(x.face))}'s face</small>` : ''}<small>${x.sealed ? '<span class="good">SEALED ✓</span>' : esc(fleetTxt(x.fl)) + ' · ' + x.hull + ' hull'}</small></div>
+    <div class="hp" style="max-width:90px"><i style="width:${x.sealed ? 0 : Math.round(f * 100)}%"></i></div></div>`; }).join('');
+  const worlds = [P, ...V.others].map((p) => `<div class="row"><div class="grow">${esc(p.pid === P.pid ? 'Your world' : p.name)}</div><div class="hp" style="max-width:120px"><i class="w" style="width:${p.hp ?? 100}%"></i></div><span style="font-size:11px">${p.hp ?? 100}</span></div>`).join('');
+  const log = (R.log || []).slice().reverse().map((l) => l.events.filter((e) => ['sealed', 'face', 'mend'].includes(e.k) || e.who === P.pid || e.t === P.pid).map((e) => e.k === 'sealed' ? `<p class="g">Round ${l.round}: ${esc(e.name || label({ of: e.rift }))} sealed${e.by === P.pid ? ' by you' : ''}.</p>`
+    : e.k === 'face' ? `<p class="p">${esc(fill(e.text, nameOf(e.t)))}</p>` : e.k === 'mend' ? `<p class="p">Round ${l.round}: ${esc(label({ of: e.rift }))} mended ${e.ships} ships.</p>`
+    : e.k === 'strike' || e.k === 'lance' ? `<p class="y">Round ${l.round}: you hit ${esc(label(rifts.find((x) => x.of === e.t) || { of: e.t }))} for ${e.dmg}${e.k === 'lance' ? ' with a Rift Lance' : ''}.</p>`
+    : e.k === 'mirrorhit' && e.t === P.pid ? `<p class="r">Round ${l.round}: ${esc(label(rifts.find((x) => x.of === e.rift) || { of: e.rift }))} hit your world for ${e.dmg}.</p>` : e.k === 'ret' ? `<p class="r">Round ${l.round}: return fire cost you ${esc(fleetTxt(e.lost))}.</p>` : '').join('')).join('');
+  return `<canvas id="refl" width="180" height="90"></canvas>
+  <div class="sub" style="padding-top:6px">Round <b class="gold">${R.round}/${R.rounds}</b> · ${R.kind === 'reflection' ? 'Every rift sends a mirror of one fleet. Your ships counter someone else\'s mirror best.' : esc(R.note || '')}</div>
+  ${R.round === 1 && (R.opening || []).length ? `<div class="log">${R.opening.map((e) => `<p class="p">${esc(e.text)}</p>`).join('')}</div>` : ''}
+  <div class="card"><h3>The rifts (tap to strike)</h3>${rows}</div>
+  <div class="card"><h3>Your move this round${mine ? ' · <span class="good">locked in</span>' : ''}</h3><div class="grid2">
+    <button class="tile${MV && MV.act === 'guard' ? ' o' : ''}" onclick="pickMove('guard')">Guard<small>your world and guns ×1.4</small></button>
+    <button class="tile${MV && MV.act === 'lance' ? ' o' : ''}" onclick="pickMove('lance')" ${P.lances ? '' : 'disabled'}>Rift Lance<small>${P.lances} left · +10 damage</small></button>
+    <button class="tile${MV && MV.act === 'cover' ? ' o' : ''}" onclick="coverUI()">Cover a world<small>half your Ward shields them</small></button>
+    <button class="tile" onclick="autoMove()">Auto<small>hit what your fleet hurts most</small></button></div>
+    <p style="font-size:12px;margin-top:6px">${MV ? `Chosen: ${esc(MV.act === 'cover' ? 'cover ' + nameOf(MV.t) : MV.act === 'guard' ? 'guard' : (MV.act === 'lance' ? 'Lance ' : 'strike ') + label(rifts.find((x) => x.of === MV.t) || { of: MV.t }))}` : mine ? `Locked: ${esc(mine.act)} ${esc(mine.t ? nameOf(mine.t) : '')}` : 'Pick a rift, or a move. If you do nothing, your day-6 stance plays for you.'}</p>
+    <button class="big" onclick="sendMove()" ${MV ? '' : 'disabled'}>Lock in my move</button></div>
+  <div class="card"><h3>The worlds</h3>${worlds}</div>${log ? `<div class="log">${log}</div>` : ''}`;
+}
+function pickMove(act, t) { if (act === 'lance') { const tgt = MV && MV.t || (V.reflection.rifts.find((x) => !x.sealed) || {}).of; MV = { act, t: tgt }; } else MV = { act, t }; render(); reflAnim(); }
+function coverUI() { openModal(`<div class="title">Cover a world</div>${V.others.map((o) => `<button class="big alt" onclick="closeModal();pickMove('cover','${o.pid}')">${esc(o.name)} (${o.hp ?? 100})</button>`).join('')}<button class="big" onclick="closeModal()">Cancel</button>`); }
+function autoMove() { const open = V.reflection.rifts.filter((x) => !x.sealed); if (!open.length) return; const big = open.sort((a, b) => b.hull - a.hull)[0]; MV = { act: V.me.lances ? 'lance' : 'strike', t: big.of }; render(); }
+async function sendMove() { if (!MV) return; const r = await api('move', MV); if (!r.ok) return toast(r.msg); toast('Move locked in. The round resolves when everyone has moved, or when the timer runs out.', true); MV = null; V = r.view; render(); }
+function reflAnim() {}
+const _render = render; render = function () { _render(); if (V && V.phase === 'reflect') { cancelAnimationFrame(ANIM.raf); const cv = document.getElementById('refl'); if (!cv) return; const c = cv.getContext('2d');
+  const loop = (t) => { if (!document.body.contains(cv)) return; const W = cv.width, H = cv.height, rf = V.reflection.rifts; sky(c, W, H, t, 7, 9);
+    rf.forEach((x, i) => { const cx = 14 + (i + 0.5) * ((W - 28) / rf.length), f = x.hull / Math.max(1, x.hull0);
+      if (!x.sealed) { for (let k = 0; k < 8; k++) px(c, cx + Math.sin(t / 200 + k + i) * 2, 4 + k * 4, 1, 4, x.boss ? '#ff5d6c' : PAL.rift);
+        const n = Math.max(1, Math.round(f * 6)); for (let k = 0; k < n; k++) px(c, cx - 6 + (k % 3) * 5, 40 + Math.floor(k / 3) * 5 + Math.sin(t / 300 + k) * 1.5, 4, 2, x.boss ? '#ff8a7a' : '#d8a0ff'); }
+      else { px(c, cx - 3, 14, 6, 6, '#6ee7a8'); } });
+    px(c, 0, H - 14, W, 14, '#1d3a24'); const ws = [V.me, ...V.others]; ws.forEach((p, i) => { const x = 10 + (i + 0.5) * ((W - 20) / ws.length); px(c, x - 3, H - 20, 7, 6, p.pid === V.me.pid ? '#ffd166' : '#7fd0e0'); px(c, x - 3, H - 22, Math.round(7 * (p.hp ?? 100) / 100), 1, '#6ee7a8'); });
+    ANIM.raf = requestAnimationFrame(loop); }; ANIM.raf = requestAnimationFrame(loop); } };
+
+boot();
+</script></body></html>
