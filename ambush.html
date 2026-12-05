@@ -8,11 +8,12 @@
 :root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#000;color:#e6e8f0;font:16px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#v{image-rendering:pixelated;image-rendering:crisp-edges}
-.card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,460px);max-height:92vh;overflow:auto;background:#0b1226ee;border:3px solid #3d5185;padding:16px 16px 12px;z-index:5}
+.card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,460px);max-height:92vh;max-height:calc(100dvh - 24px);overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#0b1226ee;border:3px solid #3d5185;padding:16px 16px 12px;z-index:5}
 .card h2{margin:0 0 8px;font-size:20px;color:#ffcf5a}.card p{margin:0 0 10px}.card .ph{color:#8d98b8;font-size:12px}
 .card button{display:block;width:100%;min-height:44px;margin:8px 0 0;background:#1d2a52;color:#e6e8f0;border:3px solid #4f66a8;font:inherit;text-align:left;padding:8px 10px;cursor:pointer}
 .card button small{display:block;color:#9fd0c0;font-size:13px}.card button.bad small{color:#ff9a5c}.card button:focus-visible{outline:3px solid #ffcf5a}
-.card .row{display:flex;gap:8px}.card .row button{flex:1;text-align:center}.card .row button.on{border-color:#ffcf5a;color:#ffcf5a}
+@media(max-height:560px),(max-width:420px){.card{font-size:14px;line-height:1.35;padding:12px 12px 10px}.card h2{font-size:17px}.card button small{font-size:12px}}
+.card .hsv{display:block;width:100%;height:auto;margin:2px 0 8px;font:11px ui-monospace,monospace}.card .row{display:flex;gap:8px}.card .row button{flex:1;text-align:center}.card .row button.on{border-color:#ffcf5a;color:#ffcf5a}
 .who{color:#e8c468}.mor{color:#7fe0a8}.yc{color:#9fd0ff}
 .hb{position:fixed;z-index:3;border-radius:50%;color:#fff;font:700 13px ui-monospace,monospace;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.1}
 #fire{right:14px;bottom:calc(env(safe-area-inset-bottom) + 16px);width:88px;height:88px;background:#a01a2cdd;border:4px solid #ff6b5e;font-size:15px}
@@ -29,7 +30,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#v{image-rend
 <div id="admgate" style="position:fixed;inset:0;z-index:99;background:#050812;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center"><div><h2 style="color:#ffcf5a;margin:0 0 10px">The Ambush</h2><p id="admmsg">Checking admin sign-in...</p><p><a href="/" style="color:#9fd0c0">Back to the game</a></p></div></div>
 <script>
 // Admin only: the game's Admin menu passes the sign-in here; the server must accept the password before the prototype shows.
-(async()=>{const m=document.getElementById('admmsg'),deny=t=>{m.textContent=t||'Admin only. Sign in on the Admin screen in the game, then open The Ambush from there.'};
+(async()=>{try{if(parent!==window&&parent.ambCfgNow&&parent.ambCfgNow()){document.getElementById('admgate').remove();return}}catch(e){}const m=document.getElementById('admmsg'),deny=t=>{m.textContent=t||'Admin only. Sign in on the Admin screen in the game, then open The Ambush from there.'};
  let a=null;try{a=JSON.parse(sessionStorage.getItem('ss2_adm')||'null')}catch(e){}
  if(!a||!a.pass)return deny();
  try{const r=await fetch('/api/systems',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({id:a.id,op:'admin',pass:a.pass,act:'list'})});const j=await r.json();
@@ -390,15 +391,30 @@ function live(){return S.phase===2||(S.phase===1&&S.wing.hp>0&&!S.wesc)}
 const WHO={dreth:['DRETH','#e8c468'],yard:['FEYRA YARD','#9fd0ff'],you:['YOU','#e6e8f0']};
 function say(id,who,t,force){if(S.said[id]&&!force)return;S.said[id]=1;S.radio.push({who,t,a:0})}
 // ---------------- screens (all text = PLACEHOLDER) ----------------
+const GM=(()=>{try{return parent!==window&&parent.ambCfgNow?parent.ambCfgNow():null}catch(e){return null}})();
 function intro(){hud(false);run=false;S=newState();models();drawScene(0);overlay();
  card(`<h2>Feyra Yard, high orbit</h2><p>You and <span class="who">Dreth</span> came up to Feyra Yard, the Federation's neutral shipyard, to sign for the hulls you were buying. Two raiders in pirate paint come out of the planet's shadow.</p>
  <p>Their first pass hits berths nine and eleven: yours. Their second hits the dock where your shuttle was moored. Nothing else on the yard is burning.</p>
  <p><span class="who">Dreth</span>: "That weave. I taught it to one cadet in my life. That's Mor."</p>
  <p class="yc">Yard Control lends you two interceptors.</p><p class="ph">Placeholder text: names and lines are yours to write.</p>
+ <button id="b0">How to play<small>Four quick cards: the fight, steering, locking on, staying alive.</small></button>
  <button id="b1">Launch with Dreth<small>Phase 1: shoot down Mor's wingman while Mor duels Dreth. Phase 2: you and Dreth against Mor; only your guns and missiles count. Under 40% damage to Mor you lose (penalty, Dreth injured); 80%+ cripples him and gives you the choices.</small></button>
  <button id="b2" class="bad">Stay out of it<small>Mor turns back and burns the rest of the berths: every hull you were buying.</small></button>`);
- $('b1').onclick=controls;$('b2').onclick=()=>result('refuse')}
-function controls(){let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
+ $('b0').onclick=()=>howto(0);$('b1').onclick=controls;if(GM){$('b2').remove();const ph=ui.querySelector('.ph');if(ph)ph.remove()}else $('b2').onclick=()=>result('refuse')}
+// ---------------- How to play (12-02): four short cards, opened from the briefing ----------------
+const HT=[
+ ['The fight',`<svg viewBox="0 0 300 70" class="hsv"><rect x="4" y="22" width="130" height="26" fill="#13203f" stroke="#3fb0a0"/><text x="69" y="39" fill="#9fd0c0" text-anchor="middle">PHASE 1 · WINGMAN</text><path d="M140 35h14" stroke="#ffcf5a" stroke-width="3"/><path d="M152 29l8 6-8 6z" fill="#ffcf5a"/><rect x="166" y="22" width="130" height="26" fill="#13203f" stroke="#ff6b5e"/><text x="231" y="39" fill="#ffb0a8" text-anchor="middle">PHASE 2 · MOR</text><text x="69" y="64" fill="#8d98b8" text-anchor="middle" font-size="10">Dreth duels Mor</text><text x="231" y="64" fill="#8d98b8" text-anchor="middle" font-size="10">you and Dreth vs Mor</text></svg>
+ <p><b>Phase 1:</b> shoot down Mor's wingman while Dreth keeps Mor busy. <b>Phase 2:</b> you and Dreth against Mor. Only <b>your</b> hits count.</p><p>Damage Mor <b>80%+</b> to cripple him and earn the choices. Under <b>40%</b> is a loss.</p>`],
+ ['Steering',`<svg viewBox="0 0 300 90" class="hsv"><circle cx="110" cy="45" r="26" fill="none" stroke="#ffffffbb" stroke-width="2"/><path d="M70 45h12M88 45h0M138 45h12M110 5v12M110 73v12" stroke="#ffcf5a" stroke-width="3"/><path d="M98 45h-8M122 45h8M110 33v-8M110 57v8" stroke="#ffcf5a" stroke-width="3"/><text x="110" y="88" fill="#8d98b8" text-anchor="middle" font-size="10">circle: steer · cross: guns</text><circle cx="240" cy="48" r="26" fill="none" stroke="#ffffff44" stroke-width="2"/><circle cx="252" cy="40" r="10" fill="#ffffff55"/><text x="240" y="88" fill="#8d98b8" text-anchor="middle" font-size="10">left thumb: stick</text></svg>
+ <p>Your fighter turns toward the <b>steering circle</b>; the small <b>cross</b> is where your guns point. The ship levels itself, so you only steer.</p><p><b>Touch:</b> left thumb is the stick, hold <b>FIRE</b>. <b>Keys:</b> arrows to steer, Space to fire. Tilt also works on phones.</p>`],
+ ['Locking on',`<svg viewBox="0 0 300 90" class="hsv"><rect x="128" y="27" width="44" height="36" fill="none" stroke="#7fe0a8" stroke-width="2"/><path d="M128 40v-13h13M172 40v-13h-13M128 50v13h13M172 50v13h-13" stroke="#7fe0a8" stroke-width="2"/><path d="M118 45a32 32 0 0 1 18-28" fill="none" stroke="#ff9a3c" stroke-width="3"/><path d="M182 45a32 32 0 0 1-18 28" fill="none" stroke="#ff9a3c" stroke-width="3"/><circle cx="200" cy="38" r="5" fill="none" stroke="#7fe0a8"/><text x="150" y="88" fill="#8d98b8" text-anchor="middle" font-size="10">keep him near the cross: the orange ring closes</text></svg>
+ <p>Keep the target near your cross and the <b>orange ring</b> closes. Once locked, your shots bend onto him and <b>MSL</b> fires a homing missile (you have 4).</p><p>Off screen, an arrow at the edge points to him.</p>`],
+ ['Staying alive',`<svg viewBox="0 0 300 80" class="hsv"><rect x="20" y="10" width="160" height="26" fill="#1a1400"/><path d="M20 36l14-26h10l-14 26zM50 36l14-26h10l-14 26zM80 36l14-26h10l-14 26zM110 36l14-26h10l-14 26zM140 36l14-26h10l-14 26z" fill="#ffcc0066"/><text x="100" y="28" fill="#ffcc00" text-anchor="middle" font-weight="bold">MISSILE</text><rect x="200" y="8" width="76" height="30" fill="#1d2a52" stroke="#ff9a5c" stroke-width="3"/><text x="238" y="28" fill="#ff9a5c" text-anchor="middle" font-weight="bold">FLR</text><rect x="20" y="52" width="256" height="8" fill="#22283a"/><rect x="20" y="52" width="190" height="8" fill="#ff6b5e"/><text x="148" y="76" fill="#8d98b8" text-anchor="middle" font-size="10">gun heat: fire in bursts</text></svg>
+ <p><b>Missile warning:</b> tap <b>FLR</b> (or F) to drop flares; they take 5 s to reload. Guns <b>overheat</b>, so fire in bursts.</p><p>Your hull goes Operational, Damaged, Partially disabled, Disabled. Watch it in the top bar.</p>`]];
+function howto(n){n=n||0;const[h,b]=HT[n];
+ card(`<p class="ph">How to play · ${n+1} of ${HT.length}</p><h2>${h}</h2>${b}<div class="row">${n?'<button id="hb">Back</button>':'<button id="hx">Briefing</button>'}<button id="hn">${n<HT.length-1?'Next':'Launch with Dreth'}</button></div>`);
+ if($('hb'))$('hb').onclick=()=>howto(n-1);if($('hx'))$('hx').onclick=intro;$('hn').onclick=()=>n<HT.length-1?howto(n+1):controls();$('hn').focus()}
+function controls(){let framed=false;try{framed=window.self!==window.top&&!GM}catch(e){framed=true}
  const canTilt=!framed&&typeof DeviceOrientationEvent!=='undefined'&&matchMedia('(pointer:coarse)').matches;
  card(`<h2>Controls</h2><p>Your fighter turns toward the <b>steering circle</b>; the small <b>cross</b> is where your guns point. The ship levels itself, so you only steer.</p>
  <p><b>Lock on:</b> keep the target near the cross and the orange ring closes. Locked, your shots bend onto him and <b>MSL</b> fires a homing missile (4).</p>
@@ -694,12 +710,12 @@ function result(k,d,wk){const T={refuse:['You stay out of it','Mor turns back an
  hurt:['He gets away, hurt',(S&&S.why==='lost'?'He disables you before you can finish it. ':'')+'His ship trails smoke into the jump. Tav hears Mor is "resting" for a while. Without wreckage, you have nothing you can use.','No penalty (40%+ damage). Proposed: Mor out ~2 turns (Thal Readiness lower). No choices: only crippling him (80%+) gives you those.'],
  crippled:['Crippled: he runs','You shot his ship to pieces. He jumps out trailing fire and leaves half his hull drifting over Feyra: Thal parts, Thal serials. You have proof.','Proposed: Mor out ~4 turns (Thal Readiness much lower; better Summit odds).']}[k];
  card(`<h2>${T[0]}</h2>${d!=null?`<p>Damage to Mor: <b>${Math.round(d)}%</b>${wk?' · <span class="mor">wingman shot down</span>':''}</p>`:''}<p>${T[1]}</p>${wk?'<p>The wingman does not jump out. Mor will know who fired that shot.</p>':S&&S.wesc?'<p>The wingman got away.</p>':''}
- ${k!=='refuse'?'<p class="ph">Someone knew which berths were yours, and that you would be aboard. (Placeholder hint for later.)</p>':''}<p class="ph">${T[2]}</p>
- ${k!=='crippled'?'<button id="again">Play again</button>':`<p>You have his wreckage. You know it was <span class="mor">Mor</span>. What do you do with it?</p>
- <button data-s="expose">Expose him<small>His wreckage goes to every court. War Tension up; Marrane weakened.</small></button>
- <button data-s="keep">Keep his secret<small>Mor owes you. He keeps his debts in a ledger.</small></button>
- <button data-s="hold">Hold it for the Summit<small>Leverage at Kessar Reach.</small></button>`}`);
- if($('again'))$('again').onclick=intro;ui.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s={expose:'You expose him.',keep:'You keep his secret. Somewhere, a debt is written down.',hold:'You hold it. Kessar Reach is a long way off.'}[b.dataset.s];
+ ${k!=='refuse'?'<p class="ph">Someone knew which berths were yours, and that you would be aboard. '+(GM?'':'(Placeholder hint for later.)')+'</p>':''}<p class="ph">${GM?GM.fx[k]:T[2]}</p>
+ ${k!=='crippled'?(GM?'<button id="cont">Continue</button>':'<button id="again">Play again</button>'):`<p>You have his wreckage. You know it was <span class="mor">Mor</span>. What do you do with it?</p>
+ <button data-s="expose">Expose him<small>${GM?GM.fx.expose:'His wreckage goes to every court. War Tension up; Marrane weakened.'}</small></button>
+ <button data-s="keep">Keep his secret<small>${GM?GM.fx.keep:'Mor owes you. He keeps his debts in a ledger.'}</small></button>
+ <button data-s="hold">Hold it for the Summit<small>${GM?GM.fx.hold:'Leverage at Kessar Reach.'}</small></button>`}`);
+ if($('again'))$('again').onclick=intro;if($('cont'))$('cont').onclick=()=>{run=false;GM.done({k,d,wk})};ui.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(GM){run=false;return GM.done({k,d,wk,s:b.dataset.s})}const s={expose:'You expose him.',keep:'You keep his secret. Somewhere, a debt is written down.',hold:'You hold it. Kessar Reach is a long way off.'}[b.dataset.s];
   card(`<h2>${s}</h2><p class="ph">End of prototype. Effects are proposals; they get measured before anything goes in the game.</p><button id="again">Play again</button>`);$('again').onclick=intro})}
 window.__st=()=>S?{nEM:S.nEM||0,nFl:S.nFl||0,fl:S.fl.length,em:S.ms.filter(m=>m.own==='en').length,pos:[S.pos.x|0,S.pos.y|0,S.pos.z|0],la:S.launch,ph:S.phase,cin:S.cin,cut:S.cut,t:S.t,w:S.wing.hp,d:dmgPct(),hull:S.hull,run,msl:S.msl,lock:S.lock}:null;
 intro();

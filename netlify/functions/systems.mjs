@@ -16,6 +16,38 @@
 import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
 
+// ---------- safe storage (12-04) ----------
+// Every store reads with strong consistency (Netlify's default is eventual: a read can be up to 60 s old).
+// Writers to one galaxy take a short lease first (a "lock" blob claimed with onlyIfNew / onlyIfMatch),
+// so two calls can never read-modify-write the same galaxy at once (no lost or rolled-back saves).
+const strong = (name) => getStore({ name, consistency: "strong" });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const LEASE_MS = 20000, LEASE_WAIT = 6000;
+async function lease(st, key = "lock") {
+  const me = Math.random().toString(36).slice(2), t0 = Date.now();
+  while (Date.now() - t0 < LEASE_WAIT) {
+    const r = await st.setJSON(key, { o: me, u: Date.now() + LEASE_MS }, { onlyIfNew: true });
+    if (r && r.modified) return { st, key, me };
+    const cur = await st.getWithMetadata(key, { type: "json" });
+    if (cur && (!cur.data || !cur.data.o || cur.data.u < Date.now())) { // free, or its holder died: take it over
+      const r2 = await st.setJSON(key, { o: me, u: Date.now() + LEASE_MS }, { onlyIfMatch: cur.etag });
+      if (r2 && r2.modified) return { st, key, me };
+    }
+    await sleep(60 + Math.random() * 140);
+  }
+  return null;
+}
+async function unlease(L) { if (!L) return; try { const cur = await L.st.getWithMetadata(L.key, { type: "json" });
+  if (cur && cur.data && cur.data.o === L.me) await L.st.setJSON(L.key, { o: "", u: 0 }, { onlyIfMatch: cur.etag }); } catch {} }
+async function withLease(st, fn) { const L = await lease(st); if (!L) return busy(); try { return await fn(); } finally { await unlease(L); } }
+const busy = () => Response.json({ ok: false, busy: true, msg: "The galaxy is busy for a moment. Trying again." }, { status: 409, headers: { "Cache-Control": "no-store" } });
+// one blob, updated safely without a lease (optimistic: re-read and retry if someone else wrote first)
+async function upd(st, key, fn, dflt) { for (let i = 0; i < 8; i++) {
+  const cur = await st.getWithMetadata(key, { type: "json" }); const v = fn(cur && cur.data != null ? cur.data : (typeof dflt === "function" ? dflt() : dflt));
+  const r = cur ? await st.setJSON(key, v, { onlyIfMatch: cur.etag }) : await st.setJSON(key, v, { onlyIfNew: true });
+  if (r && r.modified) return v; await sleep(30 + Math.random() * 90); }
+  throw new Error("busy: " + key); }
+
 //   invest {to, credits}   offer another player today's foreign rare goods for the credits I still need today
 //   investok {offer, paid} / investno {offer}   the receiving player accepts (client pays and receives) or declines
 //   stance {war, mode}     attack | hold: what a defending fleet does after it wins
@@ -156,8 +188,9 @@ function newAI(n = 1, bonus = 0) {
 const MAX_SERVERS = 10, headers = { "Cache-Control": "no-store" };
 const hashPass = (pw) => pidOf("admin-pass:" + pw);
 const json = (o, status = 200) => Response.json(o, { status, headers });
-const galaxyStore = (sid) => getStore("sys-" + sid);
-async function wipeStore(st) { for (const b of (await st.list()).blobs) await st.delete(b.key); }
+const galaxyStore = (sid) => strong("sys-" + sid);
+// wipes a galaxy under its own lease (so a call already running can't write into the wiped store), lock last
+async function wipeStore(st) { const L = await lease(st); for (const b of (await st.list()).blobs) if (b.key !== "lock") await st.delete(b.key); if (L) await st.delete("lock"); }
 async function summaries(servers, me, withPlayers) {
   const out = [];
   for (const s of servers.list) {
@@ -171,16 +204,19 @@ async function summaries(servers, me, withPlayers) {
   }
   return out.sort((a, b) => (b.main - a.main) || (a.created - b.created));
 }
-export default async (req) => {
+const LEASED = Symbol("leased");
+export default async function handler(req, inner) {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
   let body; try { body = await req.json(); } catch { return new Response("Bad request", { status: 400 }); }
   const id = cleanId(body.id); if (id.length < 8) return new Response("Bad request", { status: 400 });
-  const me = pidOf(id), op = String(body.op || "sync"), now = Date.now(), reg = getStore("systems");
+  const me = pidOf(id), op = String(body.op || "sync"), now = Date.now(), reg = strong("systems");
   let servers = await reg.get("servers", { type: "json" });
   if (!servers) { // first run: a fresh Main galaxy
     servers = { list: [{ id: "main", name: "Main Galaxy", main: true, owner: "admin", by: "Admin", created: now }], removed: {} };
-    await reg.setJSON("servers", servers); }
+    const r = await reg.setJSON("servers", servers, { onlyIfNew: true }); if (!(r && r.modified)) servers = await reg.get("servers", { type: "json" }); }
   servers.removed ||= {};
+  if (["mkserver", "rmserver", "admin"].includes(op) && inner !== LEASED) { // registry writers take the registry lease, then re-read
+    return withLease(reg, () => handler(new Request(req.url, { method: "POST", body: JSON.stringify(body) }), LEASED)); }
   if (op !== "admin") { const del = (await reg.get("deleted", { type: "json" })) || {}; if (del[me]) return json({ ok: false, deleted: true, msg: "This account was deleted by the admin." }); }
   const list = async (msg, extra) => json({ ok: true, msg, servers: await summaries(servers, me), canCreate: !servers.list.some((s) => s.owner === me) && servers.list.length < MAX_SERVERS, now, ...(extra || {}) });
   // removing a server wipes its galaxy; its players find out on their next call (and get their week's spending back)
@@ -225,7 +261,7 @@ export default async (req) => {
     else if (body.act === "accounts") { // every player account: scoreboard records and systems on any server, by public pid
       const acc = {}, add = (pid, o) => { acc[pid] = { pid, name: "", runs: 0, seen: 0, servers: [], ...acc[pid] }; const a = acc[pid];
         if (o.name && !a.name) a.name = o.name; if (o.runs) a.runs = o.runs; if (o.seen > a.seen) a.seen = o.seen; if (o.srv) a.servers.push(o.srv); };
-      const sb = getStore("scoreboard");
+      const sb = strong("scoreboard");
       for (const b of (await sb.list()).blobs) { if (b.key === "_meta") continue; const r = await sb.get(b.key, { type: "json" }); if (r) add(pidOf(b.key), { name: r.name, runs: (r.runs || []).length, seen: r.updated || 0 }); }
       for (const v of await summaries(servers, me, true)) for (const p of v.list || []) add(p.pid, { name: p.name, seen: p.seen, srv: v.name });
       const del = (await reg.get("deleted", { type: "json" })) || {}, bak = (await reg.get("deletedbak", { type: "json" })) || {};
@@ -235,7 +271,7 @@ export default async (req) => {
     else if (body.act === "delacct") { // remove ONE account everywhere; a full copy is kept so the admin can restore it
       const pid = String(body.target || "").replace(/[^a-f0-9]/g, "").slice(0, 12); if (pid.length !== 12) return json({ ok: false, msg: "No such account." });
       if (pid === me) return json({ ok: false, msg: "That's your own account. Use Delete my account on the Me tab instead." });
-      const sb = getStore("scoreboard"), copy = { name: "", t: now, sb: [], sys: [] };
+      const sb = strong("scoreboard"), copy = { name: "", t: now, sb: [], sys: [] };
       for (const b of (await sb.list()).blobs) if (b.key !== "_meta" && pidOf(b.key) === pid) { const r = await sb.get(b.key, { type: "json" }); if (r) { copy.name ||= r.name || ""; copy.sb.push({ key: b.key, rec: r }); } }
       for (const s of servers.list) { const st = galaxyStore(s.id), rec = await st.get(pid, { type: "json" });
         if (rec) { copy.name ||= rec.name || ""; copy.sys.push({ srv: s.id, rec, inbox: (await st.get("in-" + pid, { type: "json" })) || [] }); } }
@@ -251,7 +287,7 @@ export default async (req) => {
       if (!del[pid] && !bak[pid]) return json({ ok: false, msg: "That account isn't on the deleted list." });
       const copy = bak[pid], name = (copy && copy.name) || (del[pid] && del[pid].name) || "";
       delete del[pid]; await reg.setJSON("deleted", del);
-      const sb = getStore("scoreboard"); let back = 0;
+      const sb = strong("scoreboard"); let back = 0;
       if (copy) for (const x of copy.sb || []) if (!(await sb.get(x.key, { type: "json" }))) { await sb.setJSON(x.key, x.rec); back++; }
       // let its system back into every galaxy (an old copy would be refused as "kicked")
       for (const s of servers.list) { const st = galaxyStore(s.id), k = (await st.get("kicked", { type: "json" })) || {}; if (k[pid]) { delete k[pid]; await st.setJSON("kicked", k); } }
@@ -283,10 +319,11 @@ export default async (req) => {
   const srv = servers.list.find((s) => s.id === sid);
   if (!srv) return json({ ok: false, gone: true, srv: sid, msg: servers.removed[sid] ? "That server was removed. Pick another one, or create your own." : "That server doesn't exist. Pick one from the list.", now });
   return galaxy(body, srv, false);
-};
+}
 // ---------- one galaxy ----------
-async function galaxy(body, srv, trusted) {
-  const sid = srv.id, store = galaxyStore(sid), reg = getStore("systems");
+async function galaxy(body, srv, trusted) { return withLease(galaxyStore(srv.id), () => galaxyLocked(body, srv, trusted)); }
+async function galaxyLocked(body, srv, trusted) {
+  const sid = srv.id, store = galaxyStore(sid), reg = strong("systems");
   const id = cleanId(body.id), me = pidOf(id), op = String(body.op || "sync"), now = Date.now();
 
   const keys = (await store.list()).blobs.map((b) => b.key);
@@ -834,8 +871,8 @@ async function galaxy(body, srv, trusted) {
   else if (op === "sync") {
     // one server at a time: a new system here removes the player's system on any other server
     const moveHere = async () => { const where = (await reg.get("where", { type: "json" })) || {}, old = where[me];
-      if (old && old !== sid) { const os = galaxyStore(old); if (await os.get(me, { type: "json" })) { const lf = (await os.get("left", { type: "json" })) || {}; lf[me] = now; await os.setJSON("left", lf); await os.delete(me); await os.delete("in-" + me); } }
-      where[me] = sid; await reg.setJSON("where", where); };
+      if (old && old !== sid) { const os = galaxyStore(old); if (await os.get(me, { type: "json" })) { await upd(os, "left", (lf) => ({ ...lf, [me]: now }), {}); await os.delete(me); await os.delete("in-" + me); } }
+      await upd(reg, "where", (w) => ({ ...w, [me]: sid }), {}); };
     const box = await inbox(me);
     let slot = self ? self.slot : -1;
     if (slot < 0) { const taken = new Set(players.map((p) => p.slot)); for (let i = 0; i < MAX; i++) if (!taken.has(i)) { slot = i; break; } }
