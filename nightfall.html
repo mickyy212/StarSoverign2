@@ -76,6 +76,75 @@ nav span{display:block;font-size:16px;margin-bottom:2px}
 details summary{cursor:pointer;list-style:none}
 details summary::-webkit-details-marker{display:none}
 a{color:#7fd0e0}
+/* ---- UI v3 (12-05): whole-interface pixel skin (frames, buttons, icons, nav, banners). Visual only. Images come from UI3 in the script (CSS vars). */
+:root{--fr-v:none;--fr-c:none;--fr-g:none;--fr-r:none;--fr-n:none;--stars:none;--dith:none}
+html,body{background:#05030f var(--stars)}
+#app{background:linear-gradient(180deg,rgba(13,7,38,.92),rgba(7,4,26,.96) 40%,rgba(5,3,15,.97)),var(--stars);background-color:#07041a}
+.top{background:linear-gradient(180deg,#0d0726,#150b34);box-shadow:0 2px 0 #3a2466,0 3px 0 #ffd16633,0 6px 0 #05030f88}
+.chip{background:linear-gradient(#1c1240,#120a2a);border:2px solid #3a2466;box-shadow:inset 1px 1px 0 #6a4ab0,2px 2px 0 #02040a;color:#efe6ff}
+.chip.day{color:#ffd166;border-color:#7a5a20;background:linear-gradient(#2a1a10,#1a0f08);box-shadow:inset 1px 1px 0 #b8862e,2px 2px 0 #02040a;text-shadow:1px 1px 0 #3a2400}
+.orders{color:#b8a8e0}
+.ord{width:14px;height:14px;background:var(--gem) center/14px 14px no-repeat;box-shadow:none}
+.ord.used{background:var(--gem0) center/14px 14px no-repeat;box-shadow:none}
+.res .chip{background:linear-gradient(#1c1240,#120a2a) ;padding:22px 2px 4px;position:relative;font-size:13px}
+.res .chip::before{content:'';position:absolute;left:50%;top:4px;width:16px;height:16px;margin-left:-8px;background:var(--ic) center/16px 16px no-repeat}
+.res .chip:nth-child(1){--ic:var(--ic-food)}.res .chip:nth-child(2){--ic:var(--ic-ore)}.res .chip:nth-child(3){--ic:var(--ic-power)}
+.res .chip:nth-child(4){--ic:var(--ic-rare)}.res .chip:nth-child(5){--ic:var(--ic-people)}.res .chip:nth-child(6){--ic:var(--ic-shard)}
+.res i{color:#a898d0}
+.card{border:8px solid transparent;border-image:var(--fr-v) 8 stretch;background:linear-gradient(180deg,#1a1040,#110a2c 60%,#0d0824);background-clip:padding-box;box-shadow:none;padding:4px 6px;margin:8px 8px;position:relative}
+.card::after{content:'';position:absolute;inset:0;background:var(--dith);opacity:.5;pointer-events:none}
+.card>*{position:relative;z-index:1}
+.card:has(h3.warn),.card[style*="#ff5d6c"]{border-image:var(--fr-r) 8 stretch}
+.card[style*="#c76bff"]{border-image:var(--fr-p) 8 stretch}.card[style*="#ffd166"]{border-image:var(--fr-g) 8 stretch}
+.card:has(.bars){border-image:var(--fr-c) 8 stretch}
+.card h3{display:flex;align-items:center;gap:6px;color:#d8c4ff;letter-spacing:1px}
+.card h3::before{content:'';width:8px;height:8px;flex:none;background:var(--gem) center/8px 8px no-repeat}
+.card h3::after{content:'';flex:1;height:2px;background:repeating-linear-gradient(90deg,#4a3488 0 2px,transparent 2px 4px)}
+.card h3.warn{color:#ff9a8c}
+.row{border:6px solid transparent;border-image:var(--fr-n) 6 stretch;background:linear-gradient(180deg,#1f1648,#160f38);background-clip:padding-box;box-shadow:none;padding:4px 5px}
+.row:has(.warn){border-image:var(--fr-r) 8 stretch;border-width:6px}
+.row small,.btn small{color:#a898d0}
+.btn{background:linear-gradient(#ffe39a 0 40%,#ffd166 40% 78%,#e8a83c 78%);color:#2a1606;box-shadow:inset 2px 2px 0 #fff3c4,inset -2px -2px 0 #a8701c,0 0 0 2px #2a1606,3px 3px 0 2px #02040a;margin:2px}
+.btn.b{background:linear-gradient(#bff4ff 0 40%,#7fd0e0 40% 78%,#4aa0b8 78%);color:#06202a;box-shadow:inset 2px 2px 0 #e8fcff,inset -2px -2px 0 #2f7a8a,0 0 0 2px #06202a,3px 3px 0 2px #02040a}
+.btn.r{background:linear-gradient(#ffb8a8 0 40%,#ff8a7a 40% 78%,#d85a4a 78%);color:#2a0806;box-shadow:inset 2px 2px 0 #ffe0d8,inset -2px -2px 0 #9a3428,0 0 0 2px #2a0806,3px 3px 0 2px #02040a}
+.btn.g{background:linear-gradient(#2a1d5a,#1c1240);color:#efe6ff;border:0;box-shadow:inset 2px 2px 0 #6a4ab0,inset -2px -2px 0 #120a2a,0 0 0 2px #05030f,3px 3px 0 2px #02040a}
+.btn:active:not(:disabled),.big:active,.tile:active:not(:disabled),.step button:active{transform:translate(2px,2px)}
+.btn.on{outline:2px solid #ffd166;outline-offset:2px}
+.big{background:linear-gradient(#ffe39a 0 40%,#ffd166 40% 78%,#e8a83c 78%);color:#2a1606;box-shadow:inset 3px 3px 0 #fff3c4,inset -3px -3px 0 #a8701c,0 0 0 2px #2a1606,4px 4px 0 2px #02040a;text-shadow:1px 1px 0 #fff3c4;width:calc(100% - 28px);margin:10px 14px}
+.big.alt{background:linear-gradient(#2a1d5a,#1c1240);color:#efe6ff;border:0;box-shadow:inset 3px 3px 0 #6a4ab0,inset -3px -3px 0 #120a2a,0 0 0 2px #05030f,4px 4px 0 2px #02040a;text-shadow:1px 1px 0 #05030f}
+.tile{border:6px solid transparent;border-image:var(--fr-n) 6 stretch;background:linear-gradient(#23185a,#170f3c);background-clip:padding-box;box-shadow:none;padding:4px 3px;color:#efe6ff}
+.tile.o{border-image:var(--fr-g) 8 stretch;border-width:6px}
+.step button{background:linear-gradient(#3a2a7a,#24184e);box-shadow:inset 2px 2px 0 #7a5ad0,inset -2px -2px 0 #120a2a,0 0 0 2px #05030f,2px 2px 0 2px #02040a;color:#ffd166;margin:2px}
+.step b{color:#fff3c4}
+.otag{background:linear-gradient(#2a1a10,#1a0f08);border:2px solid #b8862e;box-shadow:inset 1px 1px 0 #ffd16655,2px 2px 0 #02040a}
+.title{color:#ffd166;text-shadow:2px 2px 0 #3a2400;position:relative;padding-bottom:8px}
+.title::after{content:'';display:block;height:2px;margin-top:6px;width:120px;background:linear-gradient(90deg,#ffd166 0 70%,#b8862e 70% 85%,transparent 85%);box-shadow:2px 2px 0 #3a2400}
+.sub{color:#b8a8e0}
+.log p{border-left:0;background:linear-gradient(90deg,#1a1040,#110a2c);padding:6px 8px 6px 22px;position:relative;box-shadow:inset 0 -1px 0 #05030f,inset 0 1px 0 #2a1d5a;--lc:#6a4ab0}
+.log p::before{content:'';position:absolute;left:8px;top:11px;width:6px;height:6px;background:var(--lc);box-shadow:inset -2px -2px 0 rgba(0,0,0,.4),0 0 0 1px #05030f}
+.log p.r{--lc:#ff5d6c}.log p.g{--lc:#6ee7a8}.log p.y{--lc:#ffd166}.log p.c{--lc:#7fd0e0}.log p.p{--lc:#c76bff}
+.bars{height:20px;background:#0b0718;border:2px solid #05030f;box-shadow:0 0 0 2px #2f5a7a,inset 0 2px 0 #000}
+.bars .w{background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(5,3,15,.35) 6px 8px),linear-gradient(#d4faff 0 3px,#8fe3ff 3px 55%,#3b9fd8 55%)}
+.bars .w.low{background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(5,3,15,.35) 6px 8px),linear-gradient(#ffd0c8 0 3px,#ffb0a0 3px 55%,#d8503b 55%)}
+.bars .s{width:4px;background:linear-gradient(#ffd0d6,#ff5d6c 30%,#8a1e30);box-shadow:0 0 0 1px #05030f,0 0 8px #ff5d6c}
+.hp{height:8px;background:#0b0718;border:2px solid #05030f;box-shadow:0 0 0 1px #3a2466}
+.hp i{background:linear-gradient(#ecc4ff 0 2px,#c76bff 2px)}.hp i.w{background:linear-gradient(#c8ffe0 0 2px,#6ee7a8 2px)}
+.tag{border:2px solid #3a2466;background:#120a2a;box-shadow:inset 1px 1px 0 #2a1d5a}
+input,select{background:#0b0718;border:2px solid #3a2466;box-shadow:inset 2px 2px 0 #000,0 0 0 1px #6a4ab055}
+nav{background:linear-gradient(#150b34,#0b0620);border-top:0;box-shadow:0 -2px 0 #3a2466,0 -3px 0 #ffd16633}
+nav button{color:#8a7ab8;position:relative}
+nav button img{display:block;width:24px;height:24px;margin:0 auto 2px;image-rendering:pixelated;opacity:.75}
+nav button.on{color:#ffd166;background:linear-gradient(#24164e,#150b34)}
+nav button.on img{opacity:1;filter:drop-shadow(0 0 3px #ffd16688)}
+nav button.on::before{content:'';position:absolute;left:30%;right:30%;top:0;height:3px;background:#ffd166;box-shadow:0 1px 0 #b8862e}
+#toast{border:8px solid transparent;border-image:var(--fr-r) 8 stretch;background:#2a0e1c;background-clip:padding-box;box-shadow:4px 4px 0 #02040a}
+#toast.ok{border-image:var(--fr-g) 8 stretch;background:#0e2418;background-clip:padding-box}
+#modal{background:rgba(5,3,15,.88)}
+#modal .box{background:linear-gradient(180deg,rgba(21,11,52,.97),rgba(7,4,26,.98) 30%),var(--stars);background-color:#07041a;box-shadow:0 0 0 2px #3a2466}
+#scr>canvas,#mbox>canvas,.ui3b{box-shadow:0 2px 0 #05030f,0 4px 0 #3a2466,0 5px 0 #ffd16644;margin-bottom:6px}
+.ui3b{margin-top:-2px}
+.saved{color:#a898d0}
+a{color:#7fd0e0}
 </style></head><body>
 <div id="app"><div id="scr"><p class="sub" style="padding-top:40px">Opening the rifts…</p></div></div>
 <nav id="nav" style="display:none"></nav>
@@ -200,14 +269,14 @@ function closeModal() { document.getElementById('modal').style.display = 'none';
 function openModal(html) { const m = document.getElementById('modal'); document.getElementById('mbox').innerHTML = html; m.style.display = 'block'; m.scrollTop = 0; }
 function showIntro() { const st = V.story || {};
   openModal(`<div class="title">${esc(st.cycle > 1 ? 'Cycle ' + roman(st.cycle) + ' · ' : '')}Chapter ${st.chapter} of ${st.of}</div><div class="sub gold" style="font-size:16px">${esc(st.title)}</div>
-  <canvas id="introc" width="180" height="90"></canvas><div class="card"><p>${esc(st.intro)}</p>${st.finaleNote ? `<p class="pur" style="margin-top:8px">${esc(st.finaleNote)}</p>` : ''}</div>
+  <canvas id="introc" width="360" height="180"></canvas><div class="card"><p>${esc(st.intro)}</p>${st.finaleNote ? `<p class="pur" style="margin-top:8px">${esc(st.finaleNote)}</p>` : ''}</div>
   <div class="card"><h3>The Oracle</h3><p class="pur">"${esc(V.oracle)}"</p></div><button class="big" onclick="markSeen('intro','${V.week}');closeModal();checkOverlays()">Begin week ${V.week}</button>`);
   REPLAY.start('introc', { intro: true });
 }
 const roman = (n) => ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][n] || n;
 function showWeekResult() { const r = V.last.result;
   openModal(`<div class="title">${r.won ? 'The rifts are sealed' : 'The rifts closed on their own'}</div><div class="sub">Week ${r.week} · ${esc(r.title || '')} · ${r.sealed} of ${r.rifts} rifts sealed · tier ${r.tier}</div>
-  <canvas id="endc" width="180" height="90"></canvas><div class="card"><p>${esc(r.text || '')}</p>${r.movedOn ? '<p class="dim" style="margin-top:6px">Two hard weeks: the story moves on, but this chapter\'s secret stays locked.</p>' : ''}</div>
+  <canvas id="endc" width="360" height="180"></canvas><div class="card"><p>${esc(r.text || '')}</p>${r.movedOn ? '<p class="dim" style="margin-top:6px">Two hard weeks: the story moves on, but this chapter\'s secret stays locked.</p>' : ''}</div>
   ${(r.codex || []).map((c) => `<div class="card codex"><h3>Codex unlocked</h3><p class="gold">${esc(c.title)}</p><p>${esc(c.text)}</p></div>`).join('')}
   <button class="big" onclick="markSeen('week',${r.week});closeModal();checkOverlays()">On to week ${r.week + 1}</button>`);
   REPLAY.start('endc', { end: r.won });
@@ -248,7 +317,7 @@ function evLines(rep) {
   return out.join('');
 }
 function showDawn() { const rep = V.report;
-  openModal(`<div class="title">Dawn · Day ${V.day}</div><div class="sub">What happened at Nightfall ${rep.night}</div><canvas id="dawnc" width="180" height="90"></canvas>
+  openModal(`<div class="title">Dawn · Day ${V.day}</div><div class="sub">What happened at Nightfall ${rep.night}</div><canvas id="dawnc" width="360" height="180"></canvas>
   <div class="log">${evLines(rep) || '<p>A quiet night.</p>'}${rep.oracle ? `<p class="p">The Rift Oracle: <i class="pur">"${esc(rep.oracle)}"</i></p>` : ''}</div>
   <button class="big" onclick="markSeen('dawn','${V.week}:${rep.night}');closeModal();checkOverlays()">Start day ${V.day}</button>
   <button class="big alt" onclick="REPLAY.start('dawnc',{report:V.report})">Watch the replay again</button>`);
@@ -256,7 +325,7 @@ function showDawn() { const rep = V.report;
 }
 
 // ---------------- pixel art ----------------
-// Everything is drawn on small canvases (180x90 or 180x100) and scaled up crisp.
+// Everything is drawn on small pixel canvases (ART v3: 360x180 / 360x200 / 360x240 / 240x96) and scaled up crisp.
 const PAL = { sky0: '#140b2e', sky1: '#2a1450', star: '#c9d6ff', rift: '#c76bff', rift2: '#f0d0ff', ground: '#1d3a24', ground2: '#28502f', dome: '#8fe3ff', domeLow: '#ff8a7a', gold: '#ffd166', red: '#ff5d6c', cy: '#7fd0e0' };
 function rng(seed) { let a = seed >>> 0 || 1; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function px(c, x, y, w, h, col) { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); }
@@ -267,55 +336,426 @@ function sky(c, W, H, t, day, seed) {
   const n = Math.min(6, 1 + Math.floor(day / 1.3)); for (let i = 0; i < n; i++) { let x = 12 + (i * 37 + 19) % (W - 24), y = 2; const flick = Math.sin(t / 180 + i * 2) > -0.3;
     for (let k = 0; k < 9; k++) { const nx = x + (r() * 6 - 3); px(c, nx, y, 1, 3, flick ? PAL.rift : '#6a3d9a'); if (flick && k % 3 === 0) px(c, nx + 1, y, 1, 1, PAL.rift2); x = nx; y += 3; } }
 }
+// ---- ART v2 (12-05): richer pixel diorama for Home + the Dawn replay. sky() above stays as-is for the chapter/week title cards.
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+function dith(c, x0, y0, w, h, colA, colB, f) { // f 0..1 share of colB, ordered dither
+  for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) { c.fillStyle = BAYER[(y & 3) * 4 + (x & 3)] / 16 < f ? colB : colA; c.fillRect(x, y, 1, 1); } }
+function dithE(c, cx, cy, rx, ry, col, f) { for (let y = -ry; y <= ry; y++) for (let x = -rx; x <= rx; x++) { const d = (x / rx) ** 2 + (y / ry) ** 2; if (d <= 1 && BAYER[((cy + y) & 3) * 4 + ((cx + x) & 3)] / 16 < f * (1 - d)) px(c, cx + x, cy + y, 1, 1, col); } }
+function shade(c, x, y, w, h, base, lite, dark) { px(c, x, y, w, h, base); px(c, x, y, 1, h, lite); px(c, x + w - 2, y, 2, h, dark); px(c, x, y, w, 1, lite); }
+const ART_SKY = ['#0b0620', '#140b2e', '#1f0f40', '#2a1450', '#341a5c'];
+function skyWorld(c, W, H, t, day) {
+  const band = Math.ceil((H - 24) / ART_SKY.length); for (let i = 0; i < ART_SKY.length; i++) { px(c, 0, i * band, W, band, ART_SKY[i]); if (i) dith(c, 0, i * band - 2, W, 2, ART_SKY[i - 1], ART_SKY[i], 0.5); }
+  const r = rng(11);
+  for (let i = 0; i < 7; i++) { const nx = r() * W, ny = 8 + r() * 30, nr = 6 + r() * 10; for (let k = 0; k < 26; k++) { const a = r() * 6.28, d = r() * nr; const x = nx + Math.cos(a) * d * 1.6, y = ny + Math.sin(a) * d * 0.6; px(c, x, y, 1, 1, k % 3 ? '#3a1f6a' : '#4c2a80'); } }
+  // a distant moon, shaded, with a crater
+  const mx = Math.round(W * 0.6), my = 13; for (let y = -6; y <= 6; y++) for (let x = -6; x <= 6; x++) { const d = x * x + y * y; if (d > 38) continue; px(c, mx + x, my + y, 1, 1, x + y < -3 ? '#c9b8e8' : x + y < 3 ? '#9a86c4' : '#5e4a8a'); }
+  px(c, mx - 2, my - 1, 2, 2, '#7a66a8'); px(c, mx + 2, my + 2, 1, 1, '#6a5698');
+  for (let i = 0; i < 55; i++) { const x = r() * W, y = r() * (H - 34), tw = Math.sin(t / 380 + i * 1.7);
+    if (i % 9 === 0) { if (tw > -0.2) { px(c, x, y, 1, 1, '#ffffff'); if (tw > 0.6) { px(c, x - 1, y, 1, 1, '#8a9ad0'); px(c, x + 1, y, 1, 1, '#8a9ad0'); px(c, x, y - 1, 1, 1, '#8a9ad0'); px(c, x, y + 1, 1, 1, '#8a9ad0'); } } }
+    else if (tw > -0.7) px(c, x, y, 1, 1, i % 3 ? '#6f7cb0' : PAL.star); }
+  // rift cracks with a glow halo: more each day
+  const n = Math.min(6, 1 + Math.floor(day / 1.3)); for (let i = 0; i < n; i++) { let x = 12 + (i * 37 + 19) % (W - 24), y = 0; const flick = Math.sin(t / 180 + i * 2) > -0.3;
+    for (let k = 0; k < 10; k++) { const nx = x + (r() * 6 - 3); if (flick) { px(c, nx - 1, y, 3, 3, '#3d1d66'); } px(c, nx, y, 1, 3, flick ? PAL.rift : '#6a3d9a'); if (flick && k % 3 === 0) px(c, nx, y + 1, 1, 1, '#ffffff'); x = nx; y += 3; } }
+}
+function groundWorld(c, W, H, t) {
+  const gy = H - 24; for (let x = 0; x < W; x++) { const h = 5 + Math.round(Math.sin(x / 13) * 3 + Math.sin(x / 5.3 + 2) * 1.5); px(c, x, gy - h, 1, h, '#140f2a'); px(c, x, gy - h, 1, 1, '#241a44'); }
+  px(c, 0, gy, W, 24, '#1d3a24'); dith(c, 0, gy, W, 3, '#2e5a36', '#1d3a24', 0.5); dith(c, 0, gy + 14, W, 10, '#1d3a24', '#142a1a', 0.5);
+  px(c, 0, gy + 11, W, 2, '#3a3a2c'); for (let x = (Math.floor(t / 90) % 8); x < W; x += 8) px(c, x, gy + 11, 3, 1, '#57563f'); // road with moving dashes
+  const r = rng(29); for (let i = 0; i < 20; i++) px(c, r() * W, gy + 4 + r() * 6, 1, 1, i % 2 ? '#3f7a48' : '#12261a');
+}
+function bldg(c, k, L, bx, gy, t, i) { const w = 18, h = 8 + L * 4, y = gy - h;
+  if (k === 'farm') { for (let l = 0; l < L; l++) { const ty = gy - 5 - l * 4, tw = w - l * 2, tx = bx + l; px(c, tx, ty, tw, 5, '#1f5a34'); px(c, tx + 1, ty, tw - 2, 1, '#9ef0b8'); for (let x = 1; x < tw - 1; x += 2) px(c, tx + x, ty + 2, 1, 2, (x + l + Math.floor(t / 700)) % 3 ? '#5fd07e' : '#d8f070'); }
+    px(c, bx, gy - 1, w, 1, '#0e2a18'); return; }
+  if (k === 'mine') { shade(c, bx + 2, gy - 8 - L * 2, 14, 8 + L * 2, '#7a5a36', '#b08a5a', '#4a3620'); const fy = y - 6; // headframe + turning wheel
+    for (let s = 0; s < 10 + L; s++) { px(c, bx + 4 + s * 0.45, fy + s, 1, 1, '#c0c0c8'); px(c, bx + 13 - s * 0.45, fy + s, 1, 1, '#c0c0c8'); }
+    const a = t / 300; px(c, bx + 8, fy - 1, 3, 3, '#5a5a66'); px(c, bx + 9 + Math.round(Math.cos(a)), fy + Math.round(Math.sin(a)), 1, 1, '#ffd166');
+    const cx = bx - 2 + ((t / 40) % 24); px(c, cx, gy - 3, 4, 2, '#6a6a74'); px(c, cx + 1, gy - 4, 2, 1, '#e0a050'); return; }
+  if (k === 'reactor') { for (let yy = 0; yy < h; yy++) { const f = yy / h, ww = Math.round(14 - Math.sin(f * Math.PI) * 4), xx = bx + 9 - ww / 2; px(c, xx, y + yy, ww, 1, '#2f5fa8'); px(c, xx, y + yy, 1, 1, '#6fa0e8'); px(c, xx + ww - 2, y + yy, 2, 1, '#1d3f78'); }
+    const pul = (Math.sin(t / 150) + 1) / 2; px(c, bx + 5, gy - 6, 8, 2, pul > 0.5 ? '#8fe3ff' : '#3b9fd8'); px(c, bx + 7, y + 3, 4, 2, pul > 0.5 ? '#bff4ff' : '#5ab8e8');
+    for (let s = 0; s < 3; s++) { const p = ((t / 1400 + s / 3) % 1); px(c, bx + 7 + Math.sin(p * 9 + s) * 2, y - 2 - p * 12, 2 + Math.round(p * 2), 2, p < 0.6 ? '#9aa4c4' : '#5a6488'); } return; }
+  if (k === 'yard') { const top = y - 4; px(c, bx + 1, top, 1, gy - top, '#9aa0b8'); px(c, bx + 16, top, 1, gy - top, '#9aa0b8'); px(c, bx, top, 18, 2, '#c8ccd8'); px(c, bx, top + 1, 18, 1, '#7a8098');
+    const hx = bx + 3 + Math.round((Math.sin(t / 1200) + 1) * 5); px(c, hx, top + 2, 1, 4, '#c8ccd8'); px(c, hx - 1, top + 6, 3, 1, '#ffd166');
+    px(c, bx + 4, gy - 6, 10, 3, '#cfd8f0'); px(c, bx + 3, gy - 5, 1, 1, '#cfd8f0'); px(c, bx + 14, gy - 5, 2, 1, '#8fe3ff'); px(c, bx + 4, gy - 3, 10, 3, '#4a4e66'); return; }
+  if (k === 'ward') { shade(c, bx + 5, gy - 6, 8, 6, '#3a8a9a', '#7fd0e0', '#235a66'); for (let yy = 0; yy < h - 6; yy++) px(c, bx + 8, y + yy, 2, 1, yy % 3 ? '#7fd0e0' : '#bff4ff');
+    const pul = (Math.sin(t / 260 + i) + 1) / 2; px(c, bx + 7, y - 3, 4, 4, '#2a6a78'); px(c, bx + 8, y - 2, 2, 2, pul > 0.4 ? '#ffffff' : '#8fe3ff'); if (pul > 0.6) { px(c, bx + 6, y - 1, 1, 1, '#8fe3ff'); px(c, bx + 11, y - 1, 1, 1, '#8fe3ff'); } return; }
+  if (k === 'guns') { shade(c, bx + 1, gy - 7 - L, 16, 7 + L, '#8a3a3a', '#d06a6a', '#5a2424'); px(c, bx + 5, gy - 10 - L, 8, 3, '#a04848'); px(c, bx + 6, gy - 10 - L, 6, 1, '#e08a8a');
+    const a = -Math.PI / 2 + Math.sin(t / 1600 + i) * 0.9; for (let s = 0; s < 7; s++) px(c, bx + 9 + Math.cos(a) * s, gy - 10 - L + Math.sin(a) * s, 1, 1, '#d0d0d8');
+    if (Math.sin(t / 97) > 0.97) px(c, bx + 9 + Math.cos(a) * 8 - 1, gy - 10 - L + Math.sin(a) * 8 - 1, 3, 3, '#ffd166');
+    for (let l = 0; l < L; l++) px(c, bx + 3 + l * 3, gy - 4, 2, 1, Math.sin(t / 500 + l) > -0.5 ? '#ffe8a0' : '#6b5a2a'); return; }
+}
+const SHIPART = { c: [[0, 1, '#cfd8f0', 4, 1], [1, 0, '#cfd8f0', 2, 3], [3, 1, '#ffffff', 1, 1]], f: [[0, 1, '#b8c4e0', 6, 1], [1, 0, '#b8c4e0', 3, 3], [2, -1, '#8a96b8', 2, 1], [2, 3, '#8a96b8', 2, 1], [5, 1, '#ffffff', 1, 1]],
+  d: [[0, 0, '#9aa6c8', 9, 3], [1, -1, '#7a86a8', 5, 1], [1, 3, '#7a86a8', 5, 1], [8, 1, '#ffffff', 2, 1], [3, 1, '#ffd166', 2, 1]], w: [[0, 0, '#6ee7a8', 3, 3], [3, 1, '#3aa070', 2, 1], [1, -1, '#bff4d8', 1, 1]] };
+function ship(c, k, x, y, t, j) { for (const [dx, dy, col, w, h] of SHIPART[k]) px(c, x + dx, y + dy, w, h, col); px(c, x - 1, y + 1, 1, 1, Math.sin(t / 120 + j) > 0 ? '#8fe3ff' : '#ff9a5a'); }
 function drawWorld(c, W, H, t, o) { // o: {b, assign, people, wardFrac, herald, fleet, flash}
-  sky(c, W, H, t, o.day || 1, 11);
-  if (o.herald) { const hx = W * 0.78 + Math.sin(t / 900) * 3, hy = 18; for (let i = 0; i < 9; i++) px(c, hx - 1, hy + i * 2, 3, 2, '#2b1640'); px(c, hx - 4, hy + 4, 9, 2, '#2b1640'); px(c, hx, hy + 1, 1, 1, Math.sin(t / 200) > 0 ? PAL.red : PAL.gold); }
-  // ground
-  px(c, 0, H - 24, W, 24, PAL.ground); for (let x = 0; x < W; x += 6) px(c, x, H - 24, 3, 1, PAL.ground2);
-  // districts: six buildings, height by level
-  const B = o.b || {}, cols = { farm: '#3fa35b', mine: '#a0794a', reactor: '#3b7fd8', yard: '#8a8fa8', ward: '#7fd0e0', guns: '#d06a6a' };
-  const keys = ['farm', 'mine', 'reactor', 'yard', 'ward', 'guns']; keys.forEach((k, i) => { const L = B[k] || 1, bx = 14 + i * 26, bh = 6 + L * 4, by = H - 24 - bh;
-    px(c, bx, by, 16, bh, cols[k]); px(c, bx, by, 16, 2, '#ffffff22'); for (let w = 0; w < L; w++) px(c, bx + 3 + (w % 3) * 4, by + 4 + Math.floor(w / 3) * 4, 2, 2, Math.sin(t / 500 + i + w) > -0.6 ? '#ffe8a0' : '#6b5a2a');
-    if (k === 'reactor') px(c, bx + 6, by - 4, 4, 4, Math.sin(t / 150) > 0 ? '#8fe3ff' : '#3b9fd8'); if (k === 'guns') px(c, bx + 7, by - 5, 2, 5, '#888'); });
-  // people dots by job
-  const A = o.assign || {}; let dx = 6; for (const k of ['farm', 'mine', 'reactor', 'yard']) { for (let i = 0; i < (A[k] || 0); i++) { px(c, dx, H - 9 + ((i + Math.floor(t / 300)) % 2), 2, 3, cols[k]); dx += 4; } dx += 3; }
-  // parked ships
-  const F = o.fleet || {}; let sx = W - 10; for (const k of ['d', 'f', 'c', 'w']) for (let i = 0; i < Math.min(8, F[k] || 0); i++) { const s = k === 'd' ? 5 : k === 'f' ? 4 : 3; px(c, sx - s, H - 16, s, 2, k === 'w' ? '#6ee7a8' : '#cfd8f0'); sx -= s + 2; }
-  // the Ward dome
-  const fr = Math.max(0.15, Math.min(1.2, o.wardFrac || 0.8)), col = fr >= 1 ? PAL.dome : PAL.domeLow, cx = W / 2, cy = H - 24, rx = W * 0.47, ry = 50 * Math.min(1, 0.6 + fr * 0.4);
-  c.globalAlpha = 0.55 + 0.25 * Math.sin(t / 400); c.fillStyle = col;
-  for (let a = 0; a <= Math.PI; a += 0.012) { const x = cx + Math.cos(a) * rx, y = cy - Math.sin(a) * ry; if (fr >= 1 || Math.sin(a * 23 + t / 300) > -0.4) c.fillRect(Math.round(x), Math.round(y), 1, 1); }
+  skyWorld(c, W, H, t, o.day || 1);
+  if (o.herald) { const hx = Math.round(W * 0.8 + Math.sin(t / 900) * 3), hy = 10; for (let k = 0; k < 10; k++) { const a = k / 10 * 6.28 + t / 700; px(c, hx + Math.cos(a) * 9, hy + 12 + Math.sin(a) * 4, 1, 1, '#7a3ab0'); }
+    dithE(c, hx, hy + 11, 10, 16, '#4c2a80', 0.9); for (let i = 0; i < 12; i++) { const w = i < 2 ? 3 : i < 8 ? 5 : 7; px(c, hx - Math.floor(w / 2) - 1, hy + i * 2, w + 2, 2, '#7a3ab0'); } for (let i = 0; i < 12; i++) { const w = i < 2 ? 3 : i < 8 ? 5 : 7; px(c, hx - Math.floor(w / 2), hy + i * 2, w, 2, '#1a0c2c'); } px(c, hx - 5, hy + 5, 11, 4, '#7a3ab0'); px(c, hx - 4, hy + 6, 9, 2, '#1a0c2c');
+    for (let s = 0; s < 3; s++) { const a = t / 500 + s * 2.1; px(c, hx + Math.cos(a) * 7, hy + 8 + Math.sin(a) * 6, 2, 1, '#c99bff'); }
+    const e = Math.sin(t / 200) > 0; px(c, hx - 1, hy + 1, 3, 1, e ? PAL.red : PAL.gold); if (e) px(c, hx, hy + 1, 1, 1, '#ffffff'); }
+  groundWorld(c, W, H, t); const gy = H - 24;
+  const B = o.b || {}, cols = { farm: '#5fd07e', mine: '#e0a050', reactor: '#5ab8e8', yard: '#c8ccd8', ward: '#7fd0e0', guns: '#e07a7a' };
+  const keys = ['farm', 'mine', 'reactor', 'yard', 'ward', 'guns']; const bxOf = (i) => 10 + i * 27;
+  keys.forEach((k, i) => bldg(c, k, Math.max(1, B[k] || 1), bxOf(i), gy, t, i));
+  // people: little figures walking near their workplace
+  const A = o.assign || {}; ['farm', 'mine', 'reactor', 'yard'].forEach((k, i) => { const n = A[k] || 0, base = bxOf(i);
+    for (let j = 0; j < Math.min(n, 8); j++) { const ph = t / (900 + j * 130) + j * 1.3, x = base + 2 + ((j * 5) % 14) + Math.sin(ph) * 3, y = gy + 4 + (j % 2) * 3; const step = Math.floor(t / 200 + j) % 2;
+      px(c, x, y, 1, 1, '#f0c8a0'); px(c, x, y + 1, 1, 2, cols[k]); px(c, x - step, y + 3, 1, 1, '#2a2a3a'); px(c, x + step, y + 3, 1, 1, '#2a2a3a'); } });
+  // landing pad + parked ships
+  const F = o.fleet || {}; let sx = W - 12, sy = gy + 16, row = 0; px(c, W - 74, gy + 15, 72, 6, '#2a3048'); for (let x = W - 72; x < W - 4; x += 6) px(c, x, gy + 20, 2, 1, Math.sin(t / 300 + x) > 0 ? '#ffd166' : '#6b5a2a');
+  let j = 0; for (const k of ['d', 'f', 'c', 'w']) for (let n = 0; n < Math.min(6, F[k] || 0); n++) { const w = k === 'd' ? 11 : k === 'f' ? 8 : 5; if (sx - w < W - 72) { sx = W - 12; row++; if (row > 1) break; } ship(c, k, sx - w, sy - row * 5 - 1, t, j++); sx -= w + 2; }
+  // the Ward dome: bright rim, faint hex lattice, a glint that sweeps; red and broken when the Surge is stronger
+  const fr = Math.max(0.15, Math.min(1.2, o.wardFrac || 0.8)), ok = fr >= 1, col = ok ? PAL.dome : PAL.domeLow, cx = W / 2, cy = gy, rx = W * 0.47, ry = 50 * Math.min(1, 0.6 + fr * 0.4);
+  c.globalAlpha = 0.12 + 0.05 * Math.sin(t / 400); c.fillStyle = col;
+  for (let y = 0; y < ry; y += 3) { const half = rx * Math.sqrt(1 - (y / ry) ** 2); for (let x = -half; x < half; x += 6) { const ox = (Math.floor(y / 3) % 2) * 3; if (ok || Math.sin(x * 0.7 + y + t / 250) > -0.2) c.fillRect(Math.round(cx + x + ox), Math.round(cy - y), 2, 1); } }
+  c.globalAlpha = 0.6 + 0.25 * Math.sin(t / 400); const gl = (t / 2200) % 1 * Math.PI;
+  for (let a = 0; a <= Math.PI; a += 0.01) { const x = cx + Math.cos(a) * rx, y = cy - Math.sin(a) * ry; if (ok || Math.sin(a * 23 + t / 300) > -0.4) { c.fillStyle = Math.abs(a - gl) < 0.06 ? '#ffffff' : col; c.fillRect(Math.round(x), Math.round(y), 1, 1); }
+    if (ok && Math.abs(a - gl) < 0.03) c.fillRect(Math.round(cx + Math.cos(a) * (rx - 1)), Math.round(cy - Math.sin(a) * (ry - 1)), 1, 1); }
+  if (!ok) { c.fillStyle = '#ff5d6c'; for (let k = 0; k < 4; k++) { let a = 0.5 + k * 0.7, x = cx + Math.cos(a) * rx, y = cy - Math.sin(a) * ry; for (let s = 0; s < 5; s++) { x += ((k + s) % 3) - 1; y += 1; c.fillRect(Math.round(x), Math.round(y), 1, 1); } } }
   c.globalAlpha = 1;
   if (o.flash) { c.globalAlpha = o.flash; c.fillStyle = o.flashCol || '#ffffff'; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
 }
+// ---- ART v3 (12-05): double resolution + detail for all 6 Nightfall scenes (ported from tools/systems2/art3/art3.js). ART v2 helpers above stay (dawn overlays use px/PAL).
+// Canvas sizes (2x the old ones): intro/end/refl/dawn 360x180, home 360x200, map 360x240, hangar 240x96.
+const A3 = (() => {
+  const px = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), w, h); };
+  function rng(seed) { let a = seed >>> 0 || 1; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], bay = (x, y) => BAY[(y & 3) * 4 + (x & 3)] / 16;
+  const hsh = (x, y, s) => { let h = Math.imul(x * 374761393 + y * 668265263 + s * 2147483647 | 0, 1274126177); h ^= h >>> 13; return ((h * 1103515245) >>> 0) / 4294967296; };
+  function vn(x, y, s) { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const a = hsh(xi, yi, s), b = hsh(xi + 1, yi, s), c = hsh(xi, yi + 1, s), d = hsh(xi + 1, yi + 1, s); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; }
+  const fbm = (x, y, s) => vn(x, y, s) * 0.55 + vn(x * 2.1, y * 2.1, s + 7) * 0.3 + vn(x * 4.3, y * 4.3, s + 13) * 0.15;
+  const P = { s0: '#07041a', s1: '#0d0726', s2: '#150b34', s3: '#1f0f44', s4: '#2a1452', s5: '#3a1d66',
+    r0: '#3d1d66', r1: '#6a2fb0', r2: '#c76bff', r3: '#ecc4ff', wh: '#ffffff', st: '#c9d6ff', st2: '#6f7cb0',
+    g0: '#5a3a10', g1: '#b07a28', g2: '#ffd166', g3: '#fff0b8', c0: '#163844', c1: '#2f7a8a', c2: '#7fd0e0', c3: '#d4faff', red: '#ff5d6c', or: '#ff9a5a', pk: '#ff7ab8' };
+  const CACHE = {};
+  function cached(key, W, H, fn) { let e = CACHE[key]; if (!e) { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; fn(cv.getContext('2d')); e = CACHE[key] = cv; } return e; }
+  function band(c, W, y0, y1, cols) { const n = cols.length - 1;
+    for (let y = y0; y < y1; y++) { const f = (y - y0) / (y1 - y0) * n, i = Math.min(n - 1, Math.floor(f)), fr = f - i;
+      for (let x = 0; x < W; x++) px(c, x, y, 1, 1, bay(x, y) < fr ? cols[i + 1] : cols[i]); } }
+  function cloud(c, x0, y0, w, h, seed, tones, dens = 1) {
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = (x / w - 0.5) * 2, dy = (y / h - 0.5) * 2, fall = Math.max(0, 1 - dx * dx - dy * dy); if (!fall) continue;
+      const n = fbm((x0 + x) / 22, (y0 + y) / 14, seed) * fall * dens; const X = x0 + x, Y = y0 + y;
+      if (n > 0.46) px(c, X, Y, 1, 1, tones[2]); else if (n > 0.42) px(c, X, Y, 1, 1, bay(X, Y) < (n - 0.42) / 0.04 ? tones[2] : tones[1]);
+      else if (n > 0.33) px(c, X, Y, 1, 1, tones[1]); else if (n > 0.29) px(c, X, Y, 1, 1, bay(X, Y) < (n - 0.29) / 0.04 ? tones[1] : tones[0]); else if (n > 0.22) px(c, X, Y, 1, 1, tones[0]); else if (n > 0.2 && bay(X, Y) < 0.5) px(c, X, Y, 1, 1, tones[0]); } }
+  function blob(c, cx, cy, rx, ry, col, dens) { for (let y = -ry; y <= ry; y++) for (let x = -rx; x <= rx; x++) { const d = (x / rx) ** 2 + (y / ry) ** 2; if (d <= 1 && bay(cx + x, cy + y) < dens * (1 - d)) px(c, cx + x, cy + y, 1, 1, col); } }
+  function ball(c, x0, y0, r, ramp, lx = -0.6, ly = -0.7, rim) {
+    for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) { const d = x * x + y * y; if (d > r * r + r * 0.6) continue;
+      const z = Math.sqrt(Math.max(0, r * r - d)) / r, l = Math.max(0, (x / r) * lx + (y / r) * ly + z * 0.55);
+      const v = l * (ramp.length - 0.01) + (bay(x0 + x, y0 + y) - 0.5) * 0.7; let col = ramp[Math.max(0, Math.min(ramp.length - 1, Math.floor(v)))];
+      if (rim && z < 0.35 && (x * lx + y * ly) < -r * 0.5) col = rim; px(c, x0 + x, y0 + y, 1, 1, col); } }
+  function stars(c, W, H, t, seed, n, maxY) { const r = rng(seed);
+    for (let i = 0; i < n; i++) { const x = Math.floor(r() * W), y = Math.floor(r() * maxY), k = r(), tw = Math.sin(t / (300 + k * 500) + i * 1.7);
+      if (k > 0.95) { px(c, x, y, 1, 1, P.wh); if (tw > 0.3) { px(c, x - 1, y, 1, 1, P.st2); px(c, x + 1, y, 1, 1, P.st2); px(c, x, y - 1, 1, 1, P.st2); px(c, x, y + 1, 1, 1, P.st2); } }
+      else if (k > 0.78) { if (tw > -0.5) px(c, x, y, 1, 1, P.st); } else if (tw > -0.6) px(c, x, y, 1, 1, k > 0.4 ? P.st2 : '#3a3f6a'); } }
+  // a rift: a TEAR in the sky (lens-shaped fissure, torn glowing lips, white-hot core), not a lightning bolt
+  function rift(c, x0, y0, len, t, i, o = {}) { const r = rng(91 + i * 13), pts = []; let x = x0, dx = 0;
+    for (let y = y0; y < y0 + len; y += 2) { dx = dx * 0.7 + (r() - 0.5) * (o.jag || 1.6); x += dx; pts.push([x, y]); }
+    const pul = 0.5 + 0.5 * Math.sin(t / 230 + i * 2.1), red = o.col === 'red', hot = red ? ['#3a0c18', '#8a1e30', P.red, '#ffd0d6'] : [P.r0, P.r1, P.r2, P.r3];
+    const W = (o.w || 2) * (1 - (o.close || 0));
+    pts.forEach(([x, y], k) => { const f = Math.pow(Math.sin(((k + 0.5) / pts.length) * Math.PI), 0.8), w = W * f;
+      const g = w + 4 + pul * 2; for (let gx = -g; gx <= g; gx++) if (bay(Math.round(x + gx), y) < 0.5 * (1 - Math.abs(gx) / g)) px(c, x + gx, y, 1, 2, hot[0]);
+      if (w < 0.6) { px(c, x, y, 1, 2, hot[1]); return; }
+      const wi = Math.max(1, Math.round(w)); px(c, x - wi - 1, y, 1, 2, hot[1]); px(c, x + wi, y, 1, 2, hot[1]); px(c, x - wi, y, wi * 2, 2, hot[2]);
+      if (wi > 1) px(c, x - Math.ceil(wi / 2), y, Math.max(1, wi), 2, pul > 0.3 ? hot[3] : hot[2]); if (wi > 2) px(c, x, y, 1, 2, P.wh);
+      if (k % 7 === 3 && wi > 1) { const s = r() < 0.5 ? -1 : 1; px(c, x + s * (wi + 1), y + 1, 2, 1, hot[1]); px(c, x + s * (wi + 3), y + 2, 1, 1, hot[1]); } });
+    return pts; }
+  function text(c, s, x, y, col, size = 16, align = 'center', plate) { c.font = size + 'px SP'; c.textAlign = align; c.textBaseline = 'alphabetic';
+    if (plate) { const w = c.measureText(s).width, x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x; px(c, x0 - 3, y - size * 0.62 - 3, w + 6, size * 0.62 + 6, plate); }
+    c.fillStyle = '#000000'; c.fillText(s, x + 1, y + 1); c.fillStyle = col; c.fillText(s, x, y); }
+  function title(c, s, W, y, t, col = P.g2, dark = P.g0, lite = P.g3) {
+    c.font = '16px SP'; c.textAlign = 'center'; const w = Math.ceil(c.measureText(s).width);
+    for (let x = -w / 2 - 26; x < w / 2 + 26; x++) { const f = 1 - Math.abs(x) / (w / 2 + 26); for (let yy = -16; yy < 8; yy++) if (bay(W / 2 + x, y + yy) < f * 0.95) px(c, W / 2 + x, y + yy, 1, 1, '#05030f'); }
+    px(c, W / 2 - w / 2 - 6, y + 4, w + 12, 1, dark); px(c, W / 2 - w / 2 + 4, y + 4, w - 8, 1, col);
+    c.fillStyle = dark; c.fillText(s, W / 2 + 1, y + 1); c.fillStyle = col; c.fillText(s, W / 2, y);
+    const sx = ((t / 9) % (w + 160)) - 80 - w / 2; c.save(); c.beginPath(); c.rect(W / 2 + sx, y - 14, 10, 16); c.clip(); c.fillStyle = lite; c.fillText(s, W / 2, y); c.restore(); }
+  function mountains(c, W, base, amp, seed, col, lite, rough, rimFrom) { const r = rng(seed); let h = amp * 0.5, v = 0, prev = base - h;
+    for (let x = 0; x < W; x++) { v += (r() - 0.5) * rough; v *= 0.92; h = Math.max(amp * 0.15, Math.min(amp, h + v)); const top = Math.round(base - h);
+      px(c, x, top, 1, base - top + 1, col); const lit = rimFrom == null ? true : (rimFrom < 0 ? top <= prev : top >= prev);
+      if (lit) { px(c, x, top, 1, 1, lite); if (bay(x, top + 1) < 0.5) px(c, x, top + 1, 1, 1, lite); } prev = top; } }
+  function skyLayer(c, W, hz, seed, warm) { band(c, W, 0, hz, warm ? ['#0a0624', '#1e1044', '#3e1c5e', '#7a2e62', '#c25a62', '#ffa064'] : [P.s0, P.s1, P.s2, P.s3, P.s4, P.s5]);
+    const r = rng(seed); for (let i = 0; i < 5; i++) { const w = 70 + Math.round(r() * 80), h = 18 + Math.round(r() * 16); cloud(c, Math.round(r() * W - w / 3), Math.round(6 + r() * hz * 0.5), w, h, seed + i,
+      warm ? ['#3a1a4e', '#6a2a5a', '#b0486a'] : ['#24124c', '#34186a', '#4c2690'], 1.05); } }
+  function cardDome(c, cx, base, rx, ry, t, state) { const ok = state !== 'broken', won = state === 'won', col = won ? '#ffd8a0' : ok ? P.c2 : P.red, lite = won ? '#fff0c8' : ok ? P.c3 : '#ffd0d6';
+    blob(c, cx, base - 2, rx - 2, Math.round(ry * 0.8), ok ? (won ? '#6a3a40' : '#1d3a4a') : '#4a0f1c', 0.75);
+    // skyline: towers with 3-tone faces and rows of lit windows, a central spire
+    const r = rng(8); for (let x = cx - rx + 10; x < cx + rx - 10;) { const w = 4 + Math.floor(r() * 5), edge = 1 - Math.abs(x - cx) / rx, h = Math.round((5 + r() * 14) * (0.4 + edge)); 
+      px(c, x, base - h, w, h, ok ? '#1a1638' : '#24080e'); px(c, x, base - h, 1, h, ok ? (won ? '#7a4a50' : '#2e4a6a') : '#5a1a24'); px(c, x, base - h, w, 1, ok ? (won ? '#ffb070' : '#4a6a9a') : '#8a2030');
+      for (let yy = base - h + 2; yy < base - 1; yy += 3) for (let xx = x + 1; xx < x + w - 1; xx += 2) if (r() < 0.55 && (ok || Math.sin(t / 150 + xx + yy) > 0.3)) px(c, xx, yy, 1, 1, ok ? (r() < 0.25 ? P.c3 : won ? '#ffe0a0' : P.g2) : P.or);
+      x += w + 1 + Math.floor(r() * 2); }
+    if (ok) { for (let yy = 0; yy < 26; yy++) { const ww = yy < 20 ? 1 : 2; px(c, cx - ww, base - 26 + yy, ww * 2, 1, won ? '#ffd8a0' : '#7fd0e0'); } px(c, cx - 2, base - 29, 4, 3, '#ffffff'); blob(c, cx, base - 28, 6, 5, won ? '#ffd8a0' : P.c2, 0.6); }
+    for (let a = 0; a <= Math.PI; a += 0.005) { const x = cx + Math.cos(a) * rx, y = base - Math.sin(a) * ry; if (!ok && (Math.sin(a * 17) > 0.55)) continue; const glint = Math.abs(a - (t / 2200 % 1) * Math.PI) < 0.05;
+      px(c, x, y, 1, 1, glint ? P.wh : a > 1.2 && a < 2.0 ? lite : col); c.globalAlpha = 0.4; px(c, x, y + 1, 1, 1, col); c.globalAlpha = 0.15; px(c, cx + Math.cos(a) * (rx - 3), base - Math.sin(a) * (ry - 3), 1, 1, lite); c.globalAlpha = 1; }
+    if (!ok) { for (let k = 0; k < 6; k++) { let a = 0.35 + k * 0.5, x = cx + Math.cos(a) * rx, y = base - Math.sin(a) * ry; for (let s = 0; s < 14; s++) { x += ((k + s) % 3) - 1; y += 1.4; px(c, x, y, 1, 2, s < 7 ? '#ffd0d6' : P.red); } }
+      for (let i = 0; i < 9; i++) { const ph = (t / 2400 + i / 9) % 1, a = 0.5 + i * 0.25, x = cx + Math.cos(a) * rx + Math.sin(i) * 6, y = base - Math.sin(a) * ry + ph * ry; px(c, x, y, 3, 1, P.red); px(c, x + 1, y + 1, 2, 1, '#8a1e30'); } } }
+  // ---------- 1 + 6: chapter intro / week end title cards ----------
+  function introCard(c, W, H, t, o = {}) {
+    const mode = o.mode || 'intro', won = mode === 'won', lost = mode === 'lost', hz = H - 52, dx = Math.round(W / 2), dbase = hz + 18;
+    c.drawImage(cached('card' + mode + W, W, H, (k) => {
+      skyLayer(k, W, hz + 10, won ? 5 : lost ? 6 : 3, won);
+      if (won) { ball(k, dx + 70, hz + 8, 16, ['#ff8a5a', '#ffb070', '#ffd890', '#fff0c0'], 0, -1); for (let a = 0; a < 70; a++) { const ang = Math.PI + (a / 70) * Math.PI; for (let d = 20; d < 170; d += 2) { const x = Math.round(dx + 70 + Math.cos(ang) * d), y = Math.round(hz + 8 + Math.sin(ang) * d * 0.6); if (a % 5 < 2 && bay(x, y) < 0.22 * (1 - d / 170)) px(k, x, y, 1, 1, '#ffc080'); } } }
+      else ball(k, Math.round(W * 0.84), 26, 11, ['#140c2a', '#2a1d4a', '#4a3a78', '#7a6aa8', '#a898d0'], -0.6, -0.7);
+      const rimF = won ? '#ffb070' : lost ? '#ff6a7a' : '#8a5ad0', rimN = won ? '#d07050' : lost ? '#c0384a' : '#6a3aa8';
+      mountains(k, W, hz + 8, 36, 17, won ? '#3a1d4a' : '#1a1238', rimF, 1.6, won ? 1 : -1);
+      mountains(k, W, hz + 20, 24, 23, won ? '#241030' : '#120c28', rimN, 2.4, won ? 1 : -1);
+      if (!won) mountains(k, W, hz + 30, 14, 29, lost ? '#1a060c' : '#0a0618', lost ? '#7a1a2a' : '#3a2466', 3, -1);
+      band(k, W, hz + 30, H, won ? ['#241030', '#120818', '#05030f'] : lost ? ['#2a0c18', '#12060c', '#05030f'] : ['#120c28', '#08061a', '#05030f']);
+      const r = rng(77); for (let i = 0; i < 8; i++) { const x = Math.floor(r() * W), h = 6 + Math.floor(r() * 10), y = H - 2 - Math.floor(r() * 4); if (Math.abs(x - dx) < 70) continue;
+        px(k, x, y - h, 1, h, '#1a1238'); px(k, x - 1, y - h, 3, 2, i % 2 ? '#2f7a8a' : '#8a3a9a'); px(k, x, y - h, 1, 1, i % 2 ? P.c3 : P.pk); } }), 0, 0);
+    stars(c, W, H, t, won ? 8 : 4, won ? 40 : 120, hz - 30);
+    if (won) {
+      const p = Math.min(1, t / 3000); rift(c, dx - 40, 4, 66, t, 2, { w: 4, close: p });
+      for (let y = 6; y < 68; y += 2) if (bay(dx - 40, y) < 0.9 - p * 0.3) px(c, dx - 40 + Math.sin(y * 0.3) * 1.5, y, 1, 2, P.g2);
+      for (let i = 0; i < 16; i++) { const ph = ((t / 2600 + i / 16) % 1), x = dx - 40 + Math.sin(i * 7) * 34 * ph, y = 70 - ph * 64; px(c, x, y, 1, 1, ph < 0.7 ? P.g3 : P.g1); }
+      cardDome(c, dx, H - 22, 120, 62, t, 'won');
+    } else if (false) {
+    } else {
+      const big = lost ? 6 : 5, rx0 = dx + 8, endY = lost ? H - 70 : dbase - 44; const pts = rift(c, rx0, 0, endY, t, 0, { w: big, col: lost ? 'red' : '', jag: 1.2 });
+      rift(c, Math.round(W * 0.12), 0, 44, t, 1, { w: 2 }); rift(c, Math.round(W * 0.68), 0, 34, t, 3, { w: 1.5 });
+      if (lost) { rift(c, Math.round(W * 0.3), 0, 70, t, 4, { w: 3, col: 'red' }); rift(c, Math.round(W * 0.88), 0, 66, t, 5, { w: 3, col: 'red' }); }
+      const [ex, ey] = pts[pts.length - 1], br = 0.16 + 0.06 * Math.sin(t / 600), lc = lost ? '#ff8a9a' : '#d8a0ff';
+      for (let y = ey; y < (lost ? H - 22 : dbase); y++) { const s = (y - ey) * 0.9 + 4; for (let x = -s; x <= s; x++) if (bay(Math.round(ex + x), y) < br * (1 - Math.abs(x) / s)) px(c, ex + x, y, 1, 1, lc); }
+      if (lost) { blob(c, dx, H - 24, 140, 20, '#5a1424', 0.5); cardDome(c, dx, H - 22, 120, 62, t, 'broken'); } else cardDome(c, dx, dbase, 70, 34, t, 'ok');
+      for (let a = 0.9; a < 2.2; a += 0.02) if (bay(Math.round(dx + Math.cos(a) * 66), Math.round(dbase - Math.sin(a) * 30)) < 0.7) px(c, dx + Math.cos(a) * 66, dbase - Math.sin(a) * 30 - 1, 1, 1, lc);
+      for (let i = 0; i < 12; i++) { const ph = (t / (3200 + i * 140) + i / 12) % 1, x = ex + Math.sin(i * 5.3) * 50 * ph + Math.sin(t / 500 + i) * 2, y = 8 + ph * (dbase - 20);
+        px(c, x, y, 2, 3, lost ? P.red : P.r2); px(c, x, y, 1, 1, lost ? '#ffd0d6' : P.r3); }
+      if (lost) for (let i = 0; i < 10; i++) { const ph = (t / 1800 + i / 10) % 1; px(c, dx - 60 + i * 13 + Math.sin(i) * 4, dbase - ph * 26, 1, 1, ph < 0.5 ? P.or : '#7a2a1a'); } }
+    const label = o.label || (won ? 'SEALED' : lost ? 'THE WARD FALLS' : String(o.title || 'THE THIN PLACES').toUpperCase());
+    if (lost) title(c, label, W, H - 12, t, '#ff8a7a', '#5a1020', '#ffd0d0'); else title(c, label, W, H - 12, t);
+  }
+  // ---------- 2: home diorama (also Dawn replay) ----------
+  function outline(c, x, y, w, h, col) { px(c, x - 1, y, 1, h, col); px(c, x + w, y, 1, h, col); px(c, x, y - 1, w, 1, col); }
+  function box(c, x, y, w, h, base, lite, dark, line) { outline(c, x, y, w, h, line || '#0b0718'); px(c, x, y, w, h, base); px(c, x, y, w, 1, lite); px(c, x, y, 1, h, lite); px(c, x + w - 3, y + 1, 3, h - 1, dark); }
+  function building(c, k, L, bx, gy, t, i) { const w = 36;
+    if (k === 'farm') { for (let l = 0; l < L + 1; l++) { const tw = w - l * 6, tx = bx + l * 3, ty = gy - 10 - l * 8;
+        box(c, tx, ty, tw, 9, '#1f5a44', '#6fd0a0', '#123a2c'); for (let x = 2; x < tw - 3; x += 4) { px(c, tx + x, ty + 2, 3, 4, '#0f2a22'); px(c, tx + x, ty + 2, 3, 1, '#c8ffe0'); px(c, tx + x, ty + 4, 3, 2, (x + l) % 3 ? '#5fd07e' : '#d8f070'); }
+        for (let x = 2; x < tw - 3; x += 3) { const sw = Math.sin(t / 700 + x + l) > 0 ? 1 : 0; px(c, tx + x + sw, ty - 2, 1, 2, (x + l) % 2 ? '#5fd07e' : '#d8f070'); } }
+      px(c, bx + w / 2 - 1, gy - 10 - (L + 1) * 8, 2, 6, '#9aa0b8'); px(c, bx + w / 2 - 3, gy - 12 - (L + 1) * 8, 6, 2, Math.sin(t / 400) > 0 ? '#ff5d6c' : '#6a2030'); return; }
+    if (k === 'mine') { const h = 12 + L * 4;
+      for (let x = 0; x < w + 8; x++) { const mh = Math.round(Math.sin((x / (w + 8)) * Math.PI) * (h - 2)); px(c, bx - 4 + x, gy - mh, 1, mh, x < (w + 8) * 0.35 ? '#5a4a6a' : x < (w + 8) * 0.75 ? '#43365a' : '#2e2442');
+        px(c, bx - 4 + x, gy - mh, 1, 1, x < (w + 8) / 2 ? '#8a7aa0' : '#5a4a6a'); if (x % 7 === 3 && mh > 4) px(c, bx - 4 + x, gy - mh + 3, 2, 2, '#221a34'); if (x % 9 === 5 && mh > 6) px(c, bx - 4 + x, gy - mh + 5, 1, 1, '#e0a050'); }
+      box(c, bx + 8, gy - h - 4, 16, 10, '#7a5a36', '#b08a5a', '#4a3620'); px(c, bx + 11, gy - h - 1, 3, 3, '#ffd166'); px(c, bx + 17, gy - h - 1, 3, 3, '#ffd166');
+      const fy = gy - h - 22; for (let s = 0; s < 19; s++) { const sp = s * 0.38; px(c, bx + 16 - sp, fy + s, 1, 1, '#c0c0c8'); px(c, bx + 16 + sp, fy + s, 1, 1, '#8a8aa0'); if (s % 5 === 4) px(c, bx + 16 - sp, fy + s, sp * 2 + 1, 1, '#6a6a80'); }
+      const a = t / 260, wx = bx + 16, wy = fy - 1; for (let s = 0; s < 4; s++) { const aa = a + s * Math.PI / 2; for (let d = 0; d < 4; d++) px(c, wx + Math.cos(aa) * d, wy + Math.sin(aa) * d, 1, 1, '#d0d0d8'); }
+      for (let aa = 0; aa < 6.28; aa += 0.4) px(c, wx + Math.cos(aa) * 4, wy + Math.sin(aa) * 4, 1, 1, '#9a9aa8'); px(c, wx, wy, 1, 1, P.g2);
+      px(c, bx - 4, gy - 2, w + 8, 1, '#6a6a74'); const cx = bx - 4 + ((t / 30) % (w + 2)); px(c, cx, gy - 6, 8, 4, '#5a5a66'); px(c, cx, gy - 6, 8, 1, '#9a9aa8'); px(c, cx + 1, gy - 8, 6, 2, '#e0a050'); px(c, cx + 2, gy - 9, 2, 1, '#ffd8a0'); px(c, cx + 1, gy - 2, 2, 2, '#1a1a24'); px(c, cx + 5, gy - 2, 2, 2, '#1a1a24'); return; }
+    if (k === 'reactor') { const h = 22 + L * 6, y = gy - h;
+      for (let yy = 0; yy < h; yy++) { const f = yy / h, ww = Math.round(26 - Math.sin(f * Math.PI * 0.9 + 0.2) * 8), xx = bx + 18 - ww / 2;
+        for (let x = 0; x < ww; x++) { const l = x / ww; px(c, xx + x, y + yy, 1, 1, l < 0.15 ? '#8fc0ff' : l < 0.45 ? '#4a80d0' : l < 0.8 ? '#2f5fa8' : '#1a3a70'); }
+        px(c, xx - 1, y + yy, 1, 1, '#0b0718'); px(c, xx + ww, y + yy, 1, 1, '#0b0718'); if (yy % 9 === 4) px(c, xx + 2, y + yy, ww - 4, 1, '#ff5d6c55'); }
+      px(c, bx + 5, y, 26, 1, '#0b0718'); const pul = (Math.sin(t / 150) + 1) / 2;
+      px(c, bx + 12, gy - 9, 12, 6, '#0b1a30'); px(c, bx + 13, gy - 8, 10, 4, pul > 0.5 ? '#bff4ff' : '#5ab8e8'); px(c, bx + 15, gy - 7, 6, 2, '#ffffff');
+      for (let s = 0; s < 5; s++) { const p = ((t / 1700 + s / 5) % 1), sx = bx + 18 + Math.sin(p * 7 + s) * 3 + p * 8, sy = y - 3 - p * 26, rr = 2 + Math.round(p * 4); blob(c, Math.round(sx), Math.round(sy), rr, Math.max(1, Math.round(rr * 0.7)), p < 0.5 ? '#b0b8d8' : '#6a7098', 1.1 - p * 0.8); } return; }
+    if (k === 'yard') { const top = gy - 30 - L * 4;
+      for (const xx of [bx + 2, bx + 33]) { px(c, xx, top, 2, gy - top, '#9aa0b8'); for (let y = top + 3; y < gy; y += 5) px(c, xx - 1, y, 4, 1, '#5a6080'); }
+      px(c, bx, top, 37, 3, '#c8ccd8'); px(c, bx, top + 3, 37, 1, '#5a6080'); for (let x = bx + 2; x < bx + 35; x += 4) px(c, x, top + 1, 2, 1, P.g2);
+      const hx = bx + 8 + Math.round((Math.sin(t / 1300) + 1) * 9); px(c, hx, top + 4, 1, 8, '#c8ccd8'); px(c, hx - 2, top + 12, 5, 2, P.g2);
+      const sy = gy - 13; px(c, bx + 7, sy, 22, 6, '#cfd8f0'); px(c, bx + 7, sy, 22, 1, '#ffffff'); px(c, bx + 5, sy + 2, 2, 2, '#cfd8f0'); px(c, bx + 29, sy + 1, 4, 4, '#8a96b8'); px(c, bx + 31, sy + 2, 2, 2, P.c2);
+      px(c, bx + 9, sy + 6, 18, 4, '#4a4e66'); for (let x = bx + 10; x < bx + 26; x += 5) px(c, x, sy + 2, 2, 2, '#4a5478');
+      px(c, bx + 4, gy - 3, 30, 3, '#3a3f58'); if (Math.sin(t / 70) > 0.4) { const wx = bx + 14 + Math.round(Math.sin(t / 900) * 6); px(c, wx, sy + 5, 2, 2, '#ffffff'); px(c, wx - 2, sy + 7, 1, 1, P.g2); px(c, wx + 3, sy + 8, 1, 1, P.or); px(c, wx + 1, sy + 9, 1, 1, P.g2); } return; }
+    if (k === 'ward') { const h = 64 + L * 6, y = gy - h, pul = (Math.sin(t / 260) + 1) / 2, cx = bx + 18;
+      blob(c, cx, gy + 2, 34, 6, '#2f7a8a', 0.55);
+      box(c, bx + 4, gy - 10, 28, 10, '#2a5a68', '#7fd0e0', '#163a44'); for (let s = 0; s < 4; s++) px(c, bx + 7 + s * 6, gy - 7, 3, 4, pul > 0.5 ? '#bff4ff' : '#5ab8e8');
+      for (let yy = 0; yy < h - 10; yy++) { const ww = Math.round(2 + (1 - yy / (h - 10)) * 6); px(c, cx - ww, y + yy, ww * 2, 1, '#2a6a78'); px(c, cx - ww, y + yy, 1, 1, '#9fe6f0'); px(c, cx + ww - 2, y + yy, 2, 1, '#163a44');
+        if (yy % 6 === 3) px(c, cx - ww + 1, y + yy, ww * 2 - 3, 1, '#3a8a9a'); }
+      for (let yy = 4; yy < h - 12; yy++) if ((yy + Math.floor(t / 60)) % 10 < 3) px(c, cx - 1, y + yy, 2, 1, '#d4faff');
+      blob(c, cx, y - 4, 14, 12, '#2f7a8a', 0.6 * pul + 0.3); for (let d = -6; d <= 6; d++) px(c, cx - (6 - Math.abs(d)), y - 4 + d, (6 - Math.abs(d)) * 2 + 1, 1, d < -2 ? '#ffffff' : d < 1 ? '#d4faff' : d < 4 ? '#7fd0e0' : '#2f7a8a');
+      px(c, cx - 2, y - 8, 2, 3, '#ffffff'); for (let s = 0; s < 4; s++) { const a = t / 400 + s * 1.57; px(c, cx + Math.cos(a) * 10, y - 4 + Math.sin(a) * 4, 2, 1, '#bff4ff'); }
+      for (let yy = y - 12; yy > y - 40; yy -= 2) if (bay(cx, yy) < pul * 0.7) px(c, cx, yy, 1, 2, '#d4faff'); return; }
+    if (k === 'guns') {
+      for (let x = 0; x < 34; x++) { const hh = 10 + L * 2 - Math.round(Math.abs(x - 17) / 6); px(c, bx + 1 + x, gy - hh, 1, hh, x < 4 ? '#d06a6a' : x > 28 ? '#5a2424' : '#8a3a3a'); px(c, bx + 1 + x, gy - hh, 1, 1, '#e08a8a'); }
+      for (let l = 0; l < L + 1; l++) px(c, bx + 6 + l * 6, gy - 6, 4, 2, Math.sin(t / 500 + l) > -0.5 ? '#ffe8a0' : '#6b5a2a');
+      const ty = gy - 14 - L * 2; ball(c, bx + 18, ty, 6, ['#3a1414', '#6a2a2a', '#a04848', '#d06a6a', '#f0a0a0']); const a = -Math.PI / 2 + Math.sin(t / 1600 + i) * 0.9;
+      for (let s = 3; s < 16; s++) px(c, bx + 18 + Math.cos(a) * s, ty + Math.sin(a) * s, 2, 2, s < 14 ? '#b0b0c0' : '#e0e0f0');
+      if (Math.sin(t / 97) > 0.96) { const mx = bx + 18 + Math.cos(a) * 18, my = ty + Math.sin(a) * 18; px(c, mx - 2, my - 2, 5, 5, P.g2); px(c, mx - 1, my - 1, 3, 3, '#ffffff'); } return; }
+  }
+  const SPR = {
+    c: ['...oo.......', '..ollo......', '.ollhhooo...', 'eomhhhhhhcco', 'eommkmmmmmwo', '.osssssssoo.', '..osso......', '...oo.......'],
+    f: ['....ooo.........', '...ollho........', '..olhhhhoooo.....', '.oommmmkmmmmoo...', 'eoohhhhhkhhhhccwo', 'eoommmmmkmmmmmmo.', '.oossssskssssoo..', '..ossssoooo......', '...osso.........', '....oo..........'],
+    d: ['.....oooo..............', '....ollllo.............', '...ohhhhhhoooooo.......', '..ohhhhhhhhkhhhhoo.....', 'eoommmmmmgmmkmmmmmoo...', 'eoohhhhhhhhhkhhhhhccwwo', 'eoommmmmmmmmkmmmmmmoo..', 'eooosssssssskssssoo....', '..ossssssssssssoo......', '...osssssoooooo........', '....ollllo.............', '.....oooo..............'],
+    w: ['...oooo....', '..oLLGGoo..', '.oLGGGGGGo.', 'eoGGkGGGcco', 'eoDDkDDDDDo', '.oDDDDDDDo.', '..oDDoo....', '...oo......'] };
+  const SPC = { o: '#141a2e', l: '#ffffff', h: '#dfe6f8', m: '#9aa6c8', s: '#4a5478', k: '#6a7698', w: '#ffffff', c: '#8fe3ff', g: '#ffd166', G: '#6ee7a8', D: '#2f8a5a', L: '#d0ffe8' };
+  function sprite(c, k, x, y, t, j, sc = 1, ghost) { const S = SPR[k]; S.forEach((row, yy) => { for (let xx = 0; xx < row.length; xx++) { const ch = row[xx]; if (ch === '.') continue;
+      let col = ch === 'e' ? (Math.sin(t / 90 + j + yy) > 0 ? '#ffd0a0' : P.or) : SPC[ch];
+      if (ghost) col = ch === 'o' ? (ghost === 'red' ? '#3a0c18' : '#2a1050') : ch === 'e' ? '#ffffff' : 'hlwL'.includes(ch) ? (ghost === 'red' ? '#ffd0d6' : '#f0d8ff') : 'sDk'.includes(ch) ? (ghost === 'red' ? '#8a1e30' : '#5a2a90') : (ghost === 'red' ? P.red : '#b070f0');
+      px(c, x + xx * sc, y + yy * sc, sc, sc, col); } });
+    if (!ghost) { const ey = y + Math.floor(S.length / 2) * sc; if (Math.sin(t / 60 + j) > -0.2) { px(c, x - sc * 3, ey - sc, sc * 3, sc * 2, '#ff9a5a66'); px(c, x - sc * 2, ey - sc + 1, sc * 2, sc * 2 - 2, '#ffd0a0aa'); } } }
+  function homeWorld(c, W, H, t, o) {
+    const gy = H - 48, day = o.day || 1;
+    c.drawImage(cached('homebg' + W + 'x' + H, W, H, (k) => {
+      skyLayer(k, W, gy - 4, 11);
+      ball(k, Math.round(W * 0.14), 24, 8, ['#2a1d4a', '#4a3a78', '#7a6aa8', '#a898d0', '#d8ccf4']); for (const [x, y, s] of [[-3, -2, 3], [3, 4, 2]]) px(k, W * 0.14 + x, 28 + y, s, s, '#5a4a88');
+      mountains(k, W, gy - 2, 30, 5, '#1a1238', '#5a3a90', 1.5, -1);
+      const r = rng(3); for (let i = 0; i < 12; i++) px(k, Math.floor(r() * W), gy - 8 - Math.floor(r() * 6), 1, 1, r() < 0.5 ? '#ffd16688' : '#7fd0e088');
+      mountains(k, W, gy + 2, 16, 9, '#100b24', '#3a2466', 2.2, -1);
+      band(k, W, gy, H, ['#1f3a34', '#18302c', '#141e2a', '#100e22']); for (let x = 0; x < W; x++) { px(k, x, gy, 1, 1, '#5a9a78'); if (bay(x, gy + 1) < 0.5) px(k, x, gy + 1, 1, 1, '#2f5a48'); }
+      const r2 = rng(29); for (let i = 0; i < 36; i++) { const x = Math.floor(r2() * W), y = gy + 3 + Math.floor(r2() * 19); px(k, x, y, 2, 1, i % 3 ? '#2a4a44' : '#0e1a1c'); if (i % 4 === 0) { px(k, x, y - 1, 1, 1, '#4a8a6a'); px(k, x + 2, y - 2, 1, 2, '#3a7a5a'); } }
+      px(k, 0, gy + 24, W, 1, '#4a4a5a'); band(k, W, gy + 25, gy + 30, ['#2a2a38', '#1e1e2a']); px(k, 0, gy + 30, W, 1, '#3a3a4a');
+      for (let i = 0; i < 6; i++) { const x = Math.floor(r2() * W), y = gy + 36 + Math.floor(r2() * 10); if (x > W - 136) continue; px(k, x, y - 4, 1, 4, '#0e2a22'); px(k, x - 1, y - 5, 3, 2, i % 2 ? '#2a7a7a' : '#7a2a7a'); }
+      px(k, W - 134, gy + 33, 130, 13, '#232a44'); px(k, W - 134, gy + 33, 130, 1, '#5a6488'); px(k, W - 134, gy + 45, 130, 1, '#11152a'); for (let x = W - 130; x < W - 6; x += 26) px(k, x, gy + 35, 1, 9, '#1a2036'); }), 0, 0);
+    stars(c, W, H, t, 21, 110, gy - 46);
+    const n = Math.min(6, 1 + Math.floor(day / 1.3)); for (let i = 0; i < n; i++) rift(c, 40 + ((i * 67 + 31) % (W - 80)), 0, 22 + (i * 13) % 22 + day * 2, t, i, { w: 1.5 + (day > 4 && i % 2 ? 1 : 0) });
+    if (o.herald) herald(c, Math.round(W * 0.9 + Math.sin(t / 900) * 3), 6, t, 0.35);
+    for (let x = Math.floor(t / 60) % 16; x < W; x += 16) px(c, x, gy + 27, 6, 1, '#8a8a6a');
+    const r3 = rng(41); for (let i = 0; i < 0; i++) { const x = Math.floor(r3() * (W - 140)), y = gy + 34 + Math.floor(r3() * 12); if (Math.sin(t / 700 + i) > 0) px(c, x, y - 5, 1, 1, i % 2 ? '#bff4ff' : '#ffb0e0'); }
+    const B = o.b || {}, X = { farm: 8, mine: 58, reactor: 108, ward: 162, yard: 226, guns: 284 }, cols = { farm: '#5fd07e', mine: '#e0a050', reactor: '#5ab8e8', yard: '#c8ccd8' };
+    ['mine', 'yard'].forEach((k, i) => building(c, k, Math.max(1, B[k] || 1), X[k], gy - 5, t, i)); // back row
+    ['farm', 'reactor', 'guns', 'ward'].forEach((k, i) => building(c, k, Math.max(1, B[k] || 1), X[k], gy + 1, t, i + 2));
+
+    const A = o.assign || {}; ['farm', 'mine', 'reactor', 'yard'].forEach((k) => { const nn = A[k] || 0, base = X[k];
+      for (let j = 0; j < Math.min(nn, 6); j++) { const ph = t / (900 + j * 130) + j * 1.3, x = Math.round(base + 4 + ((j * 9) % 26) + Math.sin(ph) * 4), y = gy + 2 + (j % 2) * 3, st = Math.floor(t / 180 + j) % 2, dir = Math.cos(ph) > 0 ? 1 : -1;
+        px(c, x, y, 3, 2, '#f0c8a0'); px(c, x, y, 3, 1, '#3a2a1a'); px(c, x + (dir > 0 ? 2 : 0), y + 1, 1, 1, '#1a1020'); px(c, x - 1, y + 2, 5, 3, cols[k]); px(c, x + 3, y + 2, 1, 3, '#00000055');
+        px(c, x + (st ? -1 : 0), y + 5, 1, 2, '#2a2a3a'); px(c, x + 2 + (st ? 1 : 0), y + 5, 1, 2, '#2a2a3a'); if (k === 'mine') px(c, x + 4 * (dir > 0 ? 1 : -0.5), y + 1, 1, 3, '#c0c0c8'); } });
+    for (let x = W - 130; x < W - 6; x += 10) px(c, x, gy + 44, 3, 1, Math.sin(t / 300 + x) > 0 ? P.g2 : '#6b5a2a');
+    const F = o.fleet || {}; let sx = W - 10, row = 0, j = 0; const wOf = { d: 23, f: 17, c: 12, w: 11 };
+    for (const k of ['d', 'f', 'c', 'w']) for (let m = 0; m < Math.min(6, F[k] || 0); m++) { const w = wOf[k]; if (sx - w < W - 128) { sx = W - 10; row++; } if (row > 1) break; sprite(c, k, sx - w, gy + 36 - row * 12 - SPR[k].length / 2, t, j++); sx -= w + 3; }
+    wardDome(c, W, H, gy, t, o.wardFrac == null ? 0.8 : o.wardFrac);
+    if (o.flash) { c.globalAlpha = o.flash; c.fillStyle = o.flashCol || '#ffffff'; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+  }
+  function wardDome(c, W, H, gy, t, wf) { const fr = Math.max(0.15, Math.min(1.2, wf)), ok = fr >= 1, cx = W / 2, cy = gy + 2, rx = W * 0.48, ry = 124 * Math.min(1, 0.6 + fr * 0.4);
+    const col = ok ? P.c2 : '#ff8a7a', lite = ok ? P.c3 : '#ffd0d0';
+    c.fillStyle = col; const hs = 10;
+    for (let row = 0; row * hs * 0.7 < ry; row++) for (let q = -24; q < 24; q++) { const hx = cx + q * hs + (row % 2) * hs / 2, hy = cy - row * hs * 0.7, d = ((hx - cx) / rx) ** 2 + ((cy - hy) / ry) ** 2;
+      if (d > 0.95 || d < 0.72) continue; if (!ok && Math.sin(q * 1.7 + row * 2.3 + t / 300) < -0.1) continue; c.globalAlpha = Math.max(0, (d - 0.72) * 1.4 * (0.6 + 0.4 * Math.sin(t / 500 + q + row)));
+      c.fillRect(Math.round(hx - 2), Math.round(hy - 3), 4, 1); c.fillRect(Math.round(hx - 4), Math.round(hy - 2), 1, 3); c.fillRect(Math.round(hx + 3), Math.round(hy - 2), 1, 3); }
+    c.globalAlpha = 1; const r = rng(17); for (let i = 0; i < 14; i++) { const a = r() * Math.PI, d = 0.5 + r() * 0.4, ph = Math.sin(t / 600 + i * 2); if (ph > 0.6) px(c, cx + Math.cos(a) * rx * d, cy - Math.sin(a) * ry * d, 1, 1, lite); }
+    const gl = (t / 2400) % 1 * Math.PI;
+    for (let a = 0; a <= Math.PI; a += 0.004) { const x = Math.round(cx + Math.cos(a) * rx), y = Math.round(cy - Math.sin(a) * ry); if (!ok && Math.sin(a * 23 + t / 300) < -0.4) continue;
+      const near = Math.abs(a - gl), side = a > Math.PI * 0.55 ? 1 : 0.7; c.globalAlpha = 0.8 * side; px(c, x, y, 1, 1, near < 0.05 ? '#ffffff' : a > 1.8 ? lite : col); c.globalAlpha = 0.35 * side; px(c, x, y + 1, 1, 1, near < 0.08 ? lite : col);
+      c.globalAlpha = 0.15; px(c, Math.round(cx + Math.cos(a) * (rx - 3)), Math.round(cy - Math.sin(a) * (ry - 3)), 1, 1, lite); }
+    c.globalAlpha = 1;
+    if (!ok) for (let k = 0; k < 5; k++) { let a = 0.4 + k * 0.6, x = cx + Math.cos(a) * rx, y = cy - Math.sin(a) * ry; for (let s = 0; s < 12; s++) { x += ((k + s) % 3) - 1; y += 1.5; px(c, x, y, 1, 2, s < 6 ? P.red : '#a02436'); if (s === 5) px(c, x + 1, y, 3, 1, P.red); } } }
+  function herald(c, hx, hy, t, glow = 0.55) {
+    blob(c, hx, hy + 22, 22, 30, '#4c2a80', glow);
+    for (let k = 0; k < 16; k++) { const a = k / 16 * 6.28 + t / 700; px(c, hx + Math.cos(a) * 16, hy + 26 + Math.sin(a) * 6, 1, 1, '#a060e0'); }
+    for (let i = 0; i < 22; i++) { const w = i < 3 ? 5 : i < 14 ? 9 : 13 + (i - 14); px(c, hx - Math.floor(w / 2) - 1, hy + i * 2, w + 2, 2, '#c99bff'); px(c, hx - Math.floor(w / 2), hy + i * 2, w, 2, i < 3 ? '#2a1040' : '#140820'); px(c, hx - Math.floor(w / 2), hy + i * 2, 1, 2, '#5a2a90'); }
+    for (let i = 0; i < 5; i++) { const sw = Math.sin(t / 300 + i) * 2; for (let s = 0; s < 8; s++) px(c, hx - 8 + i * 4 + sw * (s / 8), hy + 44 + s, 1, 1, s < 5 ? '#7a3ab0' : '#3d1d66'); }
+    px(c, hx - 8, hy + 10, 17, 6, '#c99bff'); px(c, hx - 7, hy + 11, 15, 4, '#140820');
+    const e = Math.sin(t / 200) > 0; px(c, hx - 3, hy + 2, 7, 3, '#2a0c20'); px(c, hx - 2, hy + 3, 5, 1, e ? P.red : P.g2); if (e) px(c, hx, hy + 3, 1, 1, '#ffffff');
+    for (let s = 0; s < 4; s++) { const a = t / 500 + s * 1.57; px(c, hx + Math.cos(a) * 12, hy + 16 + Math.sin(a) * 9, 2, 2, '#e8c8ff'); } }
+  // ---------- 3: galaxy map ----------
+  const STAR3 = { plasma: ['#3a1408', '#a04a20', '#ff9a5a', '#ffd0a0', '#fff0e0'], crystal: ['#0c2838', '#3a7aa0', '#8fe3ff', '#e0f8ff', '#ffffff'], spice: ['#3a2808', '#8a6418', '#e0b040', '#fff0a0', '#ffffff'],
+    alloy: ['#1a1e30', '#5a6280', '#b8c0d8', '#e8ecf8', '#ffffff'], relic: ['#1e1030', '#5a3a90', '#c99bff', '#f0e0ff', '#ffffff'] };
+  function galaxy(c, W, H, t, V, sel) {
+    const cx = W / 2, cy = H / 2;
+    c.drawImage(cached('gal' + W + 'x' + H + (V.seed || 0), W, H, (k) => {
+      px(k, 0, 0, W, H, '#04050c'); const r = rng((V.seed || 1) * 97 + 3);
+      for (let i = 0; i < 2200; i++) { const arm = i % 2, d = Math.pow(r(), 0.7) * W * 0.55, a = d / 26 + arm * Math.PI + (r() - 0.5) * 0.6;
+        const x = Math.round(cx + Math.cos(a) * d), y = Math.round(cy + Math.sin(a) * d * 0.55), f = 1 - d / (W * 0.55); px(k, x, y, 1, 1, f > 0.75 ? '#4a3a7a' : f > 0.5 ? '#2a2656' : f > 0.25 ? '#181a40' : '#10122a'); }
+      cloud(k, 10, 20, 130, 60, 31, ['#1a0e30', '#2a1446', '#3e1c5e']); cloud(k, W - 150, H - 90, 140, 70, 37, ['#0c1a2c', '#12304a', '#1e4a6a']); cloud(k, W - 130, 30, 110, 50, 41, ['#200c1a', '#3a1428', '#5a2040']);
+      cloud(k, cx - 70, cy - 36, 140, 72, 43, ['#1e1440', '#3a2468', '#6a4aa0'], 1.2);
+      for (let i = 0; i < 240; i++) { const x = r() * W, y = r() * H, q = r(); px(k, x, y, 1, 1, q > 0.97 ? '#ffffff' : q > 0.9 ? '#c9d6ff' : q > 0.7 ? '#4b5888' : '#222a48'); if (q > 0.988) { px(k, x - 1, y, 3, 1, '#6b78a8'); px(k, x, y - 1, 1, 3, '#6b78a8'); px(k, x, y, 1, 1, '#ffffff'); } } }), 0, 0);
+    stars(c, W, H, t, 55, 30, H);
+    const all = [V.me, ...V.others], pos = {}; all.forEach((p, i) => { const a = (i / all.length) * Math.PI * 2 - Math.PI / 2; pos[p.pid] = [Math.round(cx + Math.cos(a) * W * 0.34), Math.round(cy + Math.sin(a) * H * 0.36)]; });
+    const hp = { h0: [24, H - 24], h1: [W - 26, 24], h2: [W - 26, H - 24] }; V.houses.forEach((h) => (pos[h.id] = hp[h.id]));
+    const flow = (a, b, col, gap, speed, w = 1, alpha = 1) => { const [x0, y0] = a, [x1, y1] = b, L = Math.hypot(x1 - x0, y1 - y0), off = (t / speed) % gap; c.globalAlpha = alpha; for (let d = off + 12; d < L - 12; d += gap) px(c, x0 + (x1 - x0) * d / L, y0 + (y1 - y0) * d / L, w, w, col); c.globalAlpha = 1; };
+    for (const a of V.allies || []) if (pos[a[0]] && pos[a[1]]) flow(pos[a[0]], pos[a[1]], '#6ee7a8', 5, 70, 1, 0.8);
+    for (const p of V.pacts || []) if (pos[p.a] && pos[p.b]) flow(pos[p.a], pos[p.b], P.c2, 6, 1e9, 1, 0.5);
+    for (const rd of V.raids || []) if (pos[rd.house] && pos[rd.target]) { flow(pos[rd.house], pos[rd.target], '#7a1a2a', 4, 1e9, 1, 0.6); flow(pos[rd.house], pos[rd.target], P.red, 10, 40, 2); }
+    if (V.herald) { const x = cx, y = cy - 4;
+      all.forEach((p, i) => { const [tx, ty] = pos[p.pid], r2 = rng(i + 5), L = Math.hypot(tx - x, ty - y), n = Math.floor(L / 2.4); let px0 = x, py0 = y + 4, wob = 0; for (let s = 0; s < n - 6; s++) { const f = s / n; wob = wob * 0.8 + (r2() - 0.5) * 1.6; px0 = x + (tx - x) * f + wob * (ty - y) / L * 3; py0 = y + 4 + (ty - y - 4) * f - wob * (tx - x) / L * 3; const pul = Math.sin(t / 300 - s * 0.3) > 0.4; if (bay(Math.round(px0), Math.round(py0)) < 0.9 - f * 0.9) px(c, px0, py0, 1, 1, pul ? P.r3 : f < 0.3 ? P.r2 : P.r1); } });
+      const pul = 0.5 + 0.5 * Math.sin(t / 500); blob(c, x, y, 30, 34, '#6a3aa0', 0.45 + pul * 0.15); blob(c, x, y, 18, 22, '#9a5ae0', 0.3 + pul * 0.1);
+      herald(c, x, y - 22, t); text(c, V.herald.name, x, y + 48, '#b48ad8', 16, 'center', '#05030fbb');
+      if (V.herald.eye && pos[V.herald.eye]) flow([x, y - 18], pos[V.herald.eye], P.r2, 4, 90, 1, 0.8); }
+    for (const p of all) { const [x, y] = pos[p.pid], me = p.pid === V.me.pid, cl = STAR3[p.star] || STAR3.alloy, R = me ? 11 : 9;
+      blob(c, x, y, R + 5, R + 5, cl[1], 0.4);
+      if (me) for (let a = Math.PI; a < Math.PI * 2; a += 0.03) px(c, x + Math.cos(a) * (R + 8), y + Math.sin(a) * 4, 1, 1, Math.floor(a * 12) % 3 ? P.g2 : P.g1);
+      ball(c, x, y, R, cl, -0.6, -0.7, cl[2]); for (let s = 0; s < 3; s++) px(c, x - R + 4 + s * 5, y - 2 + (s % 2) * 4, 4, 1, cl[1]);
+      for (let a = 0; a < Math.PI * 0.6; a += 0.05) px(c, x + Math.cos(a + Math.PI * 1.1) * (R + 1), y + Math.sin(a + Math.PI * 1.1) * (R + 1), 1, 1, cl[3]);
+      if (me) for (let a = 0; a < Math.PI; a += 0.03) px(c, x + Math.cos(a) * (R + 8), y + Math.sin(a) * 4, 1, 1, Math.floor(a * 12) % 3 ? P.g2 : P.g1);
+      if (p.ally) { px(c, x + R, y - R - 1, 5, 5, '#0b2a18'); px(c, x + R + 1, y - R, 3, 3, '#6ee7a8'); }
+      if (sel === p.pid) { const s = R + 5, bl = Math.sin(t / 200) > 0 ? P.g2 : P.g1; for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { px(c, x + dx * s - (dx < 0 ? 0 : 3), y + dy * s, 4, 1, bl); px(c, x + dx * s, y + dy * s - (dy < 0 ? 0 : 3), 1, 4, bl); } }
+      text(c, me ? 'You' : p.name.slice(0, 9), x, y - R - 7, me ? P.g2 : '#e6eaff', 16, 'center', '#05030fbb'); }
+    V.houses.forEach((h, i) => { const [x, y] = pos[h.id]; station(c, x, y, h.color, h.hollow, t, i); });
+    return pos; }
+  function station(c, x, y, col, hollow, t, kind) { const dark = '#0b0718', beacon = Math.sin(t / 250 + x) > 0.2;
+    blob(c, x, y, 16, 12, col, 0.18);
+    if (kind === 0) { for (let s = 0; s < 4; s++) { const a = s * Math.PI / 2 + Math.PI / 4; for (let d = 4; d < 13; d++) px(c, x + Math.cos(a) * d, y + Math.sin(a) * d, d < 10 ? 2 : 1, d < 10 ? 2 : 1, d < 8 ? '#8a90a8' : col); }
+      for (let d = -6; d <= 6; d++) px(c, x - (6 - Math.abs(d)), y + d, (6 - Math.abs(d)) * 2 + 1, 1, Math.abs(d) === 6 ? dark : d < 0 ? '#ffb0b8' : col); px(c, x - 1, y - 1, 3, 3, '#ffffff'); }
+    else if (kind === 1) { for (let a = 0; a < 6.28; a += 0.04) { const xx = x + Math.cos(a) * 11, yy = y + Math.sin(a) * 5; px(c, xx, yy, 2, 2, Math.sin(a) < 0 ? '#8a90a8' : col); }
+      ball(c, x, y, 5, ['#3a2808', '#8a6418', col, '#fff0a0']); for (let a = 0; a < Math.PI; a += 0.04) px(c, x + Math.cos(a) * 11, y + Math.sin(a) * 5, 2, 2, Math.floor(a * 9) % 2 ? col : '#fff0a0');
+      for (let s = 0; s < 6; s++) { const a = t / 900 + s * 1.05; px(c, x + Math.cos(a) * 11, y + Math.sin(a) * 5, 1, 1, '#ffffff'); } }
+    else { for (let yy = -9; yy <= 9; yy++) for (let xx = -9; xx <= 9; xx++) { const d1 = xx * xx + yy * yy, d2 = (xx - 4) ** 2 + (yy - 2) ** 2; if (d1 <= 81 && d2 > 40) px(c, x + xx, y + yy, 1, 1, xx + yy < -6 ? '#e0f8ff' : xx < 0 ? col : '#4a6a9a'); }
+      if (hollow) for (let a = 0; a < 6.28; a += 0.2) if (bay(Math.round(x + 4 + Math.cos(a) * 5), Math.round(y + 2 + Math.sin(a) * 5)) < 0.5) px(c, x + 4 + Math.cos(a) * 5, y + 2 + Math.sin(a) * 5, 1, 1, '#9fe0ff'); }
+    px(c, x, y - 14, 1, 4, '#8a90a8'); if (beacon) { px(c, x - 1, y - 15, 3, 1, col); px(c, x, y - 16, 1, 3, col); px(c, x, y - 15, 1, 1, '#ffffff'); } }
+  // ---------- 4: fleet hangar ----------
+  function hangar(c, W, H, F, t = 0) { const fl = H - 22, order = [['d', 84], ['f', 64], ['c', 50], ['w', 42]]; let bx = 0; const bays = order.map(([k, w]) => { const b = [k, bx, w]; bx += w; return b; });
+    c.drawImage(cached('hang' + W + 'x' + H, W, H, (k) => {
+      band(k, W, 0, fl, ['#0a0d1c', '#0e1226', '#131a32', '#18203c']);
+      px(k, 6, 14, W - 12, 26, '#05030f'); const r = rng(4); for (let i = 0; i < 60; i++) px(k, 6 + r() * (W - 12), 14 + r() * 26, 1, 1, r() < 0.2 ? '#ffffff' : '#4b5888');
+      cloud(k, 6, 14, W - 12, 26, 9, ['#140a2c', '#24124c', '#3a1a66']); let x = 150, y = 14; for (; y < 40; y += 2) { x += (r() - 0.5) * 3; px(k, x - 3, y, 7, 2, '#3d1d66'); px(k, x - 1, y, 3, 2, P.r2); px(k, x, y, 1, 2, P.r3); }
+      for (let x2 = 6; x2 < W - 6; x2 += 26) px(k, x2, 14, 2, 26, '#2a3458'); px(k, 4, 12, W - 8, 2, '#3a4466'); px(k, 4, 40, W - 8, 2, '#2a3458'); px(k, 4, 42, W - 8, 1, '#05070f');
+      for (let yy = 43; yy < fl; yy++) for (let xx = 110; xx < 200; xx++) if (bay(xx, yy) < 0.12 * (1 - (yy - 43) / (fl - 43)) * (1 - Math.abs(xx - 152) / 50)) px(k, xx, yy, 1, 1, '#6a3ab0');
+      px(k, 0, 0, W, 6, '#1a2038'); px(k, 0, 6, W, 2, '#2a3458'); px(k, 0, 8, W, 1, '#05070f'); for (let x2 = 0; x2 < W; x2 += 6) px(k, x2, 2, 3, 2, '#2a3458');
+      band(k, W, fl, H, ['#2a3150', '#202640', '#161a2e']); px(k, 0, fl, W, 1, '#5a6488'); for (let x2 = 0; x2 < W; x2 += 10) { px(k, x2, fl + 2, 5, 1, '#ffd16666'); } for (let x2 = 0; x2 < W; x2 += 16) px(k, x2, fl + 8, 1, H - fl - 8, '#11152a'); for (let y2 = fl + 12; y2 < H; y2 += 6) px(k, 0, y2, W, 1, '#1a1f36');
+      for (const [kk, b0, w] of bays) { const cx = b0 + w / 2;
+        px(k, b0, 9, 2, fl - 9, '#20284a'); px(k, b0 + 2, 9, 1, fl - 9, '#0a0d1c'); px(k, cx - 5, 8, 10, 3, '#3a4466'); px(k, cx - 3, 11, 6, 1, '#ffe8a0');
+        for (let yy = 12; yy < fl; yy++) { const s = (yy - 12) * (w / 2 - 4) / (fl - 12) + 3; for (let dx = -s; dx <= s; dx++) if (bay(Math.round(cx + dx), yy) < (kk === 'd' ? 0.16 : 0.08) * (1 - Math.abs(dx) / s) + 0.02) px(k, cx + dx, yy, 1, 1, kk === 'd' ? '#4a4a48' : '#33343c'); }
+        for (let dx = -w / 2 + 4; dx <= w / 2 - 4; dx++) { const f = 1 - Math.abs(dx) / (w / 2 - 4); if (bay(Math.round(cx + dx), fl + 4) < 0.6 * f) px(k, cx + dx, fl + 4, 1, 1, '#8a8060'); if (bay(Math.round(cx + dx), fl + 6) < 0.35 * f) px(k, cx + dx, fl + 6, 1, 1, '#5a5848'); }
+        px(k, cx - 12, fl - 3, 4, 3, '#4a5478'); px(k, cx + 8, fl - 3, 4, 3, '#4a5478'); px(k, cx - 12, fl - 3, 24, 1, '#7a86a8');
+        const ic = ['#ff5d6c', '#ffd166', '#8fb0ff', '#6ee7a8'][order.findIndex((o) => o[0] === kk)]; for (let d = -2; d <= 2; d++) px(k, b0 + 6 - (2 - Math.abs(d)), 48 + d, (2 - Math.abs(d)) * 2 + 1, 1, ic); px(k, b0 + 6, 48, 1, 1, '#ffffff'); } }), 0, 0);
+    const crane = 20 + Math.round((Math.sin(t / 1500) + 1) * 90); px(c, crane - 3, 8, 7, 3, '#5a6488'); px(c, crane, 11, 1, 6, '#9aa0b8'); px(c, crane - 2, 17, 5, 2, P.g2);
+    if (!Object.values(F).some((n) => n > 0)) { text(c, 'THE HANGAR IS EMPTY', W / 2, H / 2 + 20, '#8a96c8', 16, 'center', '#05070fcc'); return; }
+    for (const [k, b0, w] of bays) { const n = F[k] || 0, cx = Math.round(b0 + w / 2), sw = SPR[k][0].length * 2, sh = SPR[k].length * 2;
+      if (!n) { text(c, '-', cx, fl - 10, '#3a4466', 16, 'center'); continue; }
+      const y = fl - 6 - sh + Math.round(Math.sin(t / 700 + b0) * 1);
+      for (let dx = -sw / 2; dx < sw / 2; dx++) if (bay(cx + dx, fl - 1) < 0.7 * (1 - Math.abs(dx) / (sw / 2))) px(c, cx + dx, fl - 1, 1, 1, '#05070f');
+      sprite(c, k, cx - sw / 2 + 2, y, t, b0, 2);
+      const S = SPR[k], x0 = cx - sw / 2 + 2; for (let xx = 0; xx < S[0].length; xx++) for (let yy = 0; yy < S.length; yy++) if (S[yy][xx] !== '.' && S[yy][xx] !== 'e') { if (S[yy][xx] !== 'o') { c.globalAlpha = 0.55; px(c, x0 + xx * 2, y + yy * 2, 2, 1, '#d8a8ff'); c.globalAlpha = 1; } break; }
+      text(c, 'x' + n, cx, H - 4, P.g2, 16, 'center'); } }
+  // ---------- 5: the Reflection ----------
+  function reflection(c, W, H, t, R) {
+    const hz = Math.round(H * 0.6);
+    c.drawImage(cached('refl' + W + 'x' + H, W, H, (k) => { skyLayer(k, W, hz, 9); mountains(k, W, hz, 14, 61, '#100b24', '#5a3a90', 2, -1); }), 0, 0);
+    stars(c, W, H, t, 33, 90, hz - 20);
+    const rf = R.rifts, weights = rf.map((x) => x.boss ? 1.9 : 1), tw = weights.reduce((a, b) => a + b, 0); let acc = 12;
+    rf.forEach((x, i) => { const cw = (W - 24) * weights[i] / tw, cx = Math.round(acc + cw / 2); acc += cw; const f = x.hull / Math.max(1, x.hull0); x._cx = cx;
+      if (!x.sealed) { const red = x.boss; rift(c, cx, 0, red ? 54 : 40 + Math.round(f * 8), t, i + 10, { w: red ? 7 : 2.5, col: red ? 'red' : '', jag: red ? 1 : 1.4 });
+        if (red) { blob(c, cx, 70, 34, 14, '#5a1424', 0.5); sprite(c, 'd', cx - 23, 58 + Math.round(Math.sin(t / 600) * 2), t, 0, 2, 'red'); }
+        else { const n = Math.max(1, Math.round(f * 3)); for (let k = 0; k < n; k++) { const ph = t / 700 + k * 1.3 + i; sprite(c, k % 2 ? 'c' : 'f', cx - 9 + (k % 2 ? 6 : -4) + Math.sin(ph) * 2, 48 + k * 9 + Math.cos(ph) * 1.5, t, k, 1, true); } }
+        }
+      else { const gl = 0.5 + 0.5 * Math.sin(t / 500 + i);
+        for (let y = 8; y < 40; y += 2) { const xx = cx + Math.sin(y * 0.35) * 1.2; px(c, xx, y, 1, 2, y > 12 && y < 36 ? P.g2 : P.g1); if (bay(Math.round(xx + 1), y) < gl * 0.4) px(c, xx + 1, y, 1, 1, P.g1); }
+        for (let m = 0; m < 5; m++) { const ph = (t / 2000 + m / 5) % 1; px(c, cx + Math.sin(m * 3) * 6, 36 - ph * 30, 1, 1, ph < 0.6 ? P.g3 : P.g1); } } });
+    c.save(); c.globalAlpha = 0.6; for (let y = 0; y < H - hz - 2; y++) { const sy = hz - 2 - y * 1.25; if (sy < 0) break; const off = Math.round(Math.sin(y * 0.8 + t / 300) * (1 + y * 0.05)); c.drawImage(c.canvas, 0, Math.round(sy), W, 1, off, hz + 2 + y, W, 1); } c.restore();
+    px(c, 0, hz, W, 2, '#0b0718'); c.globalAlpha = 0.6; px(c, 0, hz + 2, W, H - hz - 2, '#05030f'); c.globalAlpha = 1;
+    rf.forEach((x, i) => { if (x.sealed) return; c.globalAlpha = 0.45; const wy = hz + 22 + Math.round(Math.sin(t / 400 + i) * 1); c.save(); c.translate(0, wy * 2 + 6); c.scale(1, -1);
+      if (x.boss) sprite(c, 'd', x._cx - 23, wy, t, 0, 2, 'red'); else sprite(c, 'f', x._cx - 13, wy, t, i, 1, true); c.restore(); c.globalAlpha = 1; }); for (let y = hz + 5; y < H; y += 4) for (let x = (y * 7 + Math.floor(t / 90)) % 29; x < W; x += 29) px(c, x, y, 5, 1, '#3a2c66');
+    const ws = R.worlds, ww = (W - 20) / ws.length, tgt = rf.find((r) => !r.sealed && r.boss) || rf.find((r) => !r.sealed);
+    ws.forEach((p, i) => { const x = Math.round(10 + (i + 0.5) * ww), me = p.me, y = hz + (me ? 10 : 8), sz = me ? 1.25 : 0.9 + (i % 2) * 0.12, hp = p.hp ?? 100, col = hp > 30 ? (me ? P.g2 : P.c2) : P.red, lite = me ? P.g3 : P.c3;
+      px(c, x - 20, y + 4, 41, 4, '#1a1238'); px(c, x - 20, y + 4, 41, 1, '#4a3c7a');
+      blob(c, x, y + 1, 14, 9, me ? '#4a3a18' : '#163844', 0.6); for (let s = 0; s < 5; s++) px(c, x - 8 + s * 4, y, 2, 4, me ? '#ffe8a0' : '#bff4ff');
+      for (let a = 0; a <= Math.PI; a += 0.02) { px(c, x + Math.cos(a) * 16 * sz, y + 4 - Math.sin(a) * 13 * sz, 1, 1, a > 1.9 ? lite : col); if (a > 1.2 && a < 2.4) px(c, x + Math.cos(a) * 16 * sz, y + 3 - Math.sin(a) * 13 * sz, 1, 1, '#c99bff88'); }
+      
+      if (tgt && Math.sin(t / 400 + i * 1.7) > 0.6) { const tx = tgt._cx, ty = 64; for (let s = 0; s < 1; s += 0.03) px(c, x + (tx - x) * s, y - 9 + (ty - y + 9) * s, 1, 1, me ? P.g3 : P.c3); } });
+  }
+  return { introCard, homeWorld, galaxy, hangar, reflection, sprite, rift, _: { P, px, bay, band, cloud, blob, ball, stars, rift, text, title, mountains, skyLayer, cached, rng, sprite } }; // _ = helpers for UI v3
+})();
 const ANIM = { raf: 0, cv: null };
 function homeAnim() { cancelAnimationFrame(ANIM.raf); const cv = document.getElementById('home'); if (!cv) return; const c = cv.getContext('2d');
   const loop = (t) => { if (!document.body.contains(cv)) return; const est = EST || { ward: V.me.wardNow, surge: V.forecast || 1 };
-    drawWorld(c, cv.width, cv.height, t, { b: V.me.b, assign: DRAFT.assign, fleet: V.me.fleet, day: V.day, wardFrac: est.surge ? est.ward / est.surge : 1, herald: V.herald && V.herald.here && V.herald.alive });
+    A3.homeWorld(c, cv.width, cv.height, t, { b: V.me.b, assign: DRAFT.assign, fleet: V.me.fleet, day: V.day, wardFrac: est.surge ? est.ward / est.surge : 1, herald: V.herald && V.herald.here && V.herald.alive });
     ANIM.raf = requestAnimationFrame(loop); }; ANIM.raf = requestAnimationFrame(loop); }
 // replays: dawn (Surge on the dome, ships out and back), intro, week end
 const REPLAY = { raf: 0, start(id, o) { cancelAnimationFrame(this.raf); const cv = document.getElementById(id); if (!cv) return; const c = cv.getContext('2d'), W = cv.width, H = cv.height, t0 = performance.now();
   const me = V.me.pid, ev = (o.report && o.report.events) || [], surge = ev.find((e) => e.k === 'surge' && e.who === me);
   const outs = ev.filter((e) => (e.k === 'strike' || e.k === 'hstrike') && e.from === me || e.k === 'hunt' && e.who === me), ins = ev.filter((e) => (e.k === 'raid' && e.t === me) || (e.k === 'strike' && e.t === me));
   const loop = (now) => { if (!document.body.contains(cv)) return; const t = now - t0, T = Math.min(1, t / 6500);
-    if (o.intro || o.end !== undefined) { sky(c, W, H, now, o.intro ? V.day : 7, 3); const r = rng(5);
-      if (o.end === true) { c.globalAlpha = Math.min(1, t / 2500); px(c, 0, 0, W, H, '#0b1a3a'); c.globalAlpha = 1; for (let i = 0; i < 50; i++) px(c, r() * W, r() * H, 1, 1, PAL.star); c.fillStyle = PAL.gold; c.font = '8px SP'; c.textAlign = 'center'; c.fillText('SEALED', W / 2, H / 2); }
-      else { const st = V.story || {}; for (let i = 0; i < 5; i++) { const y = H - 10 - ((t / 40 + i * 30) % (H + 20)); px(c, 20 + i * 34, y, 5, 3, PAL.rift); px(c, 21 + i * 34, y + 3, 3, 2, '#e0c0ff'); }
-        c.fillStyle = PAL.gold; c.font = '8px SP'; c.textAlign = 'center'; c.fillText(o.end === false ? 'THE RIFTS CLOSE' : String(st.title || '').toUpperCase(), W / 2, H - 8); }
+    if (o.intro || o.end !== undefined) { const st = V.story || {}; A3.introCard(c, W, H, t, { mode: o.intro ? 'intro' : o.end === true ? 'won' : 'lost', title: st.title });
       this.raf = requestAnimationFrame(loop); return; }
     const held = !surge || surge.held, frac = surge ? surge.ward / Math.max(1, surge.surge) : 1;
     // phase 1 (0-0.35): ships fly out; phase 2 (0.35-0.6): attacks land; phase 3 (0.6-1): the Surge
     const fl = T < 0.6 && T > 0.05; let flash = 0, fc = '#fff';
     if (T > 0.62 && T < 0.9) { flash = Math.max(0, 0.35 - Math.abs(T - 0.7) * 2); fc = held ? '#8fe3ff' : '#ff5d6c'; }
-    drawWorld(c, W, H, now, { b: V.me.b, assign: V.me.assign, fleet: V.me.fleet, day: V.day, wardFrac: T > 0.6 ? (held ? Math.max(1, frac) : Math.min(0.9, frac)) : 1, flash, flashCol: fc, herald: V.herald && V.herald.here && V.herald.alive });
-    if (fl) outs.forEach((e, i) => { const p = Math.min(1, (T - 0.05) / 0.3); for (let k = 0; k < 3; k++) px(c, W * 0.6 + p * W * 0.5 + k * 4, 40 - i * 8 - k * 2, 3, 1, PAL.gold); });
-    if (T > 0.3 && T < 0.6) ins.forEach((e, i) => { const p = (T - 0.3) / 0.3; for (let k = 0; k < 4; k++) px(c, -10 + p * W * 0.5 + k * 3, 20 + i * 10 + k, 3, 1, e.k === 'raid' ? '#ff8a7a' : '#e0b040'); if (p > 0.85) px(c, W * 0.42, 40 + i * 8, 3, 3, e.win ? PAL.red : PAL.cy); });
-    if (T > 0.52 && T < 0.88) { const p = Math.min(1, (T - 0.52) / 0.16), stopY = held ? 18 : H - 24; // bolts stop at the dome if the Ward holds, else hit the ground
-      for (let i = 0; i < 7; i++) { let x = 16 + i * 25 + Math.sin(i * 9) * 6, y = 0; const end = stopY * p + (held ? Math.abs(Math.sin(i)) * 6 : 0);
-        while (y < end) { x += (((i * 7 + y) % 5) - 2) * 0.8; px(c, x, y, 2, 3, (y + i) % 6 < 3 ? '#f0d0ff' : PAL.rift); y += 3; }
-        if (p >= 1 && Math.sin(now / 60 + i) > 0) { const col = held ? '#8fe3ff' : '#ff5d6c'; px(c, x - 2, y, 6, 2, col); px(c, x, y - 2, 2, 6, col); } } }
-    c.fillStyle = '#ffffffcc'; c.font = '8px SP'; c.textAlign = 'left';
-    if (surge && T > 0.6) { c.fillStyle = held ? '#8fe3ff' : '#ff8a7a'; c.fillText(`WARD ${surge.ward}`, 4, 10); c.fillStyle = '#e0c0ff'; c.fillText(`SURGE ${surge.surge}`, 4, 19); }
+    A3.homeWorld(c, W, H, now, { b: V.me.b, assign: V.me.assign, fleet: V.me.fleet, day: V.day, wardFrac: T > 0.6 ? (held ? Math.max(1, frac) : Math.min(0.9, frac)) : 1, flash, flashCol: fc, herald: V.herald && V.herald.here && V.herald.alive });
+    if (fl) outs.forEach((e, i) => { const p = Math.min(1, (T - 0.05) / 0.3), x = W * 0.62 + p * W * 0.5, y = 70 - i * 16 - p * 30; for (let k = 1; k < 6; k++) px(c, x - k * 5, y + 3, 3, 1, k < 3 ? PAL.gold : '#b8862e'); A3.sprite(c, ['f', 'c', 'd'][i % 3], x, y - 6, now, i, 2); }); // UI v3: ships
+    if (T > 0.3 && T < 0.6) ins.forEach((e, i) => { const p = (T - 0.3) / 0.3, x = -30 + p * W * 0.45, y = 40 + i * 20; for (let k = 1; k < 6; k++) px(c, x - k * 5, y + 3, 3, 1, e.k === 'raid' ? '#ff5d6c' : '#e0b040'); A3.sprite(c, 'f', x, y - 6, now, i + 3, 2, e.k === 'raid' ? 'red' : undefined);
+      if (p > 0.85) { const col = e.win ? PAL.red : PAL.cy, r = (p - 0.85) * 60; for (let a = 0; a < 6.28; a += 0.5) px(c, W * 0.42 + Math.cos(a) * r, 80 + i * 16 + Math.sin(a) * r * 0.6, 2, 2, col); } }); // UI v3: raiders
+    if (T > 0.52 && T < 0.88) { const p = Math.min(1, (T - 0.52) / 0.16), stopY = H - 48; // bolts stop at the dome if the Ward holds, else hit the ground
+      for (let i = 0; i < 7; i++) { let x = 32 + i * 50 + Math.sin(i * 9) * 12, y = 0; const dq = (x - W / 2) / (W * 0.48), end = (held ? (H - 46) - 124 * Math.sqrt(Math.max(0, 1 - dq * dq)) - 3 : stopY) * p; // held: stop on the A3 Ward dome's surface
+        if (end > 4) { const pts = A3.rift(c, x, 0, end, now, 20 + i, { w: 1.6, jag: 1.4 }); const lp = pts[pts.length - 1]; if (lp) { x = lp[0]; y = lp[1]; } } // UI v3: rift tears
+        if (p >= 1 && Math.sin(now / 60 + i) > 0) { const col = held ? '#8fe3ff' : '#ff5d6c'; px(c, x - 4, y, 12, 3, col); px(c, x, y - 4, 3, 12, col); } } }
+    c.font = '16px SP'; c.textAlign = 'left';
+    if (surge && T > 0.6) { const tx = (s, y, col) => { c.fillStyle = '#000'; c.fillText(s, 9, y + 1); c.fillStyle = col; c.fillText(s, 8, y); }; tx(`WARD ${surge.ward}`, 20, held ? '#8fe3ff' : '#ff8a7a'); tx(`SURGE ${surge.surge}`, 38, '#e0c0ff'); }
     if (t < 9000) this.raf = requestAnimationFrame(loop); };
   this.raf = requestAnimationFrame(loop); } };
 
@@ -334,12 +774,15 @@ function render() {
   if (!DRAFT || DRAFT.day !== V.day || DRAFT.week !== V.week) freshDraft();
   const body = { home: homeHTML, fleet: fleetHTML, galaxy: galaxyHTML, council: councilHTML, sov: sovHTML }[TAB]();
   scr.innerHTML = topbar() + body; navHTML();
-  if (TAB === 'home') homeAnim(); if (TAB === 'galaxy') drawMap();
+  if (TAB === 'home') homeAnim(); if (TAB === 'galaxy') drawMap(); if (TAB === 'fleet') drawHangar();
 }
 function navHTML() { const n = document.getElementById('nav'); const tabs = [['home', '⌂', 'Home'], ['fleet', '➤', 'Fleet'], ['galaxy', '✦', 'Galaxy'], ['council', '⚖', 'Council'], ['sov', '♛', 'Sovereign']];
   n.innerHTML = V.phase === 'reflect' ? `<button class="on"><span>◎</span>The Reflection</button><button onclick="TAB='sov';openSov()"><span>♛</span>Story</button>` : tabs.map(([k, ic, l]) => `<button class="${TAB === k ? 'on' : ''}" onclick="TAB='${k}';render();window.scrollTo(0,0)"><span>${ic}</span>${l}</button>`).join(''); }
 function openSov() { openModal(`<div class="title">The story so far</div>${sovStory()}<button class="big" onclick="closeModal()">Back to the Reflection</button>`); }
 
+// 12-05 clarity: expected raid fights (server maths, no dice)
+const raidEsts = () => (EST && EST.raids) || (V.me && V.me.raidEst) || [];
+const raidLine = (e) => e ? ` ${esc((e.name || '').replace('House ', ''))} ~${e.pa} vs your defence ~${e.pd}: <b class="${e.verdict === 'held' ? 'good' : 'warn'}">${e.verdict === 'held' ? 'you should hold' : e.verdict === 'lost' ? 'likely lost' : 'too close to call'}</b>.` : '';
 // ---------------- Home ----------------
 function homeHTML() {
   const P = V.me, A = DRAFT.assign, est = EST || { ward: P.wardNow, surge: V.forecast || 0, press: 0, jitter: 3 }, short = est.surge - est.ward;
@@ -347,22 +790,24 @@ function homeHTML() {
   const raidsOnMe = V.raids.filter((r) => r.target === P.pid); const H = V.herald;
   const goals = [];
   if (est.surge && short > -est.jitter) goals.push(`<div class="row"><span>⛨</span><div class="grow">Raise your Ward to ${est.surge + est.jitter}<small>Move people to Reactors, Fortify, or keep ships home.</small></div><button class="btn b" onclick="TAB='home';document.getElementById('ppl').scrollIntoView()">Assign</button></div>`);
-  for (const r of raidsOnMe) goals.push(`<div class="row"><span>⚔</span><div class="grow">${esc(nameOf(r.house))} raids you ${r.night === V.day ? '<b class="warn">tonight</b>' : 'tomorrow night'}<small>Train ships, build Guns, strike it first${(V.houses.find((h) => h.id === r.house) || {}).hollow ? '' : ', or pay tribute'}.</small></div><button class="btn" onclick="TAB='council';render()">Plan</button></div>`);
+  const RE = raidEsts(); for (const r of raidsOnMe) goals.push(`<div class="row"><span>⚔</span><div class="grow">${esc(nameOf(r.house))} raids you ${r.night === V.day ? '<b class="warn">tonight</b>' : 'tomorrow night'}<small>${raidLine(RE.find((e) => e.house === r.house && e.night === r.night))} Train ships, build Guns, strike it first${(V.houses.find((h) => h.id === r.house) || {}).hollow ? '' : ', or pay tribute'}.</small></div><button class="btn" onclick="TAB='council';render()">Plan</button></div>`);
+  if (P.people >= P.cap && V.day <= 6 && !DRAFT.orders.some((o) => o.k === 'build' && o.b === 'farm')) goals.push(`<div class="row"><span>⌂</span><div class="grow">People ${P.people}/${P.cap}: no room to grow<small>Each Farm level adds room for 4 more. New people are only born when there is room.</small></div><button class="btn b" onclick="document.getElementById('orders').scrollIntoView()">Build</button></div>`);
   if (H && H.here && H.alive && V.day >= 4 && V.day <= 6) goals.push(`<div class="row"><span class="pur">☗</span><div class="grow">${esc(H.name)} is in the Verge (${H.hull}/${H.hull0} hull)<small>${esc(H.eyeLine || '')} Hunt it, or face it on day 7.</small></div><button class="btn r" onclick="TAB='fleet';render()">Hunt</button></div>`);
   if (V.law && !DRAFT.vote) goals.push(`<div class="row"><span>⚖</span><div class="grow">The Council votes on ${esc(LAW_N[V.law.key])}<small>${esc(V.law.text)}</small></div><button class="btn b" onclick="TAB='council';render()">Vote</button></div>`);
   if (V.offers && V.offers.length) goals.push(`<div class="row"><span>⇄</span><div class="grow">${V.offers.length} trade offer${V.offers.length > 1 ? 's' : ''} for you<small>Settle at Nightfall if you accept.</small></div><button class="btn b" onclick="TAB='galaxy';render()">Trade</button></div>`);
   const step = (k, lab, note) => `<div class="row"><div class="grow">${lab}<small>${note}</small></div><div class="step"><button onclick="asg('${k}',-1)">−</button><b>${A[k] || 0}</b><button onclick="asg('${k}',1)">+</button></div></div>`;
-  return `<canvas id="home" width="180" height="100"></canvas>${resBar()}
+  return `<canvas id="home" width="360" height="200"></canvas>${resBar()}
   <div class="card"><h3>Tonight: Rift Surge vs your Ward</h3>
     <div class="bars"><div class="w${short > 0 ? ' low' : ''}" style="width:${Math.min(100, (est.ward / Math.max(1, est.surge * 1.4)) * 100)}%"></div><div class="s" style="left:${Math.min(98, 100 / 1.4)}%"></div></div>
     <div class="mrow"><span class="cy">Ward ${est.ward}</span><span class="${short > 0 ? 'warn' : 'good'}">Surge ≈ ${est.surge}${est.press ? ` <span class="pur">(+${est.press} Herald)</span>` : ''} · ${short > 0 ? `short by ${short}` : `${-short} to spare`}</span></div>
+    ${(() => { const e = raidEsts().find((x) => x.night === V.day && x.wardIfLost != null && x.verdict !== 'held'); return e ? `<p style="font-size:12px;margin-top:4px">⚔ If ${esc(e.name)}'s raid wins tonight: Ward ~${e.wardIfLost} <span class="${e.wardIfLost < est.surge ? 'warn' : 'good'}">(${e.wardIfLost < est.surge ? 'short by ' + (est.surge - e.wardIfLost) : 'still holds'})</span>. Lost ships stop guarding.</p>` : ''; })()}
     <p class="dim" style="font-size:11px;margin-top:4px">The Surge varies by ±${est.jitter}. If it breaks through you lose people and a district slows down.</p></div>
   ${goals.length ? `<div style="margin:0 12px">${goals.join('')}</div>` : ''}
   <div class="card" id="ppl"><h3>People · ${P.people} (${free > 0 ? `<span class="warn">${free} idle</span>` : 'all working'})</h3>
     ${step('farm', 'Farms', `${yi.farm} Food each · your people eat ${P.people}`)}${step('reactor', 'Reactors', `${yi.reactor} Power each, all of it into the Ward tonight`)}
     ${step('mine', 'Mines', `${yi.mine} Ore each`)}${step('yard', 'Yard', '+1 ship slot each when training')}
     ${EST ? `<p class="dim" style="font-size:12px;margin-top:6px">Tonight: Food ${EST.food >= 0 ? '+' : ''}${EST.food} after eating, Ore +${EST.ore}, Power ${EST.power} to the Ward.</p>` : ''}</div>
-  <div class="card"><h3>Today's Orders (${ordersLeft()} left · unused ones bank, up to 2)</h3>
+  <div class="card" id="orders"><h3>Today's Orders (${ordersLeft()} left · unused ones bank, up to 2)</h3>
     <div class="olist">${DRAFT.orders.map((o, i) => `<span class="otag">${esc(orderLabel(o))}<button onclick="rmOrder(${i})">×</button></span>`).join('') || '<span class="dim" style="font-size:12px">None yet. Build below, or use Fleet and Galaxy.</span>'}</div>
     <div class="grid3">${Object.keys(DIST).map((k) => { const L = P.b[k] + DRAFT.orders.filter((o) => o.k === 'build' && o.b === k).length, cost = B_COST * L, tier2 = L + 1 >= 4;
       return `<button class="tile" onclick="build('${k}')" ${L >= 5 ? 'disabled' : ''}>${DIST[k][0]} ${L}${L < 5 ? '→' + (L + 1) : ''}<small>${L >= 5 ? 'max' : `${cost} Ore${tier2 ? ' + 2 rare' : ''}`}</small></button>`; }).join('')}</div>
@@ -390,7 +835,7 @@ function fleetHTML() {
   const H = V.herald, canHunt = H && H.here && H.alive && V.day >= 4 && V.day <= 6, canStrike = V.day >= 3 && V.day <= 6;
   const targets = [...V.others.filter((o) => !o.safe && Math.abs(o.tier - P.tierN) <= 1).map((o) => [o.pid, o.name + (o.pact ? ' (pact!)' : o.ally ? ' (ally!)' : '')]), ...V.houses.map((h) => [h.id, h.name])];
   const sq = (k) => `<div class="row"><div class="grow">${SHIP[k].n}s<small>${avail(k)} at home</small></div><div class="step"><button onclick="SENDQ.${k}=Math.max(0,SENDQ.${k}-1);render()">−</button><b>${SENDQ[k]}</b><button onclick="SENDQ.${k}=Math.min(${avail(k)},SENDQ.${k}+1);render()">+</button></div></div>`;
-  return `${resBar()}<div class="card"><h3>Your fleet</h3>${['c', 'f', 'd', 'w'].map((k) => `<div class="row"><div class="grow">${F[k] || 0} × ${SHIP[k].n}<small>attack ${SHIP[k].atk}, hull ${SHIP[k].hull} · beats ${SHIP[k].beats}</small></div></div>`).join('')}
+  return `${resBar()}<div class="card"><h3>Your fleet</h3><canvas id="hangar" width="240" height="96"></canvas>${['c', 'f', 'd', 'w'].map((k) => `<div class="row"><div class="grow">${F[k] || 0} × ${SHIP[k].n}<small>attack ${SHIP[k].atk}, hull ${SHIP[k].hull} · beats ${SHIP[k].beats}</small></div></div>`).join('')}
     <p class="dim" style="font-size:11px;margin-top:6px">Corvettes beat Dreadnoughts, Dreadnoughts beat Frigates, Frigates beat Corvettes: double damage against the type they counter. Ships at home add half their attack to your Ward.${P.lances ? ` You hold ${P.lances} Rift Lance${P.lances > 1 ? 's' : ''}.` : ''}</p></div>
   <div class="card"><h3>Train ships (1 Order · ${slots} slots)</h3>${['c', 'f', 'd', 'w'].map((k) => `<div class="row"><div class="grow">${SHIP[k].n}<small>${SHIP[k].slot} slot · ${Math.ceil(SHIP[k].ore * bond)} Ore, ${SHIP[k].power} Power</small></div><div class="step"><button onclick="PICK.${k}=Math.max(0,PICK.${k}-1);render()">−</button><b>${PICK[k]}</b><button onclick="PICK.${k}++;render()">+</button></div></div>`).join('')}
     <p class="${used > slots || cost.ore > P.res.ore || cost.power > P.res.power ? 'warn' : 'dim'}" style="font-size:12px;margin-top:6px">${used}/${slots} slots · ${cost.ore} Ore, ${cost.power} Power</p>
@@ -422,7 +867,7 @@ let SEL = null;
 function galaxyHTML() {
   const P = V.me, o = SEL && V.others.find((x) => x.pid === SEL);
   const pactOut = (pid) => DRAFT.pacts.includes(pid), allyOut = (pid) => DRAFT.orders.some((x) => x.k === 'ally' && x.t === pid);
-  return `<canvas id="map" width="180" height="120" onclick="mapTap(event)"></canvas>
+  return `<canvas id="map" width="360" height="240" onclick="mapTap(event)"></canvas>
   <div class="sub" style="padding-top:6px">${V.others.length + 1} sovereigns · tier ${V.tier} · week ${V.week}. Tap a world.</div>
   ${o ? `<div class="card" style="border-color:#ffd166"><h3>${esc(o.name)} · tier ${o.tier}</h3>
     <div>${o.ally ? '<span class="tag good">Ally</span>' : ''}${o.pact ? '<span class="tag cy">Pact</span>' : ''}${o.oath ? '<span class="tag warn">Oathbreaker</span>' : ''}${o.safe ? '<span class="tag">Protected</span>' : ''}<span class="tag">Makes ${RARE[o.star]}</span><span class="tag">${o.people} people</span><span class="tag">Renown ${o.renown}</span></div>
@@ -441,23 +886,21 @@ function galaxyHTML() {
     <small>tier ${x.tier} · ${x.people} people · fleet ~${sum(x.fleet)} · ${RARE[x.star]}</small></div>${V.proposals.pacts.includes(x.pid) || V.proposals.allies.includes(x.pid) ? '<span class="tag gold">asks you</span>' : ''}</div>`).join('') || '<p class="dim">You are alone here. Invite friends to this galaxy.</p>'}</div>
   <div class="card"><h3>The Houses</h3>${V.houses.map((h) => `<div class="row"><div class="grow"><span style="color:${h.color}">${esc(h.name)}</span> ${h.hollow ? '<span class="tag pur">hollow</span>' : ''}${h.friend ? '<span class="tag good">friend</span>' : ''}<small>${esc(h.ruler)} · ${h.hollow ? 'takes no tribute' : h.friend ? 'will not raid you' : h.temper} · fleet ~${sum(h.fleet)}</small></div></div>`).join('')}</div>${saveLine()}`;
 }
-function drawMap() { const cv = document.getElementById('map'); if (!cv) return; const c = cv.getContext('2d'), W = cv.width, H = cv.height;
-  c.fillStyle = '#05070f'; c.fillRect(0, 0, W, H); const r = rng(V.id.length * 97 + 3); for (let i = 0; i < 70; i++) px(c, r() * W, r() * H, 1, 1, i % 5 ? '#2a3456' : '#6b78a8');
-  const all = [V.me, ...V.others]; const pos = {}; all.forEach((p, i) => { const a = (i / all.length) * Math.PI * 2 - Math.PI / 2; pos[p.pid] = [W / 2 + Math.cos(a) * W * 0.34, H / 2 + Math.sin(a) * H * 0.34]; });
-  const hp = { h0: [12, H - 12], h1: [W - 14, 12], h2: [W - 14, H - 12] }; V.houses.forEach((h) => (pos[h.id] = hp[h.id]));
-  c.lineWidth = 1; for (const a of V.allies || []) if (pos[a[0]] && pos[a[1]]) { c.strokeStyle = '#6ee7a8'; c.beginPath(); c.moveTo(...pos[a[0]]); c.lineTo(...pos[a[1]]); c.stroke(); }
-  for (const p of V.pacts || []) if (pos[p.a] && pos[p.b]) { c.strokeStyle = '#7fd0e0'; c.setLineDash([2, 2]); c.beginPath(); c.moveTo(...pos[p.a]); c.lineTo(...pos[p.b]); c.stroke(); c.setLineDash([]); }
-  for (const rd of V.raids || []) if (pos[rd.house] && pos[rd.target]) { c.strokeStyle = '#ff5d6c'; c.setLineDash([1, 3]); c.beginPath(); c.moveTo(...pos[rd.house]); c.lineTo(...pos[rd.target]); c.stroke(); c.setLineDash([]); }
-  c.font = '8px SP'; c.textAlign = 'center';
-  for (const p of all) { const [x, y] = pos[p.pid], me = p.pid === V.me.pid; px(c, x - 2, y - 2, 5, 5, me ? '#ffd166' : p.ally ? '#6ee7a8' : '#7fd0e0'); if (SEL === p.pid) { c.strokeStyle = '#ffd166'; c.strokeRect(x - 5, y - 5, 11, 11); }
-    c.fillStyle = me ? '#ffd166' : '#d6dcf2'; c.fillText(me ? 'You' : p.name.slice(0, 9), x, y - 6); }
-  for (const h of V.houses) { const [x, y] = pos[h.id]; px(c, x - 3, y - 3, 6, 6, h.hollow ? '#9fe0ff' : h.color); px(c, x - 1, y - 7, 1, 4, '#ccc'); px(c, x, y - 7, 3, 2, h.color); }
-  if (V.herald && V.herald.here && V.herald.alive) { const x = W / 2, y = H / 2; px(c, x - 3, y - 6, 7, 12, '#2b1640'); px(c, x - 1, y - 4, 3, 1, '#ff5d6c'); c.fillStyle = '#c99bff'; c.fillText(V.herald.name, x, y + 14);
-    if (V.herald.eye && pos[V.herald.eye]) { c.strokeStyle = '#c76bff'; c.setLineDash([1, 2]); c.beginPath(); c.moveTo(x, y); c.lineTo(...pos[V.herald.eye]); c.stroke(); c.setLineDash([]); } }
-  MAPPOS = pos; }
+const STARCOL = { plasma: ['#ff9a5a', '#ffd0a0', '#a04a20'], crystal: ['#8fe3ff', '#e0f8ff', '#3a7aa0'], spice: ['#e0b040', '#fff0a0', '#8a6418'], alloy: ['#b8c0d8', '#ffffff', '#5a6280'], relic: ['#c99bff', '#f0e0ff', '#5a3a90'] };
+function planet(c, x, y, r, cl) { for (let yy = -r; yy <= r; yy++) for (let xx = -r; xx <= r; xx++) { const d = xx * xx + yy * yy; if (d > r * r + 1) continue; px(c, x + xx, y + yy, 1, 1, xx + yy < -r * 0.6 ? cl[1] : xx + yy < r * 0.7 ? cl[0] : cl[2]); } }
+function station(c, x, y, col, hollow) { const b = hollow ? '#9fe0ff' : col; px(c, x - 4, y, 9, 1, '#8a90a8'); px(c, x, y - 4, 1, 9, '#8a90a8'); px(c, x - 2, y - 2, 5, 5, b); px(c, x - 1, y - 1, 2, 2, '#ffffff55');
+  px(c, x - 4, y - 1, 1, 3, b); px(c, x + 4, y - 1, 1, 3, b); px(c, x - 1, y - 4, 3, 1, b); px(c, x - 1, y + 4, 3, 1, b); }
+function drawMap() { cancelAnimationFrame(ANIM.raf); const cv = document.getElementById('map'); if (!cv) return; const c = cv.getContext('2d');
+  const loop = (t) => { if (!document.body.contains(cv)) return;
+    MAPPOS = A3.galaxy(c, cv.width, cv.height, t, { seed: V.id.length, me: V.me, others: V.others, houses: V.houses, allies: V.allies, pacts: V.pacts, raids: V.raids,
+      herald: V.herald && V.herald.here && V.herald.alive ? V.herald : null }, SEL);
+    ANIM.raf = requestAnimationFrame(loop); }; loop(performance.now()); }
+// Fleet tab: the hangar (static picture of the ships you own)
+function drawHangar() { cancelAnimationFrame(ANIM.raf); const cv = document.getElementById('hangar'); if (!cv) return; const c = cv.getContext('2d');
+  const loop = (t) => { if (!document.body.contains(cv)) return; A3.hangar(c, cv.width, cv.height, V.me.fleet || {}, t); ANIM.raf = requestAnimationFrame(loop); }; loop(performance.now()); }
 let MAPPOS = {};
 function mapTap(ev) { const cv = ev.target, b = cv.getBoundingClientRect(), x = (ev.clientX - b.left) * cv.width / b.width, y = (ev.clientY - b.top) * cv.height / b.height;
-  let best = null, bd = 144; for (const o of V.others) { const p = MAPPOS[o.pid]; if (!p) continue; const d = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (d < bd) { bd = d; best = o.pid; } } if (best) { SEL = best; render(); } }
+  let best = null, bd = 576; for (const o of V.others) { const p = MAPPOS[o.pid]; if (!p) continue; const d = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (d < bd) { bd = d; best = o.pid; } } if (best) { SEL = best; render(); } }
 function togglePact(pid) { const i = DRAFT.pacts.indexOf(pid); if (i >= 0) DRAFT.pacts.splice(i, 1); else DRAFT.pacts.push(pid); changed(); }
 function toggleAccept(id) { const i = DRAFT.accept.indexOf(id); if (i >= 0) DRAFT.accept.splice(i, 1); else DRAFT.accept.push(id); changed(); }
 function allyUI(pid) { const i = DRAFT.orders.findIndex((x) => x.k === 'ally' && x.t === pid); if (i >= 0) return rmOrder(i); addOrder({ k: 'ally', t: pid }); }
@@ -485,7 +928,7 @@ function councilHTML() {
     <div class="grid2"><button class="tile${DRAFT.vote === 'yes' ? ' o' : ''}" onclick="DRAFT.vote='yes';changed()">Vote yes</button><button class="tile${DRAFT.vote === 'no' ? ' o' : ''}" onclick="DRAFT.vote='no';changed()">Vote no</button></div>` : '<p class="dim" style="margin-top:6px">The Council sits on days 4, 5 and 6.</p>'}
     ${P.oath ? '<p class="warn" style="margin-top:6px">You broke your word this week: the Council will not count your vote.</p>' : ''}</div>
   <div class="card"><h3>House raids</h3>${raids.length ? raids.map((r) => { const h = V.houses.find((x) => x.id === r.house) || {}; const me = r.target === P.pid;
-    return `<div class="row"><div class="grow">${esc(h.name)} → ${esc(nameOf(r.target))}<small>night ${r.night}${me ? ' · <span class="warn">you</span>' : ''}${h.hollow ? ' · hollow: no tribute' : ''}</small></div>${me && r.night === V.day && !h.hollow ? `<button class="btn${DRAFT.tribute ? '' : ' g'}" onclick="DRAFT.tribute=!DRAFT.tribute;changed()">${DRAFT.tribute ? 'Paying tribute ✓' : 'Pay tribute'}</button>` : ''}</div>`; }).join('') : '<p class="dim">No raids announced. Houses name their target a day ahead.</p>'}
+    return `<div class="row"><div class="grow">${esc(h.name)} → ${esc(nameOf(r.target))}<small>night ${r.night}${me ? ' · <span class="warn">you</span> ·' + raidLine(raidEsts().find((e) => e.house === r.house && e.night === r.night)) : ''}${h.hollow ? ' · hollow: no tribute' : ''}</small></div>${me && r.night === V.day && !h.hollow ? `<button class="btn${DRAFT.tribute ? '' : ' g'}" onclick="DRAFT.tribute=!DRAFT.tribute;changed()">${DRAFT.tribute ? 'Paying tribute ✓' : 'Pay tribute'}</button>` : ''}</div>`; }).join('') : '<p class="dim">No raids announced. Houses name their target a day ahead.</p>'}
     ${raidsTonight.length ? '<p class="dim" style="font-size:11px;margin-top:6px">Tribute hands over 30% of your Food, Ore and Power instead of fighting. Lose a fight and they take 30% and cut your output for 2 nights. Beat the House in a strike tonight and the raid is called off.</p>' : ''}</div>
   ${(V.houses[1] || {}).hollow ? '' : `<div class="card"><h3>House Ost sells rare goods</h3><p style="font-size:12px">${price} Ore each, up to 4 a day. Arrives at Nightfall.</p>
     <div class="grid3">${Object.keys(RARE).filter((k) => k !== P.star).map((k) => `<button class="tile${(DRAFT.buy || {})[k] ? ' o' : ''}" onclick="buyRare('${k}')">${RARE_IC[k]} ${RARE[k]}<small>${(DRAFT.buy || {})[k] || 0} bought</small></button>`).join('')}</div>
@@ -535,7 +978,7 @@ function reflectHTML() {
     : e.k === 'face' ? `<p class="p">${esc(fill(e.text, nameOf(e.t)))}</p>` : e.k === 'mend' ? `<p class="p">Round ${l.round}: ${esc(label({ of: e.rift }))} mended ${e.ships} ships.</p>`
     : e.k === 'strike' || e.k === 'lance' ? `<p class="y">Round ${l.round}: you hit ${esc(label(rifts.find((x) => x.of === e.t) || { of: e.t }))} for ${e.dmg}${e.k === 'lance' ? ' with a Rift Lance' : ''}.</p>`
     : e.k === 'mirrorhit' && e.t === P.pid ? `<p class="r">Round ${l.round}: ${esc(label(rifts.find((x) => x.of === e.rift) || { of: e.rift }))} hit your world for ${e.dmg}.</p>` : e.k === 'ret' ? `<p class="r">Round ${l.round}: return fire cost you ${esc(fleetTxt(e.lost))}.</p>` : '').join('')).join('');
-  return `<canvas id="refl" width="180" height="90"></canvas>
+  return `<canvas id="refl" width="360" height="180"></canvas>
   <div class="sub" style="padding-top:6px">Round <b class="gold">${R.round}/${R.rounds}</b> · ${R.kind === 'reflection' ? 'Every rift sends a mirror of one fleet. Your ships counter someone else\'s mirror best.' : esc(R.note || '')}</div>
   ${R.round === 1 && (R.opening || []).length ? `<div class="log">${R.opening.map((e) => `<p class="p">${esc(e.text)}</p>`).join('')}</div>` : ''}
   <div class="card"><h3>The rifts (tap to strike)</h3>${rows}</div>
@@ -554,13 +997,108 @@ function autoMove() { const open = V.reflection.rifts.filter((x) => !x.sealed); 
 async function sendMove() { if (!MV) return; const r = await api('move', MV); if (!r.ok) return toast(r.msg); toast('Move locked in. The round resolves when everyone has moved, or when the timer runs out.', true); MV = null; V = r.view; render(); }
 function reflAnim() {}
 const _render = render; render = function () { _render(); if (V && V.phase === 'reflect') { cancelAnimationFrame(ANIM.raf); const cv = document.getElementById('refl'); if (!cv) return; const c = cv.getContext('2d');
-  const loop = (t) => { if (!document.body.contains(cv)) return; const W = cv.width, H = cv.height, rf = V.reflection.rifts; sky(c, W, H, t, 7, 9);
-    rf.forEach((x, i) => { const cx = 14 + (i + 0.5) * ((W - 28) / rf.length), f = x.hull / Math.max(1, x.hull0);
-      if (!x.sealed) { for (let k = 0; k < 8; k++) px(c, cx + Math.sin(t / 200 + k + i) * 2, 4 + k * 4, 1, 4, x.boss ? '#ff5d6c' : PAL.rift);
-        const n = Math.max(1, Math.round(f * 6)); for (let k = 0; k < n; k++) px(c, cx - 6 + (k % 3) * 5, 40 + Math.floor(k / 3) * 5 + Math.sin(t / 300 + k) * 1.5, 4, 2, x.boss ? '#ff8a7a' : '#d8a0ff'); }
-      else { px(c, cx - 3, 14, 6, 6, '#6ee7a8'); } });
-    px(c, 0, H - 14, W, 14, '#1d3a24'); const ws = [V.me, ...V.others]; ws.forEach((p, i) => { const x = 10 + (i + 0.5) * ((W - 20) / ws.length); px(c, x - 3, H - 20, 7, 6, p.pid === V.me.pid ? '#ffd166' : '#7fd0e0'); px(c, x - 3, H - 22, Math.round(7 * (p.hp ?? 100) / 100), 1, '#6ee7a8'); });
+  const loop = (t) => { if (!document.body.contains(cv)) return;
+    A3.reflection(c, cv.width, cv.height, t, { rifts: V.reflection.rifts, worlds: [V.me, ...V.others].map((p) => ({ me: p.pid === V.me.pid, hp: p.hp })) });
     ANIM.raf = requestAnimationFrame(loop); }; ANIM.raf = requestAnimationFrame(loop); } };
+
+// ---- UI v3 (12-05): whole-interface pixel skin for Nightfall: panel frames, star backdrop, pixel icons (resources, Orders, nav), banners for the lobby/Council/Sovereign. Visual only.
+const UI3 = (() => {
+  const G = A3._;
+  function img(w, h, s, fn) { const cv = document.createElement('canvas'); cv.width = w * s; cv.height = h * s; const c = cv.getContext('2d');
+    fn((x, y, ww, hh, col) => { c.fillStyle = col; c.fillRect(x * s, y * s, ww * s, hh * s); }); return cv.toDataURL(); }
+  // 12x12 nine-slice frame (2 css px per art pixel), notched corners + rivets
+  function frame(lite, mid, dark, rivet) { return img(12, 12, 2, (p) => { for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) {
+    const dx = Math.min(x, 11 - x), dy = Math.min(y, 11 - y), d = Math.min(dx, dy); if (dx === 0 && dy === 0) continue;
+    let col = null; if (d === 0) col = '#05030f'; else if (d === 1) col = (dy === d ? y < 6 : x < 6) ? lite : dark; else if (d === 2) col = mid; else if (d === 3) col = '#05030f';
+    if (rivet && dx === 2 && dy === 2) col = rivet; if (col) p(x, y, 1, 1, col); } }); }
+  function sprite(rows, pal, s = 2) { return img(rows[0].length, rows.length, s, (p) => rows.forEach((r, y) => [...r].forEach((ch, x) => { if (pal[ch]) p(x, y, 1, 1, pal[ch]); }))); }
+  const K = '#05030f';
+  const ICON = {
+    food: [['....g...', '...gG...', '.g.gG.g.', '.gGgGgG.', '..gGgG..', '...yY...', '..yYYy..', '..kyyk..'], { g: '#3a9a5a', G: '#6ee7a8', y: '#e0b040', Y: '#ffd166', k: K }],
+    ore: [['........', '...oo...', '..oOOo..', '.oOrOOo.', '.oOOOro.', 'oOrOOOOo', 'ooooooo.', '.kkkkkk.'], { o: '#6a6488', O: '#a8a0c8', r: '#ff9a5a', k: K }],
+    power: [['....cC..', '...cC...', '..cC....', '.cCCCc..', '...cC...', '..cC....', '.cC.....', 'c.......'], { c: '#3b9fd8', C: '#bff4ff' }],
+    rare: [['...vV...', '..vVVv..', '.vVwVVv.', '.vVVVVv.', '..vVVv..', '..vVVv..', '...vv...', '...kk...'], { v: '#a060e0', V: '#d8a0ff', w: '#ffffff', k: K }],
+    people: [['...ss...', '..sSSs..', '..sSSs..', '...ss...', '.bbBBbb.', '.bBBBBb.', '..bBBb..', '..b..b..'], { s: '#c89a70', S: '#f0c8a0', b: '#2f7a8a', B: '#7fd0e0' }],
+    shard: [['......pP', '.....pP.', '....pPP.', '...pPw..', '..pPP...', '.pPP....', '.pP.....', 'p.......'], { p: '#6a2fb0', P: '#c76bff', w: '#ffffff' }],
+    gem: [['...g...', '..gGg..', '.gGWGg.', 'gGGGGGg', '.gGGGg.', '..gGg..', '...g...'], { g: '#b8862e', G: '#ffd166', W: '#fff3c4' }],
+    gem0: [['...g...', '..gGg..', '.gGGGg.', 'gGGGGGg', '.gGGGg.', '..gGg..', '...g...'], { g: '#1c1240', G: '#3a2a6a' }] };
+  const NAV = {
+    Home: [['.....cc.....', '...cc..cc...', '..c......c..', '.c...gg...c.', '.c..gGGg..c.', 'c..gGGGGg..c', 'c...gGGg...c', 'c...g..g...c', 'c...g..g...c', 'kkkkkkkkkkkk', '.kkkkkkkkkk.', '............'], { c: '#7fd0e0', g: '#b8862e', G: '#ffd166', k: '#3a2466' }],
+    Fleet: [['............', '.....w......', '....wWw.....', '...wWWWw....', 'oo.wWcWw....', 'Oo.wWWWw.ww.', 'oo.wWWWwwWw.', '...wWWWw....', '....wWw.....', '.....w......', '............', '............'], { w: '#8a90b8', W: '#e0e6ff', c: '#7fd0e0', o: '#ff9a5a', O: '#ffd166' }],
+    Galaxy: [['............', '..vv....s...', '.v..vvv.....', '.v.....v....', '..v.Gy..v...', '...vyGy.v.s.', '.s.v.yG.v...', '...v....v...', '....vvv..v..', '.........v..', '..s...vvv...', '............'], { v: '#8a5ad0', G: '#fff3c4', y: '#ffd166', s: '#c9d6ff' }],
+    Council: [['.....g......', '....gGg.....', '.gggGGGggg..', '.....G......', '.r...G...b..', 'rRr..G..bBb.', 'rRr..G..bBb.', '.r...G...b..', '.....G......', '...ggGgg....', '..gGGGGGg...', '............'], { g: '#b8862e', G: '#ffd166', r: '#a8323c', R: '#ff5d6c', b: '#3b6fd8', B: '#8fb0ff' }],
+    Sovereign: [['............', '.g..g..g..g.', '.gG.gG.gG.g.', '.gGgGGgGGgg.', '.gGGGrGGGGg.', '.gGGrRrGGGg.', '.gGGGrGGGGg.', '.gggggggggg.', '..kkkkkkkk..', '............', '............', '............'], { g: '#b8862e', G: '#ffd166', r: '#a060e0', R: '#ecc4ff', k: '#3a2466' }],
+    Reflection: [['....cCCc....', '..cC....Cc..', '.c..vVVv..c.', '.C.v....v.C.', 'c.v..ww..v.c', 'C.V.wWWw.V.C', 'C.V.wWWw.V.C', 'c.v..ww..v.c', '.C.v....v.C.', '.c..vVVv..c.', '..cC....Cc..', '....cCCc....'], { c: '#2f7a8a', C: '#7fd0e0', v: '#6a2fb0', V: '#c76bff', w: '#ecc4ff', W: '#ffffff' }] };
+  NAV['The Reflection'] = NAV.Reflection; NAV.Story = NAV.Sovereign;
+  let ready = false, NIMG = {};
+  function init() { if (ready) return; ready = true; const R = document.documentElement.style;
+    R.setProperty('--fr-v', `url(${frame('#7a5ad0', '#3a2466', '#251a4a', '#ffd166')})`); R.setProperty('--fr-c', `url(${frame('#7fd0e0', '#2f5a7a', '#1e3a52', '#d4faff')})`);
+    R.setProperty('--fr-g', `url(${frame('#ffe39a', '#b8862e', '#6a4a14', '#fff3c4')})`); R.setProperty('--fr-r', `url(${frame('#ff8a7a', '#8a1e30', '#4a0e18', '#ffd0d6')})`); R.setProperty('--fr-p', `url(${frame('#ecc4ff', '#8a3ad0', '#4a1a80', '#ffffff')})`);
+    R.setProperty('--fr-n', `url(${img(12, 12, 2, (p) => { for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) { const dx = Math.min(x, 11 - x), dy = Math.min(y, 11 - y), d = Math.min(dx, dy);
+      if (dx === 0 && dy === 0) continue; const col = d === 0 ? '#05030f' : d === 1 ? ((dy === d ? y < 6 : x < 6) ? '#4a3a8a' : '#160f38') : null; if (col) p(x, y, 1, 1, col); } })})`);
+    R.setProperty('--stars', `url(${img(160, 160, 1, (p) => { const r = G.rng(404); for (let i = 0; i < 90; i++) { const x = Math.floor(r() * 160), y = Math.floor(r() * 160), q = r(); p(x, y, 1, 1, q > 0.93 ? '#c9d6ff' : q > 0.6 ? '#4b4a88' : '#241a4a'); } })})`);
+    R.setProperty('--dith', `url(${img(4, 4, 2, (p) => { p(0, 0, 1, 1, '#ffffff08'); p(2, 2, 1, 1, '#ffffff08'); p(1, 3, 1, 1, '#00000022'); p(3, 1, 1, 1, '#00000022'); })})`);
+    for (const k in ICON) R.setProperty(k === 'gem' || k === 'gem0' ? '--' + k : '--ic-' + k, `url(${sprite(ICON[k][0], ICON[k][1], 2)})`);
+    for (const k in NAV) NIMG[k] = sprite(NAV[k][0], NAV[k][1], 2); }
+  function rareTint(star) { const c = { plasma: ['#d0602a', '#ffb070'], crystal: ['#3b9fd8', '#bff4ff'], spice: ['#b8862e', '#ffe08a'], alloy: ['#7a82a8', '#e0e6ff'], relic: ['#a060e0', '#ecc4ff'] }[star] || ['#a060e0', '#d8a0ff'];
+    document.documentElement.style.setProperty('--ic-rare', `url(${sprite(ICON.rare[0], { v: c[0], V: c[1], w: '#ffffff', k: K }, 2)})`); }
+  function nav() { document.querySelectorAll('#nav button').forEach((b) => { const sp = b.querySelector('span'), lab = b.textContent.replace(sp ? sp.textContent : '', '').trim(); if (sp && NIMG[lab]) sp.outerHTML = `<img alt="" src="${NIMG[lab]}">`; }); }
+  // ---------- banners ----------
+  const { P, px, bay, band, cloud, blob, ball, stars, rift, mountains, skyLayer, cached, rng, title } = G;
+  function council(c, W, H, t, houses) {
+    c.drawImage(cached('ui3council' + W, W, H, (k) => {
+      band(k, W, 0, H, ['#120a2a', '#1a1040', '#150b34', '#0d0726']);
+      for (let y = 4; y < H - 30; y += 8) for (let x = (y / 8 % 2) * 8; x < W; x += 16) { px(k, x, y, 15, 1, '#241a4a'); px(k, x, y + 7, 15, 1, '#0b0620'); }
+      const ax = W / 2, aw = 70, top = 10, base = H - 34; // arched window
+      for (let y = top; y < base; y++) { const half = y < top + aw / 2 ? Math.sqrt(Math.max(0, (aw / 2) ** 2 - (top + aw / 2 - y) ** 2)) : aw / 2; px(k, ax - half - 4, y, half * 2 + 8, 1, '#3a2466'); px(k, ax - half, y, half * 2, 1, '#07041a'); }
+      cloud(k, ax - 60, top + 30, 120, 30, 51, ['#1a0e30', '#2a1446', '#3e1c5e']);
+      for (let x = -1; x <= 1; x++) px(k, ax + x * 24, top + 4, 2, base - top - 4, '#2a1d5a'); px(k, ax - 36, top + 44, 72, 2, '#2a1d5a');
+      for (let y = base; y < H; y++) px(k, 0, y, W, 1, y < base + 2 ? '#4a3488' : bay(0, y) < 0.5 ? '#120a2a' : '#0d0726');
+      for (let x = 0; x < W; x += 12) px(k, x, base + 2, 1, H - base, '#0b0620'); }), 0, 0);
+    const ax = W / 2; c.save(); c.beginPath(); c.rect(ax - 35, 12, 70, H - 48); c.clip(); stars(c, W, H, t, 71, 40, H - 40); rift(c, ax + 6, 10, 46, t, 7, { w: 2.5 }); c.restore();
+    const hs = houses && houses.length ? houses : [{ color: '#ff5d6c' }, { color: '#e0b040' }, { color: '#8fb0ff' }];
+    hs.slice(0, 3).forEach((h, i) => { const x = [40, 86, W - 62][i], sway = Math.sin(t / 900 + i * 2) * 1.5;
+      px(c, x - 4, 8, 28, 2, '#b8862e'); px(c, x - 5, 7, 2, 4, '#ffd166'); px(c, x + 23, 7, 2, 4, '#ffd166');
+      for (let y = 0; y < 48; y++) { const w = y > 40 ? 20 - (y - 40) * 2.5 : 20, sx = Math.round(sway * y / 48); px(c, x + sx + (20 - w) / 2, 10 + y, w, 1, h.color); if (y % 2 === 0) px(c, x + sx + (20 - w) / 2, 10 + y, 1, 1, '#05030f66'); px(c, x + sx + (20 - w) / 2 + w - 2, 10 + y, 2, 1, '#05030f55'); }
+      px(c, x + 6, 22, 8, 8, '#05030f66'); px(c, x + 7, 23, 6, 6, h.hollow ? '#9fe0ff' : '#fff3c4'); px(c, x + 9, 25, 2, 2, h.color); });
+    const ty = H - 30; for (let a = Math.PI; a <= Math.PI * 2; a += 0.01) { const x = W / 2 + Math.cos(a) * 130, y = ty + 12 + Math.sin(a) * -10; px(c, x, y, 2, 6, '#3a2466'); px(c, x, y, 2, 1, '#7a5ad0'); }
+    for (let s = 0; s < 7; s++) { const a = Math.PI * (0.12 + s * 0.127), x = W / 2 - Math.cos(a) * 130, y = ty + 10 - Math.sin(a) * 10, me = s === 3;
+      px(c, x - 4, y - 12, 9, 12, me ? '#b8862e' : '#2a1d5a'); px(c, x - 4, y - 12, 9, 1, me ? '#ffd166' : '#4a3a8a'); }
+    for (const [x, y] of [[20, H - 40], [W - 22, H - 40], [W / 2 - 90, ty - 2], [W / 2 + 90, ty - 2]]) { const f = Math.sin(t / 120 + x) > 0; px(c, x, y, 2, 6, '#e0d8c0'); px(c, x, y - 3 - (f ? 1 : 0), 2, 3, f ? '#ffd166' : '#ff9a5a'); G.blob(c, x + 1, y - 3, 6, 6, '#ffd16633', 0.5); }
+    title(c, 'THE COUNCIL', W, H - 8, t); }
+  function sov(c, W, H, t, star, name) {
+    const col = { plasma: ['#4a1a08', '#a04a20', '#ff9a5a', '#ffd0a0'], crystal: ['#0c2a44', '#2f7a8a', '#8fe3ff', '#e0f8ff'], spice: ['#3a2808', '#8a6418', '#e0b040', '#fff0a0'], alloy: ['#2a2e44', '#5a6280', '#b8c0d8', '#ffffff'], relic: ['#2a1450', '#5a3a90', '#c99bff', '#f0e0ff'] }[star] || ['#2a1450', '#5a3a90', '#c99bff', '#f0e0ff'];
+    c.drawImage(cached('ui3sov' + W + star, W, H, (k) => { skyLayer(k, W, H - 30, 13); ball(k, 90, 40, 26, col, -0.6, -0.7, col[3]);
+      mountains(k, W, H - 24, 18, 31, '#100b24', '#5a3a90', 1.8, -1); band(k, W, H - 26, H, ['#1a1238', '#0d0726', '#07041a']);
+      px(k, W - 120, H - 30, 100, 4, '#3a2466'); px(k, W - 120, H - 30, 100, 1, '#7a5ad0'); // balcony
+      for (let x = W - 118; x < W - 20; x += 8) px(k, x, H - 26, 2, 14, '#2a1d5a');
+      const tx = W - 80, ty = H - 34; for (let i = 0; i < 36; i++) { const w = i > 30 ? 7 : 5; px(k, tx - 16 + i, ty - 16 - i * 0.7, w, w, i > 30 ? (i === 31 ? '#ffd166' : '#b8862e') : i % 7 ? '#4a3a8a' : '#7a5ad0'); px(k, tx - 16 + i, ty - 16 - i * 0.7, 1, 1, '#9a7ae0'); } // telescope aimed at the sky
+      px(k, tx - 2, ty - 18, 4, 18, '#2a1d5a'); px(k, tx - 10, ty - 2, 20, 2, '#2a1d5a');
+      px(k, 26, H - 40, 4, 16, '#3a2466'); px(k, 18, H - 44, 20, 4, '#4a3a8a'); }), 0, 0);
+    stars(c, W, H, t, 19, 70, H - 40); rift(c, 210, 0, 40, t, 3, { w: 2 }); rift(c, 300, 0, 26, t, 5, { w: 1.2 });
+    const gl = 0.5 + 0.5 * Math.sin(t / 500); blob(c, 28, H - 48, 16, 10, '#ffd16655', 0.4 + gl * 0.3); px(c, 18, H - 50, 20, 6, '#e0d8c0'); px(c, 27, H - 50, 2, 6, '#b8862e'); // open codex
+    for (let i = 0; i < 6; i++) { const ph = (t / 2400 + i / 6) % 1; px(c, 22 + Math.sin(i * 3) * 8, H - 52 - ph * 30, 1, 1, ph < 0.6 ? '#fff3c4' : '#b8862e'); }
+    for (let i = 0; i < 3; i++) { const x = 120 + i * 30, y = H - 30 - Math.round(Math.sin(t / 700 + i) * 2); px(c, x, y - 8, 4, 8, col[2]); px(c, x + 1, y - 8, 2, 3, col[3]); blob(c, x + 2, y - 4, 7, 7, col[2] + '44', 0.4); }
+    title(c, String(name || 'SOVEREIGN').toUpperCase(), W, H - 8, t); }
+  let RAF = 0;
+  function banner(id, draw) { cancelAnimationFrame(RAF); const cv = document.getElementById(id); if (!cv) return; const c = cv.getContext('2d');
+    const loop = (t) => { if (!document.body.contains(cv)) return; draw(c, cv.width, cv.height, t); RAF = requestAnimationFrame(loop); }; loop(performance.now()); }
+  function after() { init(); nav(); if (window.V && V.me) rareTint(V.me.star);
+    if (document.getElementById('ui3council')) banner('ui3council', (c, W, H, t) => council(c, W, H, t, V.houses));
+    else if (document.getElementById('ui3sov')) banner('ui3sov', (c, W, H, t) => sov(c, W, H, t, V.me.star, V.me.name));
+    else if (document.getElementById('ui3lobby')) banner('ui3lobby', (c, W, H, t) => A3.introCard(c, W, H, t, { mode: 'intro', label: 'NIGHTFALL' })); }
+  return { init, after, council, sov, banner };
+})();
+{ // hook the skin into the existing screens (no rule or text changes)
+  const cH = councilHTML, sH = sovHTML, lob = showLobby, nv = navHTML, r0 = render, oM = openModal;
+  councilHTML = function () { const h = cH(); const i = h.indexOf('</div>', h.indexOf('class="res"')) + 6; return h.slice(0, i) + '<canvas id="ui3council" class="ui3b" width="360" height="130"></canvas>' + h.slice(i); };
+  sovHTML = function () { return '<canvas id="ui3sov" class="ui3b" width="360" height="130"></canvas>' + sH(); };
+  showLobby = function (msg) { lob(msg); const s = document.getElementById('scr'); s.insertAdjacentHTML('afterbegin', '<canvas id="ui3lobby" class="ui3b" width="360" height="180"></canvas>'); UI3.after(); };
+  navHTML = function () { nv(); UI3.after(); };
+  render = function () { r0(); UI3.after(); };
+  openModal = function (h) { oM(h); UI3.init(); };
+  UI3.init();
+}
 
 boot();
 </script></body></html>
