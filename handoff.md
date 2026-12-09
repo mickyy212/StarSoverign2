@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-09 ~17:19 · version `goofy-2026-12-09-1719` · parent `goofy-2026-12-09-1714`
+### 2026-12-09 ~17:22 · version `goofy-2026-12-09-1722` · parent `goofy-2026-12-09-1719`
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -197,6 +197,12 @@ was sent at the user's explicit request; the rule itself is unchanged.
 
 **FILE NAMING (user, 12-09 15:30).** Short, plain, lowercase-with-hyphens. Dates only on handoff files.
 
+**CROSS-ACCOUNT FILE NAMING (user, 12-09 17:20). NO EXCEPTIONS.**
+Any file meant to be carried from one worker to the other is named `handoff-note-for-<worker>.md`,
+named for the **recipient** — `handoff-note-for-alex.md`, `handoff-note-for-goofy.md`. The user
+ferries these by hand between two accounts; the filename must say where it is going without being
+opened. Both workers follow this.
+
 **WORKER LABELLING** — see top.
 
 **NAME YOURSELF IN THE USER'S STEPS (user, 12-09 17:16). NO EXCEPTIONS.**
@@ -217,6 +223,7 @@ after each change. Time-dated changelog with files touched. Say when a new chat 
 - 17:06 — create the `handoff` branch; canonical handoff lives there.
 - 17:12 — **Alex reads, Goofy writes.** No second Claude account in Chrome, no account-switcher extension.
 - 17:16 — every worker names itself in any step written for the user.
+- 17:20 — cross-account files are named `handoff-note-for-<recipient>.md`.
 
 - 15:16 — Olive is OUT; native 720x400 redraw covers ysk and fleet only. Route A (full native redraw incl.
   background painters). Gating before any redraw. No DLC/Systems feature visible publicly.
@@ -288,6 +295,12 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-09 ~17:22 — cross-account file naming
+FILES TOUCHED: none in site/. `handoff.md` on the `handoff` branch only.
+USER DECISIONS: 17:20 — anything transferred between accounts is `handoff-note-for-<recipient>.md`.
+NEW: CROSS-ACCOUNT FILE NAMING under STANDING RULES. `note-for-alex.md` renamed
+  `handoff-note-for-alex.md` and reissued; it now instructs Alex to send `handoff-note-for-goofy.md`.
 
 ## [Goofy] 2026-12-09 ~17:19 — self-naming rule added
 FILES TOUCHED: none in site/. `handoff.md` on the `handoff` branch only.
