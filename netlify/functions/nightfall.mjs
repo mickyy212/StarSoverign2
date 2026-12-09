@@ -64,7 +64,9 @@ async function loadState(gid, meta, now) {
   if (!g && meta) { g = C.newGalaxy({ id: gid, name: meta.name, hour: meta.hour ?? 21, tz: meta.tz || "America/New_York", now, owner: meta.owner }); await st.setJSON("state", g); }
   return g;
 }
-async function blobsBy(st, prefix) { const out = {}; for (const b of (await st.list({ prefix })).blobs) { const v = await st.get(b.key, { type: "json" }); if (v) out[b.key.slice(prefix.length)] = v; } return out; }
+async function blobsBy(st, prefix) { const out = {}, bl = (await st.list({ prefix })).blobs; // parallel reads (12-05: keeps heavy calls well under the 10 s limit)
+  const vs = await Promise.all(bl.map((b) => st.get(b.key, { type: "json" }))); bl.forEach((b, i) => { if (vs[i]) out[b.key.slice(prefix.length)] = vs[i]; }); return out; }
+const delAll = async (st, prefix) => { await Promise.all((await st.list({ prefix })).blobs.map((b) => st.delete(b.key))); };
 const dueOf = (g, now) => (g.phase === "day" && now >= g.nights[g.day - 1]) || (g.phase === "reflect" && g.reflection && now >= g.reflection.deadline);
 
 // Runs every Nightfall and Reflection round that is due. Call under the galaxy lease. Returns true if it changed g.
@@ -75,7 +77,7 @@ async function advance(st, g, now, { force = false } = {}) {
       const plans = Object.fromEntries(Object.entries(await blobsBy(st, "o-")).filter(([, p]) => p.week === g.week && p.day === g.day));
       const at = force ? now : g.nights[g.day - 1];
       C.resolveNight(g, plans, at); changed = true; force = false;
-      if (g.phase === "reflect") for (const b of (await st.list({ prefix: "m-" })).blobs) await st.delete(b.key);
+      if (g.phase === "reflect") await delAll(st, "m-");
       continue;
     }
     if (g.phase === "reflect" && g.reflection) {
@@ -85,8 +87,8 @@ async function advance(st, g, now, { force = false } = {}) {
       if (!(now >= R.deadline || allIn || force)) break;
       for (const pid in g.players) { const m = moves[pid]; mv[pid] = m && m.round === R.round && m.week === g.week ? { act: m.act, t: m.t } : C.defaultMove(g, pid); }
       const res = C.resolveRound(g, mv, now); changed = true; force = false;
-      for (const b of (await st.list({ prefix: "m-" })).blobs) await st.delete(b.key);
-      if (res.end) { await saveCarry(res.end.carry); for (const b of (await st.list({ prefix: "o-" })).blobs) await st.delete(b.key); }
+      await delAll(st, "m-");
+      if (res.end) { await saveCarry(res.end.carry); await delAll(st, "o-"); }
       continue;
     }
     break;
@@ -95,9 +97,9 @@ async function advance(st, g, now, { force = false } = {}) {
 }
 async function saveCarry(carry) {
   const R = reg();
-  for (const [pid, c] of Object.entries(carry)) await upd(R, "p-" + pid, (p) => {
+  await Promise.all(Object.entries(carry).map(([pid, c]) => upd(R, "p-" + pid, (p) => {
     p.b = { ...c.b }; p.shards = (p.shards || 0) + c.shards; p.techPts = (p.techPts || 0) + c.techPts; p.renown = (p.renown || 0) + c.renown;
-    p.codex = [...new Set([...(p.codex || []), ...(c.codex || [])])]; p.weeks = (p.weeks || 0) + 1; if (c.won) p.wins = (p.wins || 0) + 1; p.last = { won: c.won, scarred: c.scarred, contrib: c.contrib }; return p; }, () => C.newProfile(pid, ""));
+    p.codex = [...new Set([...(p.codex || []), ...(c.codex || [])])]; p.weeks = (p.weeks || 0) + 1; if (c.won) p.wins = (p.wins || 0) + 1; p.last = { won: c.won, scarred: c.scarred, contrib: c.contrib }; return p; }, () => C.newProfile(pid, ""))));
 }
 // one galaxy call under its lease: advance first, then fn(g) may change it; saves when anything changed
 async function inGalaxy(gid, meta, now, fn) {
@@ -205,8 +207,8 @@ export default async function handler(req) {
     return json({ ok: false, msg: "Unknown request.", now });
   } catch (e) { return json({ ok: false, msg: "Something went wrong. Try again.", err: String(e && e.message || e).slice(0, 200) }, 500); }
 }
-async function summaries(G) { const out = [];
-  for (const m of G.list) { const g = await gstore(m.id).get("state", { type: "json" });
+async function summaries(G) { const out = [], gs = await Promise.all(G.list.map((m) => gstore(m.id).get("state", { type: "json" }))); // parallel (12-05)
+  for (const [i, m] of G.list.entries()) { const g = gs[i];
     out.push({ id: m.id, name: m.name, main: !!m.main, by: m.by, hour: m.hour ?? 21, players: g ? Object.keys(g.players).length : 0, max: C.T.MAX_PLAYERS, day: g ? g.day : 1, week: g ? g.week : 1, tier: g ? g.tier : 1, phase: g ? g.phase : "day" }); }
   return out.sort((a, b) => (b.main - a.main) || (b.players - a.players)); }
 async function wipe(st) { for (const b of (await st.list()).blobs) await st.delete(b.key); }
@@ -220,7 +222,7 @@ async function admin(body, me, now, G) {
   if (body.act === "live") { const v = await upd(reg(), "flags", (f) => { f.live = !!body.on; return f; }, {}); return json({ ok: true, msg: v.live ? "Nightfall is LIVE: every player sees it." : "Nightfall is hidden (admins only).", live: v.live, now }); }
   if (body.act === "story") { if (!meta) return json({ ok: false, msg: "No such galaxy." }); const st = gstore(gid); // testing: jump to a chapter (restarts the week)
     const r = await withLease(st, async () => { const g = await loadState(gid, meta, now); C.setStory(g, (parseInt(body.chapter, 10) || 1) - 1, parseInt(body.cycle, 10) || 1, now);
-      for (const b of (await st.list({ prefix: "o-" })).blobs) await st.delete(b.key); await st.setJSON("state", g); return { title: C.chapterOf(g).title, cycle: g.story.cycle }; });
+      await delAll(st, "o-"); await st.setJSON("state", g); return { title: C.chapterOf(g).title, cycle: g.story.cycle }; });
     if (r === BUSY) return busy(); return json({ ok: true, msg: `Jumped to ${r.title} (cycle ${r.cycle}). The week restarted.`, now }); }
   if (body.act === "reset") { if (!meta) return json({ ok: false, msg: "No such galaxy." }); await wipe(gstore(gid)); return json({ ok: true, msg: `${meta.name} was reset to day 1.`, now }); }
   if (body.act === "mkmain" || body.act === "rmgalaxy") {
