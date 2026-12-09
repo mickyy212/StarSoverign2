@@ -292,9 +292,12 @@ export function checkPlan(g, pid, raw) {
     reveal[t] = tp ? { fleet: { ...tp.fleet }, guns: tp.b.guns, ward: tp.b.ward } : { fleet: { ...th.fleet }, guns: th.guns }; }
   // tonight's estimate for the planner: Ward with this assignment (ships sent away don't guard) vs the forecast Surge
   const home = {}; for (const x of SHIPS) home[x] = Math.max(0, (p.fleet[x] || 0) - sent[x]);
-  const P2 = { ...p, assign: plan.assign }, fort = plan.orders.some((o) => o.k === "fortify") ? T.FORTIFY[0] + T.FORTIFY[1] * p.b.ward : 0;
+  // 12-05: tonight's builds and new ships count (they happen before the raids and the Surge)
+  const b2 = { ...p.b }; for (const o of plan.orders) { if (o.k === "build") b2[o.b]++; if (o.k === "train") for (const x of SHIPS) home[x] += o.ships[x] || 0; }
+  const P2 = { ...p, assign: plan.assign, b: b2 }, fort = plan.orders.some((o) => o.k === "fortify") ? T.FORTIFY[0] + T.FORTIFY[1] * p.b.ward : 0;
   const H = g.herald, press = H && H.here && H.alive && H.eye === pid && g.day >= T.HERALD.from && g.day <= T.HERALD.to ? Math.round(surgeFor(g, g.day) * T.HERALD.pressure) : 0;
   const est = { ward: g.day <= 6 ? wardOf(g, P2, home, fort) : 0, surge: g.day <= 6 ? surgeFor(g, g.day) + press : 0, press, jitter: T.SURGE_JITTER, slots: slotsOf(P2),
+    raids: plan.tribute ? [] : raidEst(g, pid, home, P2, fort),
     food: output(P2, "farm") - Math.ceil(p.people * (g.active === "rations" ? 0.75 : 1)), ore: output(P2, "mine"), power: output(P2, "reactor"), left: { food: p.res.food - c.food, ore: p.res.ore - c.ore, power: p.res.power - c.power } };
   return { ok: true, plan, cost: c, reveal, est };
 }
@@ -460,6 +463,17 @@ export function resolveNight(g, plans, now = Date.now()) {
   if (g.day === 7) g.forecast = null;
   return report;
 }
+// 12-05 clarity: expected raid outcome (no dice: both rolls at their middle). Same maths as the night's battle(), copies only.
+export function raidEst(g, pid, homeFleet, P2, fort) { const out = [], d = P2 || g.players[pid]; if (!d) return out;
+  for (const rd of (g.raids || []).filter((x) => x.target === pid && x.night >= g.day)) { const h = g.houses.find((x) => x.id === rd.house); if (!h) continue;
+    const k = (T.RAID_K[0] + T.RAID_K[1] * (rd.night - 3) / 3) * (h.hollow ? T.HOLLOW.raid : 1), raid = fleet0(); for (const x of SHIPS) raid[x] = Math.round((h.fleet[x] || 0) * k);
+    const home = fleet0(); for (const x of SHIPS) home[x] = homeFleet[x] || 0;
+    const pa = Math.round(atkVs(raid, home, T.COUNTER_RAID, null)), pd = Math.round(atkVs(home, raid, T.COUNTER_RAID, d) + T.GUNS[0] * d.b.guns);
+    const e = { house: h.id, name: h.name, night: rd.night, pa, pd, verdict: pa > pd * 1.15 ? "lost" : pd > pa * 1.15 ? "held" : "close" };
+    if (rd.night === g.day) { const left = { ...home }, toD = Math.max(0, pa - T.GUNS[1] * d.b.guns * 0.5); hurt(left, Math.min(toD, hullOf(home) * T.KEEP[1]));
+      e.wardIfLost = wardOf(g, P2 || d, left, fort || 0); }
+    out.push(e); }
+  return out; }
 function mergeHome(home, pid, fl) { for (const x of SHIPS) home[pid][x] += fl[x] || 0; }
 // attacker {fl, p, mod} vs defenders [{fl, p}] + guns level. Mutates fleets (losses). win = attacker won.
 function battle(r, A, defs, guns) {
@@ -659,7 +673,7 @@ export function viewFor(g, pid, plans = {}) {
       mine: Math.round((g.herald.dmg || {})[pid] || 0), heals: !!g.herald.heal, sings: !!g.herald.song } : null,
     codex: g.codex || [], housePrice: housePrice(g) };
   if (me) out.me = { ...me, prof: undefined, legends: me.prof.legends, tech: me.prof.tech, cap: capOf(me), slots: slotsOf(me), tierN: tierOf(me),
-    yields: { farm: yieldOf(me, "farm"), mine: yieldOf(me, "mine"), reactor: yieldOf(me, "reactor") }, wardNow: wardOf(g, me, me.fleet), plan: plans[pid] && plans[pid].day === g.day ? plans[pid] : null };
+    yields: { farm: yieldOf(me, "farm"), mine: yieldOf(me, "mine"), reactor: yieldOf(me, "reactor") }, wardNow: wardOf(g, me, me.fleet), raidEst: raidEst(g, pid, me.fleet), plan: plans[pid] && plans[pid].day === g.day ? plans[pid] : null };
   if (g.reflection) out.reflection = { round: g.reflection.round, deadline: g.reflection.deadline,
     rifts: Object.values(g.reflection.rifts).map((x) => ({ of: x.of, name: x.name || null, boss: !!x.boss, face: x.face || null, fl: x.fl, hull: hullOf(x.fl), hull0: x.hull0, sealed: x.sealed })),
     rounds: g.reflection.rounds || T.ROUNDS, kind: g.reflection.kind || "reflection", note: g.reflection.note || null, opening: g.reflection.opening || [], log: g.reflection.log.slice(-2) };
