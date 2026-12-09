@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-09 ~17:06 · version `goofy-2026-12-09-1706` · parent `alex-2026-12-09-1650`
+### 2026-12-09 ~17:14 · version `goofy-2026-12-09-1714` · parent `goofy-2026-12-09-1706`
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -32,6 +32,25 @@ return the previous version. Check the version id in the header before trusting 
 connector nor the built-in browser can push. A worker writes by driving **Claude in Chrome** against the
 GitHub web UI, signed in as mickyy212 — the method Goofy used for the 16:19 repo repair. This requires the
 user's machine awake with Chrome and the extension running.
+
+**DIVISION OF LABOUR — decided by the user 12-09 17:12. "Alex reads, Goofy writes."**
+- **Alex** fetches the raw URL above at the start of every chat. Alex does **not** need Chrome, a second
+  Claude account, or a second browser for this.
+- **Alex publishes** by handing the user a `handoff.md`; the user drops it in a Goofy chat and Goofy pushes
+  it to this branch through Chrome. One transfer, not four.
+- **Goofy** is the only worker that writes to GitHub. If Goofy is unavailable, the user uploads by hand
+  exactly as before — nothing here is load-bearing.
+
+**REJECTED, and why (do not revisit without new information).**
+- *Second Chrome profile for Alex.* There is an open Anthropic issue: the Claude in Chrome extension binds
+  to a single Chrome profile and keeps opening tabs in that profile, so a second profile may not give Alex
+  an independent extension.
+- *Claude account-switcher extensions.* They work by saving and restoring claude.ai **session cookies**, and
+  they are third-party, not affiliated with Anthropic. A session cookie is the login. Not worth it to save
+  a file transfer.
+- *A second Chromium browser (Edge/Brave) for Alex.* Would probably work, but two workers driving browsers
+  against the same GitHub identity can collide, and the read leg — the expensive one — is already free.
+  Available if the need ever changes.
 
 **What this does and does not buy.** It removes the user from ferrying handoff files in both directions.
 It does **not** make the workers concurrent or give them a private channel: they share one GitHub identity
@@ -189,6 +208,9 @@ after each change. Time-dated changelog with files touched. Say when a new chat 
 
 ## USER DECISIONS 2026-12-09
 
+- 17:06 — create the `handoff` branch; canonical handoff lives there.
+- 17:12 — **Alex reads, Goofy writes.** No second Claude account in Chrome, no account-switcher extension.
+
 - 15:16 — Olive is OUT; native 720x400 redraw covers ysk and fleet only. Route A (full native redraw incl.
   background painters). Gating before any redraw. No DLC/Systems feature visible publicly.
 - 15:30 — file naming policy. 15:41 — site zip format policy.
@@ -259,6 +281,12 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-09 ~17:14 — sync division of labour settled
+FILES TOUCHED: none in site/. `handoff.md` on the `handoff` branch only.
+USER DECISIONS: 17:12 "lets go the safe way" — Alex reads the branch directly, Goofy does all GitHub writes.
+NEW: DIVISION OF LABOUR + REJECTED subsections under HOW WORKERS SYNC, with the reasons recorded so the
+  rejected options are not re-proposed.
 
 ## [Goofy] 2026-12-09 ~17:06 — handoff moved to a `handoff` branch; sync protocol added
 FILES TOUCHED: none in site/. New branch only.
