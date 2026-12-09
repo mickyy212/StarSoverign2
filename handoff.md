@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-09 ~17:14 · version `goofy-2026-12-09-1714` · parent `goofy-2026-12-09-1706`
+### 2026-12-09 ~17:19 · version `goofy-2026-12-09-1719` · parent `goofy-2026-12-09-1714`
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -199,6 +199,12 @@ was sent at the user's explicit request; the rule itself is unchanged.
 
 **WORKER LABELLING** — see top.
 
+**NAME YOURSELF IN THE USER'S STEPS (user, 12-09 17:16). NO EXCEPTIONS.**
+Whenever you give the user something to do, name which worker you are inside the instruction —
+"paste this into a chat with Goofy", "I am Alex, send it back here" — never a bare "send it to me"
+or "let me know". The user runs two Claude accounts and a bare "me" is ambiguous at the moment they
+act on it. This applies to chat replies, handoffs, notes and the INBOX alike.
+
 Short replies. Number every question and option. One question at a time. Rate Opus need (1-5) + ETA before
 any build; ask before anything over ~4 min. Show a recording whenever an animation changes. BEFORE first in
 every comparison. Review artifacts show only items still needing approval. Send the site zip + handoff
@@ -210,6 +216,7 @@ after each change. Time-dated changelog with files touched. Say when a new chat 
 
 - 17:06 — create the `handoff` branch; canonical handoff lives there.
 - 17:12 — **Alex reads, Goofy writes.** No second Claude account in Chrome, no account-switcher extension.
+- 17:16 — every worker names itself in any step written for the user.
 
 - 15:16 — Olive is OUT; native 720x400 redraw covers ysk and fleet only. Route A (full native redraw incl.
   background painters). Gating before any redraw. No DLC/Systems feature visible publicly.
@@ -281,6 +288,13 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-09 ~17:19 — self-naming rule added
+FILES TOUCHED: none in site/. `handoff.md` on the `handoff` branch only.
+USER DECISIONS: 17:16 — workers must name themselves in any instruction written for the user.
+NEW: NAME YOURSELF IN THE USER'S STEPS under STANDING RULES; a sync diagram was drawn for the user
+  in chat (not a file); `note-for-alex.md` reissued covering the branch, the division of labour and
+  the four fleet points.
 
 ## [Goofy] 2026-12-09 ~17:14 — sync division of labour settled
 FILES TOUCHED: none in site/. `handoff.md` on the `handoff` branch only.
