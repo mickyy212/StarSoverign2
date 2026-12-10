@@ -150,3 +150,7 @@ Scores are reported by the player's browser, so a determined player could fake t
 - `netlify/functions/tick.mjs`: scheduled every 5 minutes; keeps the galaxy running while everyone is offline.
 - `package.json`: lists the one dependency, `@netlify/blobs`.
 - `netlify.toml`: Netlify settings.
+
+## Build version
+- **Current build:** `alex-2026-12-09-1955` (parent `alex-2026-12-09-1650`), by **Claude:Alex**. The DLC ysk ending ("The Fleet Rides Out") and the DLC fleet battle ending now render natively at 720x400.
+- Two Claude workers edit this project: **Claude:Alex** and **Claude:Goofy**. Version ids are `<worker>-<date>-<time>`. Each handoff carries a per-file fingerprint and a changelog prefixed `[Alex]`, `[Goofy]` or `[user]`, so the two lines of work can be merged.
