@@ -1,6 +1,17 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-10 ~12:35 · version `alex-2026-12-10-1235` · parent `alex-2026-12-10-1220` · pushed by Claude:Alex (git, user OK 12-10 12:01)
+### 2026-12-10 ~12:40 · version `alex-2026-12-10-1240` · parent `alex-2026-12-10-1235` · pushed by Claude:Alex (git, user OK 12-10 12:01)
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
+
+---
+
+## RESUME HERE — NEXT ALEX CHAT (written 12-10 12:40 as the user moved to a new chat)
+1. **SYNC CHECK** (STANDING RULES), then read `CRITICAL_QUESTIONS.md` and show the user every OPEN/CONFIRM item, numbered.
+2. The plan is in **`DOCKET.md`** (this branch). Alex's next task is **3.2 Story Writer Quest**. `index.html` is Goofy's; don't touch it.
+3. Alex's 12-10 work, all pushed: art #3/#4/#5/#6/#7/#9 live on `main`; `CRITICAL_QUESTIONS.md`; SYNC CHECK rule; `art` branch
+   (ysk toolchain + `art/maingame-art-2026-12-10/`: previews, ARTK source, gates, endings audit).
+4. The user's machine still has `star-sovereign-handoff-2026-12-09-1650.zip` and `star-sovereign-site.zip`. Both are OLDER than the repo,
+   and both have already been mined. Never rebuild from them.
+5. Clone with push access: `add_repo` (access `push`), then `git clone --depth 1` and push with `-c push.negotiate=true`.
 
 ---
 
@@ -494,6 +505,12 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Alex] 2026-12-10 ~12:40 — chat closing: DOCKET.md, RESUME block, art branch extended
+FILES TOUCHED: `handoff`: NEW `DOCKET.md` (the docket workflow), `handoff.md` (RESUME HERE, header, this entry).
+  `art` branch `868545c`: `art/maingame-art-2026-12-10/` (3 approved re-do previews, ARTK source, patch/verify/phone/audit scripts,
+  endings audit JSON) + INDEX rows. Nothing else changed. `index.html` untouched (Goofy's claim).
+seen: main b3df7cf / handoff 1cc23cd / art 868545c
 
 ## [Alex] 2026-12-10 ~12:35 — user's old bundles mined; `art` branch; endings audit
 FILES TOUCHED: NEW branch `art` (`art/`); `handoff`: `CRITICAL_QUESTIONS.md`, `handoff.md`. `main`: b3df7cf (AI_TOOLKIT/CLAUDE_TASKS.md pointer, docs only).
