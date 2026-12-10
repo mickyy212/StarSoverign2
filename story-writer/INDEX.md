@@ -15,6 +15,8 @@ Netlify deploys `main` only, so nothing on this branch can reach the live site. 
    `live/index.html`, push it to this branch, and say so in the INBOX — Goofy publishes it. If a worker cannot publish, hand the user the
    file and name yourself in the instruction.
 5. **NEVER remove the user's saved writing changes** (their explicit rule). Writing is saved online in db collection `mm25`; quest progress in `W.notes.quest`.
+   A read-only snapshot is in **`saved-writing/`** (3 docs as of 12-10 12:56) — see its README. Snapshots are append-only: never overwrite one,
+   and never write one back into a db unless the user says so in that turn. The artifact's db stays the source of truth.
 6. Artifact capabilities are **db, downloads, user, sample** — keep all four on any republish.
 
 ## WHERE IT LIVES
@@ -25,6 +27,8 @@ Netlify deploys `main` only, so nothing on this branch can reach the live site. 
 
 | file | bytes | sha256-12 | what |
 |---|---|---|---|
+| `saved-writing/mm25-export-2026-12-10-1256.json` | 14908 | `c7df837d3619` | **The user's saved writing**, db collection `mm25`, 3 docs (`notes`, `turn-01`, `turn-02`), array of {id,v,at}. Read-only snapshot, 12-10 12:56 |
+| `saved-writing/README.md` | — | — | what the exports are, the never-remove rule, and the server metadata the export leaves out |
 | `live/index.html` | 3241347 | `1293ab817d78` | **THE LIVE WRITER**, artifact version `1796768413-8663`. Start here. Byte-verified against the artifact 12-10 12:46 |
 | `quest-2026-12-08/START-HERE-QUEST.md` | 5583 | `133698a1d55a` | handoff for the writer; its UPDATE section is the newest truth |
 | `quest-2026-12-08/CHANGELOG-quest-1208.md` | 4022 | `f717ced8ce36` | what Quest mode contains, in detail |
