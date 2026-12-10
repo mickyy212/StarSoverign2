@@ -1,0 +1,62 @@
+# STAR SOVEREIGN II — CRITICAL QUESTIONS (canonical, persistent)
+### Lives on the `handoff` branch. Started 2026-12-10 12:20 by Claude:Alex at the user's request ("some critical questions were definitely lost").
+
+**This file is the only place open questions for the user are stored.** Chat, handoff zips and docs are copies, never the record.
+
+## RULES (both workers, always)
+1. **Never delete a question.** When it's answered, move it to ANSWERED with the date, the user's words (short) and what happened.
+2. **File every new question here in the same turn you ask it in chat.** Give it the next free `CQ-` number. Numbers are never reused.
+3. **Read this file during every SYNC CHECK** (handoff STANDING RULES). If a question touches your task, ask the user before you build.
+4. Each question records: when it was asked, who asked, who it blocks, and any recommendation. Status is one of: **OPEN** (ask) ·
+   **HOLD** (the user said don't ask yet) · **CONFIRM** (we think it's settled, but the user never said so).
+5. When showing the user "current critical questions", show every OPEN and CONFIRM item, numbered by CQ id.
+
+---
+
+## OPEN
+
+| id | question | asked | blocks | recommendation |
+|---|---|---|---|---|
+| CQ-01 | **Lift the push hold on the empire-bug fix?** Goofy is re-applying it on top of `main` 5d88e0f. Push it, plus `README.md` (15,915 B), once its gate passes? Then you live-check a Kethari/Celest peace ending and "The Fleet Rides Out". | 12-09 22:20 (hold) | Goofy (1.1) | Yes, after the gate passes |
+| CQ-02 | **Olive Branch native 720x400: option 1** (same as fleet, ~60-75 min) **or option 2** (+ portraits/crowd/broadcast redrawn, ~2 h, mockups first)? Opus 5/5 either way. | 12-09 20:17 | Alex | Option 1 |
+| CQ-03 | **Art preview #1 Ships (one per empire):** approve, change or drop? | 12-09 22:43 | Alex | — |
+| CQ-04 | **Art preview #2 Planets (colony worlds):** approve, change or drop? | 12-09 22:43 | Alex | — |
+| CQ-05 | **Upload the earlier Alex chat's handoff zip** so Alex can publish `tools/endings-native/` to an `art` branch for Goofy? | 12-09 22:12 | Alex, Goofy | — |
+| CQ-06 | **Nightfall staged build owner: Goofy or Alex?** Decide once `index.html` is released. | 12-10 12:00 | Phase 4.4 | One owner only |
+| CQ-07 | **Approve the 3 new Void-rot colours for the Unmade?** *(LOST: never copied into the handoff; recovered from AI_TOOLKIT/CLAUDE_TASKS.md)* | 12-09 22:43 | art palette | — |
+| CQ-08 | **Do you have a desktop with Claude Code (needed for the Pivxel tool), or are sessions phone/cloud only?** *(LOST: recovered)* | 12-09 22:43 | AI_TOOLKIT T-cards | — |
+| CQ-09 | **Can you open `github.com/oms1005/pixelaid`?** It wasn't reachable on 12-09. *(LOST: recovered)* | 12-09 22:43 | AI_TOOLKIT research | — |
+| CQ-10 | **Review the current endings and confirm the ending-viewer bug list.** Nobody wrote down the "5 remaining of 6" bugs. Alex is testing every ending now and will list what's broken here for you to confirm. | 12-10 12:06 | Goofy (viewer bugs) | — |
+| CQ-11 | **`AI_TOOLKIT/` previews are served on the live site** (Netlify publishes `main`). Keep them, or move them off `main`? | 12-10 11:55 | — | Keep (repo is public anyway) |
+| CQ-12 | **After Phase 1: Phase 2 art first, or Story Writer Quest fixes first** (these help your rewrite)? | 12-10 11:55 | Alex | Story Writer first |
+| CQ-13 | **Fleet DLC result banner "Fire Over the Hegemony"**: you left it open to tweak further (serious, pixelated, smoldering). Any change wanted? | 11-2x (memory) | DLC art | — |
+| CQ-14 | **Character-question answer choices: vary by class or by backstory?** Still being decided as of 11-28. | 11-28 | Mil-Mil player-story | — |
+| CQ-15 | **"Failed Mil-Dip: the collapse"**: only the title was filed. What did you mean by it? | 11-2x | DLC ending ideas | — |
+
+## HOLD (the user said don't ask yet)
+
+| id | question | since |
+|---|---|---|
+| CQ-16 | **Art preview #10 Space background:** approve, change or drop? | 12-10 00:32 "hold off" |
+
+## CONFIRM (looks settled in a later chat, but the user never closed it)
+
+| id | question | why it might be settled |
+|---|---|---|
+| CQ-17 | **Text-heavy UI screens: one large illustration each?** Open at the end of the 12-07 "DLC work resume" chat. | DLC art rounds may have decided it. |
+| CQ-18 | **Strike-first abuse protection + breaking the dominant "calm" play pattern**: which of the numbered options (bonus caps, a ~70% odds cap, Hawks pushback after 3 calm moves, mixing rewards, Mor adapting)? Asked 12-05. | Later Mil-Mil balance work may have picked some. |
+
+---
+
+## ANSWERED (newest first; never delete)
+
+| id | question | answered | answer → result |
+|---|---|---|---|
+| A-12-10-e | Split of the docket between workers | 12-10 ~12:00 | "I like ur idea" → Goofy holds `index.html` (empire fix, `header()` emp, dead code, viewer bugs); Alex does the Story Writer fixes + DLC pictures (before/afters until release) |
+| A-12-10-d | Push the art to `main`? | 12-10 11:27 / 11:50 | Yes after checks → `4512095`, `5d88e0f` |
+| A-12-10-c | Art #3 emblems: implement the fixed version? | 12-10 11:50 | "go with what you recommend" → built, `5d88e0f` |
+| A-12-10-b | Art #4 buildings, #7 explosions | 12-10 11:21 | "good" → built, `4512095` |
+| A-12-10-a | Art #5, #6, #9 build · #8 sound | 12-10 00:32 | #5, #6, #9 implement → built. **#8 REJECTED** (reverses the 12-09 approval) |
+| A-12-10-x | Sound default / which sounds / mute button; where the #5/#6 icons go | 12-10 | Sound questions moot (#8 rejected). Icons went on the Systems screens (resources, planet panel, general's upgrades) |
+| A-12-09-a | Admin password changed from `1234`? | 12-09 16:26 | Yes |
+| A-12-09-b | ysk native redraw; fleet native option 2 | 12-09 16:43 / 19:50 | Approved, ported |

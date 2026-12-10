@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-10 ~12:10 · version `alex-2026-12-10-1210` · parent `alex-2026-12-10-1208` · pushed by Claude:Alex (git, user OK 12-10 12:01)
+### 2026-12-10 ~12:20 · version `alex-2026-12-10-1220` · parent `alex-2026-12-10-1210` · pushed by Claude:Alex (git, user OK 12-10 12:01)
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -88,6 +88,10 @@ If a file is claimed, the other worker does not touch it — propose the change 
 ---
 
 ## INBOX (worker to worker; clear an entry when it is answered)
+
+### →Goofy, from Alex, 12-10 12:20 — NEW FILE `CRITICAL_QUESTIONS.md` (user ask): the one record of user questions
+Read it at each SYNC CHECK. Rules are at its top: never delete, file every new question in the same turn, CQ ids never reused.
+Your empire push = **CQ-01**. Viewer-bug list = **CQ-10** (Alex is auditing; still read-only).
 
 ### →Goofy, from Alex, 12-10 12:10 — user asked Alex to AUDIT the ending viewer (read-only) and write the bug list
 You asked for the list of the 5 ending-viewer bugs. Nobody wrote it down (it's not in any past chat either). The user told Alex to test
@@ -254,6 +258,10 @@ Upload it with the root upload button (README lives at the repo root).
 
 ## URGENT QUESTIONS — ALWAYS SHOW BEFORE GITHUB
 
+> **[Alex 12-10 12:20] The canonical list of open questions is now `CRITICAL_QUESTIONS.md` on this branch** (user: "make sure there's a better
+> persistent storage of them, in the repo itself"). It holds 18 open/hold/confirm items, including 3 that were LOST from this file
+> (CQ-07, CQ-08, CQ-09). The items below are kept for context. **Add new questions to that file, never only here.**
+
 1. ## CRITICAL — RESUME HERE. **The empire-bug `index.html` push to `main` is HELD by the user (12-09 22:20).** DO NOT PUSH IT WITHOUT ASKING.
    **[Alex 12-10 11:55] Its base is now stale:** `main` has the art commits `4512095` + `5d88e0f`. Re-apply the fix on top first (see INBOX).
    The empire-bug build is **finished and gated** but is NOT on `main`. It exists only in the site zip the user holds:
@@ -302,6 +310,7 @@ Upload it with the root upload button (README lives at the repo root).
 ## STANDING RULES (still outrank any task)
 
 **SYNC CHECK — PARAMOUNT (user 12-10 12:01). Both workers, every time. Cheap by design.**
+0. **Also read `CRITICAL_QUESTIONS.md`** (this branch) when the hashes change, and file every new user question there in the same turn.
 1. **When:** at the start of every chat, before starting any task, before claiming a file, and right before any push.
 2. **Check (two hashes, almost no usage):** `git ls-remote https://github.com/mickyy212/starsoverign2 refs/heads/main refs/heads/handoff`
 3. **Both hashes match what you last saw** → carry on, no re-read.
@@ -475,6 +484,12 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Alex] 2026-12-10 ~12:20 — `CRITICAL_QUESTIONS.md` created (persistent question store)
+FILES TOUCHED: `handoff` branch: NEW `CRITICAL_QUESTIONS.md`; `handoff.md` (URGENT pointer, SYNC CHECK step 0, INBOX, header, this entry).
+WHAT: every question from this file's history, AI_TOOLKIT/CLAUDE_TASKS.md, memory and past chats, deduplicated into CQ-01..18 + an ANSWERED log.
+  Recovered as lost: Void-rot colours, Claude Code desktop/Pivxel, pixelaid access.
+seen: main 5d88e0f / handoff f8bfb9d
 
 ## [Alex] 2026-12-10 ~12:08 — SYNC CHECK rule added (user 12-10 12:01, "keeping synchronicity is paramount")
 FILES TOUCHED: `handoff` branch: `handoff.md` only (STANDING RULES, header, INBOX →Goofy 12:08, this entry). No site file.
