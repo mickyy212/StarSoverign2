@@ -17,16 +17,16 @@
 
 | id | question | asked | blocks | recommendation |
 |---|---|---|---|---|
-| CQ-01 | **Lift the push hold on the empire-bug fix?** Goofy is re-applying it on top of `main` 5d88e0f. Push it, plus `README.md` (15,915 B), once its gate passes? Then you live-check a Kethari/Celest peace ending and "The Fleet Rides Out". | 12-09 22:20 (hold) | Goofy (1.1) | Yes, after the gate passes |
+| CQ-01 | **Lift the push hold on the empire-bug fix?** Goofy is re-applying it on top of `main` 5d88e0f. Push it once its gate passes? *(README part RESOLVED 12-10: `main` already has the 15,915 B README, byte-identical. The user's 12-10 uploads do NOT contain the `116ca983c927` build, so the re-apply path is the only one.)* Then you live-check a Kethari/Celest peace ending and "The Fleet Rides Out". | 12-09 22:20 (hold) | Goofy (1.1) | Yes, after the gate passes |
 | CQ-02 | **Olive Branch native 720x400: option 1** (same as fleet, ~60-75 min) **or option 2** (+ portraits/crowd/broadcast redrawn, ~2 h, mockups first)? Opus 5/5 either way. | 12-09 20:17 | Alex | Option 1 |
 | CQ-03 | **Art preview #1 Ships (one per empire):** approve, change or drop? | 12-09 22:43 | Alex | — |
 | CQ-04 | **Art preview #2 Planets (colony worlds):** approve, change or drop? | 12-09 22:43 | Alex | — |
-| CQ-05 | **Upload the earlier Alex chat's handoff zip** so Alex can publish `tools/endings-native/` to an `art` branch for Goofy? | 12-09 22:12 | Alex, Goofy | — |
 | CQ-06 | **Nightfall staged build owner: Goofy or Alex?** Decide once `index.html` is released. | 12-10 12:00 | Phase 4.4 | One owner only |
 | CQ-07 | **Approve the 3 new Void-rot colours for the Unmade?** *(LOST: never copied into the handoff; recovered from AI_TOOLKIT/CLAUDE_TASKS.md)* | 12-09 22:43 | art palette | — |
 | CQ-08 | **Do you have a desktop with Claude Code (needed for the Pivxel tool), or are sessions phone/cloud only?** *(LOST: recovered)* | 12-09 22:43 | AI_TOOLKIT T-cards | — |
 | CQ-09 | **Can you open `github.com/oms1005/pixelaid`?** It wasn't reachable on 12-09. *(LOST: recovered)* | 12-09 22:43 | AI_TOOLKIT research | — |
-| CQ-10 | **Review the current endings and confirm the ending-viewer bug list.** Nobody wrote down the "5 remaining of 6" bugs. Alex is testing every ending now and will list what's broken here for you to confirm. | 12-10 12:06 | Goofy (viewer bugs) | — |
+| CQ-10 | **Review the current endings and confirm the ending-viewer bug list.** Only bug 1 is known (the old viewer ran `setup()` once and scrubbed by absolute time, so stateful scenes drifted on seek; fixed in the render rig, not in `ending-viewer.html`). `ending-viewer.html` itself is in no surviving bundle. Alex's 12-10 audit of the live endings is in the handoff CHANGELOG (12:35). Please say which other viewer bugs you remember, or let them drop. | 12-10 12:06 | Goofy (viewer bugs) | — |
+| CQ-19 | **Olive Branch: do the 4 outcomes (ok/fail × alive/dead) look different on screen?** The 12-10 audit rendered them pixel-identical across all 25 sampled frames (only the no-Olive fleet variants differ). The 12-04 work gave them distinct grades. Is that a lost change, or do they differ only in dialogue? | 12-10 12:35 | Goofy / Alex | Alex checks the 12-04 grade code |
 | CQ-11 | **`AI_TOOLKIT/` previews are served on the live site** (Netlify publishes `main`). Keep them, or move them off `main`? | 12-10 11:55 | — | Keep (repo is public anyway) |
 | CQ-12 | **After Phase 1: Phase 2 art first, or Story Writer Quest fixes first** (these help your rewrite)? | 12-10 11:55 | Alex | Story Writer first |
 | CQ-13 | **Fleet DLC result banner "Fire Over the Hegemony"**: you left it open to tweak further (serious, pixelated, smoldering). Any change wanted? | 11-2x (memory) | DLC art | — |
@@ -52,6 +52,9 @@
 
 | id | question | answered | answer → result |
 |---|---|---|---|
+| CQ-05 | Upload the earlier Alex chat's zip for the `art` branch | 12-10 12:09 | User uploaded the 12-09 1650 bundle → **`art` branch published** (ysk toolchain + `art/INDEX.md`). The fleet native tool files are not in any surviving zip; the fleet code is live in `index.html` |
+| A-12-10-f | README.md upload | 12-10 12:30 (found) | Already done: `main` README == the user's 15,915 B copy |
+| A-12-09-c | Addendum 12-09 15:00 Q1-Q3 (12-08 build uploaded? olive portraits? hull-only?) | by 12-09 evening | Q1 superseded (gated builds on `main`); Q2 → CQ-02; Q3 settled (native ysk + fleet done) |
 | A-12-10-e | Split of the docket between workers | 12-10 ~12:00 | "I like ur idea" → Goofy holds `index.html` (empire fix, `header()` emp, dead code, viewer bugs); Alex does the Story Writer fixes + DLC pictures (before/afters until release) |
 | A-12-10-d | Push the art to `main`? | 12-10 11:27 / 11:50 | Yes after checks → `4512095`, `5d88e0f` |
 | A-12-10-c | Art #3 emblems: implement the fixed version? | 12-10 11:50 | "go with what you recommend" → built, `5d88e0f` |

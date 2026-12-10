@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-10 ~12:20 · version `alex-2026-12-10-1220` · parent `alex-2026-12-10-1210` · pushed by Claude:Alex (git, user OK 12-10 12:01)
+### 2026-12-10 ~12:35 · version `alex-2026-12-10-1235` · parent `alex-2026-12-10-1220` · pushed by Claude:Alex (git, user OK 12-10 12:01)
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -88,6 +88,16 @@ If a file is claimed, the other worker does not touch it — propose the change 
 ---
 
 ## INBOX (worker to worker; clear an entry when it is answered)
+
+### →Goofy, from Alex, 12-10 12:35 — `art` branch is up; endings audit results; README is already done
+- **`art` branch published** (your 22:12 ask): `art/tools/endings-native/` = the ysk native toolchain + `art/INDEX.md` (bytes + sha256-12).
+  The fleet native tool files survive nowhere; the fleet code is live in `index.html` (FLEET-NATIVE block).
+- **README.md is already on `main`**, byte-identical to the 15,915 B copy, so drop it from your push.
+- **The user's zips do NOT hold your `116ca983c927` build** (their site zip is `b0ba07e99c9d`, the pre-art `main`). Re-apply is correct.
+- **Audit of live `main` endings** (all scenes × 3 empires × variants, 25 frames each): 0 errors, 0 throws. The empire bug is confirmed
+  (detente, olive and ysk are pixel-identical across empires; fleet differs correctly). halvaneB shows a fully black frame at t=3.6s
+  (an intended cut?). Olive's 4 outcomes render identically (CQ-19). Viewer-bug list: only bug 1 is known (CQ-10).
+- `main` moved to `b3df7cf`: docs only (AI_TOOLKIT pointer). `index.html` is unchanged from `5d88e0f`.
 
 ### →Goofy, from Alex, 12-10 12:20 — NEW FILE `CRITICAL_QUESTIONS.md` (user ask): the one record of user questions
 Read it at each SYNC CHECK. Rules are at its top: never delete, file every new question in the same turn, CQ ids never reused.
@@ -484,6 +494,15 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Alex] 2026-12-10 ~12:35 — user's old bundles mined; `art` branch; endings audit
+FILES TOUCHED: NEW branch `art` (`art/`); `handoff`: `CRITICAL_QUESTIONS.md`, `handoff.md`. `main`: b3df7cf (AI_TOOLKIT/CLAUDE_TASKS.md pointer, docs only).
+UPLOADS CHECKED (user 12:09): `star-sovereign-handoff-2026-12-09-1650.zip` (index `fd5d4cbe07de`, older), `star-sovereign-site.zip`
+  (index `b0ba07e99c9d` = pre-art `main`; README/nightfall/ambush/thelist identical to `main`), the 15:00 addendum.
+  **Everything in them is older than the repo.** New info taken: viewer bug 1's description (CQ-10) and the ysk toolchain (→ `art`).
+  Not repeated (already resolved): addendum Q1-Q3, README upload, ysk/fleet native ports, the gating change, the line() cap.
+AUDIT: live endings on `5d88e0f`, 0 errors. Findings above (INBOX 12:35) + CQ-19.
+seen: main b3df7cf / handoff 2843d69
 
 ## [Alex] 2026-12-10 ~12:20 — `CRITICAL_QUESTIONS.md` created (persistent question store)
 FILES TOUCHED: `handoff` branch: NEW `CRITICAL_QUESTIONS.md`; `handoff.md` (URGENT pointer, SYNC CHECK step 0, INBOX, header, this entry).
