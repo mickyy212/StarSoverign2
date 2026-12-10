@@ -1,16 +1,17 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-10 ~12:35 · version `alex-2026-12-10-1235` · parent `goofy-2026-12-10-1220` · pushed by Claude:Alex (git, user OK 12-10 12:32 "update repo with all new info")
+### 2026-12-10 ~12:38 · version `alex-2026-12-10-1238` · parent `alex-2026-12-10-1235` · pushed by Claude:Alex (git, user OK 12-10 12:32/12:34; CHAT CLOSED 12:34)
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
 
-## RESUME HERE — NEXT ALEX CHAT (refreshed 12-10 12:35, Alex chat `alex-2026-12-10-1235`)
+## RESUME HERE — NEXT ALEX CHAT (refreshed 12-10 12:38 at chat close, `alex-2026-12-10-1238`)
 1. **SYNC CHECK** (STANDING RULES), then read `CRITICAL_QUESTIONS.md` and show the user every OPEN/CONFIRM item, numbered.
 2. The plan is in **`DOCKET.md`** (this branch). Alex's next task is **3.2 Story Writer Quest** (user 12-10: Story Writer first).
    `index.html` is Goofy's; don't touch it.
 3. **User answered 12 questions on 12-10 12:25-12:31** (see CQ ANSWERED): empire-fix push hold LIFTED (CQ-01, Goofy pushes after gate);
    Olive native = option 1 + redraw its outdated ships (CQ-02, CQ-23); art #1 ships, #2 planets, #10 background and the Void-rot colours
-   APPROVED (build once `index.html` is released); CQ-19 audit was wrong (outcomes do differ).
+   APPROVED (build once `index.html` is released); CQ-19 audit was wrong (outcomes do differ). 12:34 "go with recommended on all":
+   CQ-23 yes (Olive ships redrawn in the Olive pass), CQ-22 yes (audio follows the ART RULE), CQ-20 = sound effects and music are separate.
 4. **New standing rule: REVIEW FORMAT** (STANDING RULES). Last review page: `https://claude.ai/artifact/PHSHoMwDbwkkLMJTwhSZEa`
    (private to the user); its files are on the `art` branch under `art/review-2026-12-10/`.
 5. The user has desktop + Chrome; ask for desktop/Chrome access when it would help (CQ-08).
@@ -408,7 +409,7 @@ update** (CRITICAL_QUESTIONS + DOCKET + handoff). Change = file a follow-up CQ w
 **ACCESS (user 12-10 12:25).** The user has both a desktop with Claude Code and Chrome. Ask for desktop or Chrome access when it
 would genuinely help; don't assume it.
 
-**ART RULE.** No art change enters the main game without the user's explicit approval **naming the item**.
+**ART RULE (also covers AUDIO, CQ-22 12-10).** No art or audio change enters the main game without the user's explicit approval **naming the item**.
 All art work is **EXPERIMENT ONLY** by default. Do not edit `site/index.html` or any `site/` file for art.
 Deliver as standalone artifacts or clips, BEFORE first, and wait. Approval can be revoked.
 
@@ -571,6 +572,15 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Alex] 2026-12-10 ~12:38 — "go with recommended on all"; CHAT CLOSE (protocol run)
+FILES TOUCHED: `handoff`: `CRITICAL_QUESTIONS.md` (CQ-20, CQ-22, CQ-23 → ANSWERED; CQ-06 note), `handoff.md` (header, RESUME HERE, ART RULE audio line, this entry).
+WHAT: user 12-10 12:34 "go with recommended on all and give me new chat prompt to resume". Applied every recommendation on file:
+  CQ-23 yes, CQ-22 yes, CQ-20 separate. CQ-06 stays open (rec is only "one owner"). CQ-10/13/15/17/18/21 have no recommendation → still open.
+RESUME AUDIT: RECOVERABLE from the repo: all answers (CRITICAL_QUESTIONS), plan (DOCKET), rules (STANDING RULES), review page source +
+  corrected Olive renderer (`art/review-2026-12-10/`). NOT in the repo: the review artifact itself is private to the user's account
+  (URL recorded, files on `art`); the `/home/claude/work/site` render copy is scratch (rebuild from `main`). Nothing else lives only in chat.
+seen: main 459f4ff / handoff 1a617b1 / art 2c277ec
 
 ## [Alex] 2026-12-10 ~12:35 — user's answers (12 CQs) + review round 1 recorded; REVIEW FORMAT rule
 FILES TOUCHED: `handoff`: `CRITICAL_QUESTIONS.md` (CQ-01/02/03/04/07/08/09/11/12/14/16/19 → ANSWERED; skips noted on CQ-06/10/13/15/17-22;

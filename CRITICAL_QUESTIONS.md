@@ -1,7 +1,7 @@
 # STAR SOVEREIGN II — CRITICAL QUESTIONS (canonical, persistent)
 ### Lives on the `handoff` branch. Started 2026-12-10 12:20 by Claude:Alex at the user's request ("some critical questions were definitely lost").
 
-### Last updated 2026-12-10 ~12:35 by **Claude: Alex** — the user's 12-10 12:25 answers + 12-10 12:31 review; new CQ-23.
+### Last updated 2026-12-10 ~12:38 by **Claude: Alex** — "go with recommended on all" (12-10 12:34) closed CQ-20, CQ-22, CQ-23.
 
 **This file is the only place open questions for the user are stored.** Chat, handoff zips and docs are copies, never the record.
 
@@ -21,8 +21,7 @@
 
 | id | question | asked | blocks | recommendation |
 |---|---|---|---|---|
-| CQ-23 | **Olive Branch ending: the ships look outdated** (user, review 12-10 12:31: "Change — outdated ships, otherwise looks fine"). Redraw them as part of the Olive native 720x400 pass (CQ-02 option 1), and use the newly approved per-empire ships (CQ-03) as the model? | 12-10 12:35 (Alex) | Alex (Olive native) | Yes: one pass, before/after shown first |
-| CQ-06 | **Nightfall staged build owner: Goofy or Alex?** Decide once `index.html` is released. *(12-10 12:25: user "no idea" — workers should propose one owner when `index.html` is released.)* | 12-10 12:00 | Phase 4.4 | One owner only |
+| CQ-06 | **Nightfall staged build owner: Goofy or Alex?** Decide once `index.html` is released. *(12-10 12:25: user "no idea"; 12:34 "recommended on all" = one owner only — workers propose who when `index.html` is released.)* | 12-10 12:00 | Phase 4.4 | One owner only |
 | CQ-10 | **Review the current endings and confirm the ending-viewer bug list.** Only bug 1 is known (the old viewer ran `setup()` once and scrubbed by absolute time, so stateful scenes drifted on seek; fixed in the render rig, not in `ending-viewer.html`). `ending-viewer.html` itself is in no surviving bundle. *(12-10 12:25: "skip for now".)* | 12-10 12:06 | Goofy (viewer bugs) | — |
 | CQ-13 | **Fleet DLC result banner "Fire Over the Hegemony"**: you left it open to tweak further (serious, pixelated, smoldering). Any change wanted? *(12-10 12:25: "skip for now".)* | 11-2x (memory) | DLC art | — |
 | CQ-15 | **"Failed Mil-Dip: the collapse"**: only the title was filed. What did you mean by it? *(12-10 12:25: "skip for now".)* | 11-2x | DLC ending ideas | — |
@@ -33,15 +32,13 @@
 |---|---|---|
 | — | (none; CQ-16 was answered in the 12-10 review) | |
 
-## CONFIRM (looks settled in a later chat, but the user never closed it) — all skipped 12-10 12:25 ("skip for now")
+## CONFIRM (looks settled in a later chat, but the user never closed it) — skipped 12-10 12:25; no recommendation existed for these, so "recommended on all" (12:34) left them open
 
 | id | question | why it might be settled |
 |---|---|---|
 | CQ-17 | **Text-heavy UI screens: one large illustration each?** Open at the end of the 12-07 "DLC work resume" chat. | DLC art rounds may have decided it. |
 | CQ-18 | **Strike-first abuse protection + breaking the dominant "calm" play pattern**: which of the numbered options (bonus caps, a ~70% odds cap, Hawks pushback after 3 calm moves, mixing rewards, Mor adapting)? Asked 12-05. | Later Mil-Mil balance work may have picked some. |
-| CQ-20 | **Does the 12-10 soundtrack work reverse the #8 "sound" rejection (A-12-10-a, 12-10 00:32)?** The user asked Goofy for background-music research and a synth melody at 11:25 on 12-10, then asked for it saved to the repo at 12:10 — after that rejection. Best reading: #8 was **sound effects**, this is **background music**, so they are separate questions. **Unconfirmed — ask before any audio touches the game.** | Goofy recommends treating them as separate. Work is parked unused in `soundtrack/` on `main`; no game file references it. |
 | CQ-21 | **Which of the seven soundtrack candidates, if any?** 1 Current · 2 Darker ambient · 3 Pulse in 7/8 · 4a Dorian · 4b Phrygian · 5a Map-calm + 5b War-tense (a pair). Asked by Goofy 12-10 11:33; the user asked for all seven as samples and had not chosen when the work was saved. | Audition page: `soundtrack/audition.html` on `main`. Claude cannot hear — the measurements confirm structure only, a human ear has to pick. |
-| CQ-22 | **Should audio be added to the art experiment-only approval rule?** Goofy offered this twice on 12-10 (11:33, 12:00); unanswered both times. Goofy has applied it to `soundtrack/` anyway as the safe default. | Recommend yes, so it is explicit rather than assumed. |
 
 ---
 
@@ -49,6 +46,9 @@
 
 | id | question | answered | answer → result |
 |---|---|---|---|
+| CQ-23 | Olive Branch outdated ships: redraw in the Olive native pass, modelled on the approved per-empire ships? | 12-10 12:34 | "Go with recommended on all" → **Yes**: one pass with Olive native option 1 (DOCKET 2.4), before/after first |
+| CQ-22 | Add audio to the experiment-only approval rule? | 12-10 12:34 | "Go with recommended on all" → **Yes**: audio follows the ART RULE (nothing enters the game without approval naming the item) |
+| CQ-20 | Does the soundtrack work reverse the #8 "sound" rejection? | 12-10 12:34 | "Go with recommended on all" → **Treated as separate**: #8 = sound effects (stays rejected); background music is a separate, still-experimental question (CQ-21 pick pending) |
 | CQ-19 | Olive Branch: do the 4 outcomes look different? | 12-10 12:31 (review) | **They DO differ** (shared until the last ~28%: lit Hall of Songs / dimmer hall / red-tinted dark hall / dark hall with "Kessar Summit" banner + ENLIST). The 12-10 12:35 audit was WRONG: it called `AN.player` without `shots:oliveShots()` / `tones` / `pts`, so every frame was the static base. User: **"Change — outdated ships, otherwise looks fine"** → CQ-23. Corrected render script: `art/review-2026-12-10/olive_render.py` |
 | CQ-16 | Art preview #10 space background | 12-10 12:31 (review) | **Approve** (lifts the 12-10 00:32 hold). Build queued for Alex; `index.html` is Goofy's until released |
 | CQ-07 | 3 new Void-rot colours for the Unmade (`#140a1e` `#3a1a52` `#7a3aa8`, with existing `#c58bff`) | 12-10 12:31 (review) | **Approve** → palette ramp is final (ASSET_ROADMAP §0, T01) |
