@@ -643,6 +643,8 @@ details.fleetl summary{cursor:pointer}details.fleetl>div{color:#b9c1de;margin-to
 #app .dl2 .upk span.uq.d:before{content:'▼ ';color:#e38f80;font-size:.8em}
 /*UPKEEP SMALL (12-08) END*/
 /* ---- MAIN-GAME ART KIT (alex-2026-12-10) ---- */
+/* #3 faction emblems */
+.empemb{float:right;width:34px;height:34px;margin:4px 0 2px 8px;image-rendering:pixelated}
 /* #5 resource icons: 7x7 pixel icons at whole-number scales */
 .pdot.rico{width:14px;height:14px;background:transparent center/100% 100% no-repeat;image-rendering:pixelated;box-shadow:none}
 .pdot.rico.big{width:21px;height:21px}
@@ -2051,6 +2053,14 @@ const ARTK=(()=>{const K={},cache={};
  // one shared set of frames in the page, so each explosion is 10 small <use> tags, not 10 copies of the pictures
  K.ensureDefs=()=>{if(document.getElementById('artkboom'))return;const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('id','artkboom');s.setAttribute('width','0');s.setAttribute('height','0');s.setAttribute('aria-hidden','true');s.style.position='absolute';
   let d='<defs>';for(let f=0;f<10;f++)d+=`<image id="artkb${f}" href="${K.boomF(f)}" width="80" height="80" style="image-rendering:pixelated" preserveAspectRatio="none"/>`;s.innerHTML=d+'</defs>';(document.body||document.documentElement).appendChild(s)};
+
+ // #3 faction emblems on the empire screen (16x16 + 1px shadow, shown at 2x)
+ const EMB={
+ vorrani:{col:'#ff9a3c',sh:'#3a0e10',g:["................","..#..........#..",".##..........##.",".#....####....#.","##...######...##","#...########...#","#..####..####..#","#..###.##.###..#","##.###.##.###.##",".#.####..####.#.",".##.########.##.","..#..######..#..","......####......",".....#....#.....","....##....##....","................"]},
+ celest:{col:'#c9b6ff',sh:'#2a2448',hi:'#ffd166',g:["................","..#....##....#..","..##..####..##..","..############..","...##########...","................",".......##.......","......####......","..############..","....########....",".....######.....","....###..###....","...##......##...","..#..........#..","................","................"]},
+ kethari:{col:'#8fd3ff',sh:'#2f5a96',g:["................",".....######.....","...##......##...","..#..######..#..",".#..##....##..#.",".#.##..##..##.#.","#..#..####..#..#","#..#..####..#..#",".#.##..##..##.#.",".#..##....##..#.","..#..######..#..","...##......##...",".....######.....","................","................","................"]}};
+ K.emblem=k=>EMB[k]?memo('e'+k,()=>{const[c,g]=C(17,17),e=EMB[k];e.g.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='#')P(g,x+1,y+1,e.sh)}));e.g.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='#')P(g,x,y,(e.hi&&y<5)?e.hi:e.col)}));return c.toDataURL()}):null;
+ K.emb=name=>{const u=K.emblem(String(name).split(' ')[0].toLowerCase());return u?`<img class="empemb" src="${u}" alt="">`:''};
  return K})();
 // #7: same signature and timing as before (starts at 'at', 0.9 s, rep = loop); col is no longer used (fire ramp).
 function boom(x,y,at,col,rep){ARTK.ensureDefs();let o='';const r=rep?'repeatCount="indefinite"':'fill="freeze"';
@@ -2862,7 +2872,7 @@ function start(){TUT=null;
 }
 // Play: choose your empire (win stats and Timed live here; Reset win stats is on the Admin screen).
 function showEmpires(){TUT=null;
- app.innerHTML=`<div class="card"><h2>Choose your empire</h2>${EMPIRES.map((e,i)=>`<button onclick="pickEmp(${i})"><b>${e.name}</b> <span class="diff d-${e.diff}">${e.diff}</span><small>${e.desc}<br><span class="warn">${e.perk}</span>${recLine(e.diff)?'<br>'+recLine(e.diff):''}</small>${credLine(e.diff)}</button>`).join('')}<div class="recbtns"><button class="rs ${timedOn()?'on':''}" aria-pressed="${timedOn()}" title="30 seconds per choice (20 for the last decision); when time runs out, a choice is made at random" onclick="timedToggle()">Timed ${timedOn()?'on':'off'}</button></div></div><button style="text-align:center" onclick="start()">Back</button>`;window.scrollTo(0,0);
+ app.innerHTML=`<div class="card"><h2>Choose your empire</h2>${EMPIRES.map((e,i)=>`<button onclick="pickEmp(${i})"><b>${e.name}</b> <span class="diff d-${e.diff}">${e.diff}</span>${ARTK.emb(e.name)}<small>${e.desc}<br><span class="warn">${e.perk}</span>${recLine(e.diff)?'<br>'+recLine(e.diff):''}</small>${credLine(e.diff)}</button>`).join('')}<div class="recbtns"><button class="rs ${timedOn()?'on':''}" aria-pressed="${timedOn()}" title="30 seconds per choice (20 for the last decision); when time runs out, a choice is made at random" onclick="timedToggle()">Timed ${timedOn()?'on':'off'}</button></div></div><button style="text-align:center" onclick="start()">Back</button>`;window.scrollTo(0,0);
 }
 function pickEmp(i){
  emp=EMPIRES[i];
