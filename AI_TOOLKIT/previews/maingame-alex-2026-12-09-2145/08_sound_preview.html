@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Sovereign II · Sound preview</title>
+<style>
+body{margin:0;background:#10162b;color:#e8ecff;font-family:ui-monospace,Menlo,Consolas,monospace;padding:16px}
+h1{color:#ffd166;font-size:20px;margin:0 0 4px}p{color:#8f98b8;font-size:13px;margin:0 0 14px;line-height:1.5}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button{font:inherit;font-size:15px;color:#e8ecff;background:#1b2547;border:0;padding:14px 10px;text-align:left;cursor:pointer;
+box-shadow:inset 0 3px 0 #3c4f86,inset 3px 0 0 #2c3a68,inset 0 -3px 0 #0a1020,inset -3px 0 0 #0d1428}
+button:active{transform:translateY(2px)}button small{display:block;color:#8f98b8;font-size:11px;margin-top:3px}
+.b{margin-top:14px;font-size:12px;color:#8f98b8}
+</style></head><body>
+<h1>8 · Sound preview</h1>
+<p>Before: the game has no sound. After: tiny code-made sounds (no sound files, no downloads). Tap to play. Turn your volume down first.</p>
+<div class="g" id="g"></div>
+<div class="b">Proposal: off by default, with a mute button in the game.</div>
+<script>
+let A;const ac=()=>A||(A=new (window.AudioContext||window.webkitAudioContext)());
+function tone(o){const a=ac(),t=a.currentTime+(o.at||0),osc=a.createOscillator(),g=a.createGain();osc.type=o.type||'square';
+ osc.frequency.setValueAtTime(o.f,t);if(o.f2)osc.frequency.exponentialRampToValueAtTime(o.f2,t+o.d);
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(o.v||0.12,t+(o.atk||0.005));g.gain.exponentialRampToValueAtTime(0.0001,t+o.d);
+ osc.connect(g).connect(a.destination);osc.start(t);osc.stop(t+o.d+0.05)}
+function noise(o){const a=ac(),t=a.currentTime+(o.at||0),n=Math.floor(a.sampleRate*o.d),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,o.k||2);const s=a.createBufferSource();s.buffer=buf;
+ const f=a.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(o.fc||2000,t);if(o.fc2)f.frequency.exponentialRampToValueAtTime(o.fc2,t+o.d);
+ const g=a.createGain();g.gain.value=o.v||0.3;s.connect(f).connect(g).connect(a.destination);s.start(t)}
+const S=[
+ ['Tap','buttons',()=>tone({f:880,d:.05,v:.08})],
+ ['Confirm','choice made',()=>{tone({f:660,d:.08});tone({f:990,d:.12,at:.07})}],
+ ['Cancel','back',()=>{tone({f:520,d:.08});tone({f:390,d:.12,at:.07})}],
+ ['Turn end','next turn',()=>{[392,523,659].forEach((f,i)=>tone({f,d:.18,at:i*.09,type:'triangle',v:.14}))}],
+ ['Stat up','gain',()=>tone({f:440,f2:880,d:.18,type:'triangle',v:.14})],
+ ['Stat down','loss',()=>tone({f:440,f2:180,d:.25,type:'sawtooth',v:.08})],
+ ['Guns','ship vs ship',()=>{for(let i=0;i<4;i++){tone({f:1200,f2:300,d:.07,at:i*.08,v:.07});noise({d:.05,at:i*.08,fc:4000,v:.12})}}],
+ ['Lance','ship to ground',()=>{tone({f:110,f2:880,d:.6,type:'sawtooth',v:.06,atk:.3});tone({f:70,d:.7,at:.6,type:'square',v:.12});noise({d:.8,at:.6,fc:3000,fc2:200,v:.35})}],
+ ['Explosion S','corvette',()=>noise({d:.35,fc:2500,fc2:300,v:.35})],
+ ['Explosion L','capital ship',()=>{noise({d:1.2,fc:1500,fc2:80,v:.5,k:1.5});tone({f:60,f2:30,d:1,type:'sine',v:.3})}],
+ ['Achievement','unlock',()=>{[523,659,784,1047].forEach((f,i)=>tone({f,d:.25,at:i*.08,type:'triangle',v:.12}))}],
+ ['The Unmade','dread drone',()=>{tone({f:55,d:2,type:'sawtooth',v:.07,atk:.6});tone({f:58.3,d:2,type:'sawtooth',v:.07,atk:.6});tone({f:220,f2:207,d:2,type:'sine',v:.03,atk:1})}]
+];
+const g=document.getElementById('g');S.forEach(([n,s,fn])=>{const b=document.createElement('button');b.innerHTML=n+'<small>'+s+'</small>';b.onclick=()=>{ac().resume();fn()};g.appendChild(b)});
+</script></body></html>
