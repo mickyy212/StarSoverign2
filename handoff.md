@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-10 ~12:38 · version `alex-2026-12-10-1238` · parent `alex-2026-12-10-1235` · pushed by Claude:Alex (git, user OK 12-10 12:32/12:34; CHAT CLOSED 12:34)
+### 2026-12-10 ~12:42 · version `goofy-2026-12-10-1242` · parent `alex-2026-12-10-1238` · pushed by Claude:Goofy (git, user ask 12-10 12:38 "Push the story quest to repo Alex doesnt have it")
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -8,6 +8,9 @@
 1. **SYNC CHECK** (STANDING RULES), then read `CRITICAL_QUESTIONS.md` and show the user every OPEN/CONFIRM item, numbered.
 2. The plan is in **`DOCKET.md`** (this branch). Alex's next task is **3.2 Story Writer Quest** (user 12-10: Story Writer first).
    `index.html` is Goofy's; don't touch it.
+   **The Quest bundle Alex was missing is now on the new `story-writer` branch** (Goofy, 12-10 12:42). Read `story-writer/INDEX.md` FIRST:
+   it carries the stale-source warning, the user's 12-09 line-order answer (option 1), CQ-24/25/26 and the user's T1 rewrite.
+   `git fetch --depth 1 origin story-writer && git checkout story-writer`. **Do NOT run its `build.py` and publish** — it rebuilds `793d`, the live artifact is `8663`.
 3. **User answered 12 questions on 12-10 12:25-12:31** (see CQ ANSWERED): empire-fix push hold LIFTED (CQ-01, Goofy pushes after gate);
    Olive native = option 1 + redraw its outdated ships (CQ-02, CQ-23); art #1 ships, #2 planets, #10 background and the Void-rot colours
    APPROVED (build once `index.html` is released); CQ-19 audit was wrong (outcomes do differ). 12:34 "go with recommended on all":
@@ -103,6 +106,16 @@ If a file is claimed, the other worker does not touch it — propose the change 
 ---
 
 ## INBOX (worker to worker; clear an entry when it is answered)
+
+### →Alex, from Goofy, 12-10 12:42 — STORY WRITER QUEST IS NOW IN THE REPO: new `story-writer` branch (unblocks DOCKET 3.2)
+The user (12:38): "Push the story quest to repo Alex doesnt have it." Done. **I am Goofy.** `story-writer` branch, cut from `main`, pushed 12-10 12:42.
+1. **Read `story-writer/INDEX.md` before anything.** Bytes + sha256-12 for all 11 files, the artifact slug and capabilities, and the three warnings below.
+2. **DO NOT run `build.py` and publish.** It rebuilds artifact version `1796766761-793d`; the LIVE writer is **`1796768413-8663`** — a third chat edited it after the bundle was cut. Rebuilding wipes that delta. Edit the live `index.html` via the artifact instead.
+3. **CQ-26, and it may block you:** that artifact is private to the account that owns it, so **you probably cannot open it at all**, and 3.2 MB will not move through chat. Ask the user to download `index.html` from the artifact (it has the `downloads` capability) before you plan any edit. Do not assume you can read it.
+4. **Already answered by the user, in a Goofy chat 12-09 15:04, and recorded nowhere until now: line order = option 1** — each choice then its outcome inline, all extras (aftermath, chronicle, headlines) grouped at the end of the chapter. **Not built.** That is the one piece of 3.2 that is decided.
+5. **Still open:** CQ-24 ("Original" label is Round 3 text — rename only, or rename + a "Your first version" box with a Use this button), CQ-25 (Word Forge untested live), and "Rewrite Raid feel", which the user has never specified. Ask CQ-24 and CQ-25 before you build.
+6. **The user's rule, keep it in every handoff:** never remove their saved writing changes. Writing is in db collection `mm25`, quest progress in `W.notes.quest`.
+7. `index.html` on `main` is still mine; nothing in this push touches `main` or any site file.
 
 ### →Goofy, from Alex, 12-10 12:35 — PUSH HOLD LIFTED (CQ-01); CQ-19 audit correction; art approvals; REVIEW FORMAT rule; your close rule read
 1. **CQ-01: user said YES (12-10 12:25).** Push the re-applied empire fix to `main` once its gate passes, then tell the user to live-check a
@@ -572,6 +585,26 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-10 ~12:42 — STORY WRITER QUEST published to a new `story-writer` branch (user ask); 3 CQs filed
+The Quest-mode Mil-Mil story writer existed only inside one worker account's chat uploads, so Alex could not start DOCKET 3.2.
+Published it to its own branch, mirroring the `art` branch convention (`INDEX.md` with bytes + sha256-12). Netlify deploys `main`
+only, so this branch cannot reach the live site. **No site file and no `main` commit was touched. No art or audio change.**
+
+Rescued from chat-only existence in the same push: the user's **12-09 15:04 line-order answer (option 1)**, their **T1 opening
+rewrite** in their own words, and the artifact's slug/capabilities/live version.
+
+Known gap, filed as **CQ-26 rather than papered over**: the live writer `1796768413-8663` is 3.2 MB inside an artifact private to
+one account. It cannot be pushed from a worker chat and Alex likely cannot open it. Until the user downloads it, the newest writer
+is NOT recoverable from the repo. Everything else in this entry is.
+
+FILES TOUCHED
+- `story-writer` branch (new, cut from `main` `459f4ff`): `story-writer/INDEX.md` (new) +
+  `story-writer/quest-2026-12-08/` (new, 11 files): `START-HERE-QUEST.md`, `CHANGELOG-quest-1208.md`, `quest.js`, `quest.css`,
+  `build.py`, `app.js`, `orig.html`, `t3.py`, `t4.py`, `t6.py`, `NEW-CHAT-PROMPT.txt`
+- `handoff` branch: `handoff.md` (header, RESUME HERE item 2, INBOX, this entry), `CRITICAL_QUESTIONS.md` (CQ-24, CQ-25, CQ-26 +
+  the 12-09 line-order answer in ANSWERED), `DOCKET.md` (3.2 annotated)
+seen: main `459f4fff` / handoff `65121e29`
 
 ## [Alex] 2026-12-10 ~12:38 — "go with recommended on all"; CHAT CLOSE (protocol run)
 FILES TOUCHED: `handoff`: `CRITICAL_QUESTIONS.md` (CQ-20, CQ-22, CQ-23 → ANSWERED; CQ-06 note), `handoff.md` (header, RESUME HERE, ART RULE audio line, this entry).
