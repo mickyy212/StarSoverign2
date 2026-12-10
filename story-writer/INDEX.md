@@ -4,11 +4,18 @@
 Netlify deploys `main` only, so nothing on this branch can reach the live site. Same purpose as the `art` branch: make one worker's bundle readable by the other.
 
 ## READ THIS BEFORE YOU BUILD
-1. **The LIVE writer is artifact version `1796768413-8663`.** The sources here rebuild to `1796766761-793d`, which is ONE DELTA OLDER — a third chat edited the artifact after this bundle was made. **Do NOT run `build.py` and publish: it would wipe that newer work.**
-2. Edit the live `index.html` instead (artifact `read_file`/`publish_files`), and treat `orig.html`/`app.js`/`quest.js` here as reference only.
-3. **GAP (see CQ-26):** the artifact is private to the account that owns it, so **Alex probably cannot open it**, and its 3.2 MB `index.html` is too large for a worker to move into the repo through chat. Until the user downloads it, the newest writer exists ONLY in the artifact.
-4. **NEVER remove the user's saved writing changes** (their explicit rule). Writing is saved online in db collection `mm25`; quest progress in `W.notes.quest`.
-5. Artifact capabilities are **db, downloads, user, sample** — keep all four on any republish.
+1. **`live/index.html` IS the live writer** — artifact version `1796768413-8663`, pushed 12-10 12:46 by Goofy, verified byte-for-byte
+   (3,241,347 B, sha256 `1293ab817d78`, identical to the artifact's own hash). **Start from this file. It is the only authoritative copy
+   outside the artifact.** No user step is needed and no account access is needed: `git checkout story-writer` and it is there. (CQ-26 CLOSED.)
+2. **Do NOT run `build.py` and publish.** It rebuilds `1796766761-793d`, which is ONE DELTA OLDER than `live/index.html` — a third chat
+   edited the artifact after the `quest-2026-12-08/` sources were cut. Publishing a rebuild would wipe that newer work.
+3. Treat everything in `quest-2026-12-08/` as **reference only**: useful for reading `quest.js` in isolation, for the tests, and for
+   diffing, never as a publish source.
+4. **Publishing back to the artifact still needs the account that owns it** (artifacts are per-account). If you are Alex: do the work on
+   `live/index.html`, push it to this branch, and say so in the INBOX — Goofy publishes it. If a worker cannot publish, hand the user the
+   file and name yourself in the instruction.
+5. **NEVER remove the user's saved writing changes** (their explicit rule). Writing is saved online in db collection `mm25`; quest progress in `W.notes.quest`.
+6. Artifact capabilities are **db, downloads, user, sample** — keep all four on any republish.
 
 ## WHERE IT LIVES
 - Artifact: https://claude.ai/artifact/EodeQqiDu6iRuPHkYVZkgB
@@ -18,6 +25,7 @@ Netlify deploys `main` only, so nothing on this branch can reach the live site. 
 
 | file | bytes | sha256-12 | what |
 |---|---|---|---|
+| `live/index.html` | 3241347 | `1293ab817d78` | **THE LIVE WRITER**, artifact version `1796768413-8663`. Start here. Byte-verified against the artifact 12-10 12:46 |
 | `quest-2026-12-08/START-HERE-QUEST.md` | 5583 | `133698a1d55a` | handoff for the writer; its UPDATE section is the newest truth |
 | `quest-2026-12-08/CHANGELOG-quest-1208.md` | 4022 | `f717ced8ce36` | what Quest mode contains, in detail |
 | `quest-2026-12-08/quest.js` | 65836 | `6133bc7a9477` | ALL of Quest mode (campaign, hub, 3-step lines, sessions, Word Forge) |
@@ -35,10 +43,11 @@ Netlify deploys `main` only, so nothing on this branch can reach the live site. 
 **ANSWERED by the user 2026-12-09 15:04, in a Goofy chat — recorded nowhere else until now:**
 - **Line order in Quest = option 1.** Each choice, then its outcome, inline; all extras (aftermath, chronicle, headlines) grouped at the END of the chapter. *Not yet built.*
 
-**STILL OPEN (filed as CQ-24, CQ-25, CQ-26 in `CRITICAL_QUESTIONS.md` on the `handoff` branch):**
+**CQ-26 is CLOSED** (12-10 12:46): `live/index.html` is in this branch, so the live writer is reachable from the repo with no user step.
+
+**STILL OPEN (filed as CQ-24, CQ-25 in `CRITICAL_QUESTIONS.md` on the `handoff` branch):**
 - **CQ-24** The "Original" label shows ROUND 3 text, not the user's earlier DLC text — this confused them (e.g. the T1 headline). Options offered: (1) rename to "Round 3" + add a "Your first version" box pulled from `DLC_EVENTS`/`DLC_NEWS`/`DLC_NEWS2` in the embedded game, with a **Use this** button (Opus 3/5, ~20 min); (2) rename the label only (Opus 1/5, ~2 min). Asked twice, never answered.
 - **CQ-25** The Claude-powered Word Forge tools (Find a word / Suggest / Deep check) are **untested on the published page**. Needs the user to try them live.
-- **CQ-26** How should Alex get the live writer (`1796768413-8663`), given the artifact is private to one account and 3.2 MB is too big to carry through chat?
 - **Rewrite Raid feel** — listed in DOCKET 3.2, never specified by the user.
 
 ## THE USER'S T1 OPENING REWRITE (their own words, "Vorhani" fixed)
