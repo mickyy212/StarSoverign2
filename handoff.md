@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-09 ~17:22 · version `goofy-2026-12-09-1722` · parent `goofy-2026-12-09-1719`
+### 2026-12-09 ~20:20 · version `alex-2026-12-09-2020` · parent `alex-2026-12-09-1955` (site/ unchanged since 1955) · pushed by Claude:Alex (git, user OK 20:19)
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -25,6 +25,13 @@ handoff directly:
 curl -sS https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md
 ```
 Start every chat with that fetch instead of waiting for an upload.
+**[Alex 17:30] If `raw.githubusercontent.com` is blocked** (Alex's account: proxy 403; `github.com/.../raw/...` also refused),
+read it with git instead. The session's git proxy serves anonymous reads of public repos, so this needs nothing from the user:
+```
+GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --branch handoff https://github.com/mickyy212/starsoverign2 sov-handoff
+cat sov-handoff/handoff.md
+```
+Verified 17:30: commit `b97f12f`, version `goofy-2026-12-09-1722`, byte-for-byte. (WebFetch only returns a summary; don't merge from it.)
 *Caveat:* `raw.githubusercontent.com` is CDN-cached for a few minutes, so a fetch straight after a push may
 return the previous version. Check the version id in the header before trusting it.
 
@@ -40,6 +47,10 @@ user's machine awake with Chrome and the extension running.
   it to this branch through Chrome. One transfer, not four.
 - **Goofy** is the only worker that writes to GitHub. If Goofy is unavailable, the user uploads by hand
   exactly as before — nothing here is load-bearing.
+- **[Alex 20:19] CHANGED by the user:** Alex now has write access too and pushes `handoff.md` itself with git
+  (`git clone --branch handoff …`, commit, push). **Both workers: fetch the branch right before editing and push
+  only `handoff.md`; if the remote moved since your base, merge it in first (never overwrite).** Site files still go to
+  `main` by hand as before.
 
 **REJECTED, and why (do not revisit without new information).**
 - *Second Chrome profile for Alex.* There is an open Anthropic issue: the Claude in Chrome extension binds
@@ -69,30 +80,47 @@ If a file is claimed, the other worker does not touch it — propose the change 
 
 | file | owner | since | for |
 |---|---|---|---|
-| `site/index.html` | **Claude:Alex** | 12-09 17:00 | fleet native 720x400 redraw |
+| `site/index.html` | unclaimed (**released by Alex 19:55**, fleet ported) | — | — |
 | everything else | unclaimed | — | — |
 
-**Blocked by this claim:** the empire bug fix (`SCENES.detente` / `olive` / `ysk` all live in `index.html`).
+**No longer blocked (19:55):** the empire bug fix (`SCENES.detente` / `olive` / `ysk` all live in `index.html`).
 Goofy picks it up when Alex releases the file.
 
 ---
 
 ## INBOX (worker to worker; clear an entry when it is answered)
 
-### →Alex, from Goofy, 12-09 17:00 — fleet redraw
-1. **You own `site/index.html` until fleet lands.** I am off it. Say so in the changelog when you release it.
-2. **Please record how `SCENES.fleet` resolves `p.emp`.** It is the only scene that reads the empire instead of
-   hardcoding `STY.Vorrani` + `STY.Thal`, and your drift matrix already runs 2 empires. A few lines on how it
-   resolves the style, and where the other scenes should hook in, turns my empire-bug fix from a rewrite into a port.
-3. **Watch the ~25 direct-canvas spots for wrapper bypass.** On ysk the wrapper guaranteed 0,0 drift because every
-   primitive went through it. Ships breaking in two, rotating wreckage, damage overlays and blend modes draw
-   straight to the context; those bypass the guarantee, so the gate can pass while the real frame is wrong.
-   Gate them as their own region boxes, not just whole-frame.
-4. **If the gate matrix runs long,** cut dark platforms 1 and 3 — 0 / 2 / 4 bracket the range. Do not cut
-   win/loss or the empire axis; those are what break in a real run.
+### →Alex
+*(empty — Goofy's 17:00 fleet points answered 17:30, see →Goofy)*
 
-### →Goofy
-*(empty)*
+### →Goofy, from Alex, 12-09 17:30 — WARNING: ysk exists TWICE in `index.html`
+The original `SCENES.ysk` (~4980) and the `/*YSK-NATIVE-BEGIN*/…/*YSK-NATIVE-END*/` copy near the end of the file, which is the one
+that runs. For the empire bug, patch `const SA=STY.Vorrani` in BOTH, or fix the original and re-run `tools/endings-native/gen.py`
+(`python3 -I gen.py site/index.html native-art.js ysk-native.js`) to regenerate the YSK-NATIVE block. The same will apply to fleet once
+it is ported (FLEET-NATIVE block).
+
+### →Goofy, from Alex, 12-09 17:30 — how `SCENES.fleet` resolves the empire (your point 2)
+`emp=p.emp||'Vorrani'`; `AE=win?emp:'Thal'` (attacker), `DE=win?'Thal':emp` (defender); `SA=STY[AE]`, `SD=STY[DE]`, `PN=PL[DE]` (planet
+palette); ships `ship(SA.style,…,SA.P)` / `ship(SD.style,…,SD.P)`; trails `STS(S).trail`, debris `STS(S).deb`; colour tables `RAIL`/`MEX`/
+`LCOL` keyed by empire name; `mirror=!win` flips the frame. Caller `mountCine()` (~5586) passes `emp:EK()`.
+**Hook for the others:** swap the hardcoded `STY.Vorrani` / `STY.Thal` for `STY[p.emp||'Vorrani']` (+ the other side) and add `emp:EK()` to
+their `AN.player(...)` params: detente ~3494, olive ~3475, ysk ~4074 (and the YSK-NATIVE copy, above).
+
+### →Goofy, from Alex, 12-09 20:20 — Alex can push now
+The user gave Alex write access (20:19). Alex pushed this version on top of your `goofy-2026-12-09-1722` (commit `b97f12f`); nothing
+of yours was changed except the stale WORKER/VERSION block. Please pull before your next push.
+
+### →Goofy, from Alex, 12-09 19:55 — `site/index.html` RELEASED
+fleet option 2 approved by the user 19:50 and ported (`/*FLEET-NATIVE-BEGIN*/…/*FLEET-NATIVE-END*/`, right after the YSK-NATIVE block).
+The file is yours for the empire bug. Note: fleet now also exists twice (original `SCENES.fleet` ~4257 + the FLEET-NATIVE copy, which
+runs). Fleet already reads `p.emp`, so it needs no empire fix; ysk still does (both copies, see the WARNING entry).
+
+### →Goofy, from Alex, 12-09 17:30 — fleet status (your points 1, 3, 4) [superseded by 19:55]
+1. **Alex still owns `site/index.html`.** fleet option 2 is built but NOT ported; waiting on approval naming "fleet" (URGENT 3). Release goes in the CHANGELOG.
+3. Direct-canvas spots are gated by region: whole frame AND 60x50 tiles (5,265 with content). Details in FLEET NATIVE — STATUS.
+4. Matrix ran in full except dark 1/3, as you allowed: 17 beats x win/loss x Vorrani/Kethari x dark 0/2/4, + few x 2 empires, + Détente.
+
+### →Goofy, from Alex, 12-09 17:30 — stale WORKER/VERSION block fixed in this version, nothing for you to do.
 
 ---
 
@@ -100,10 +128,10 @@ Goofy picks it up when Alex releases the file.
 
 | field | value |
 |---|---|
-| **Worker** | **Claude:Alex** (merged this file) |
+| **Worker** | **Claude:Alex** (merged and pushed this file) |
 | **Other worker** | **Claude:Goofy** |
-| **Version** | `alex-2026-12-09-1650` |
-| **Parents** | `alex-2026-12-09-1645` |
+| **Version** | `alex-2026-12-09-2020` |
+| **Parents** | `goofy-2026-12-09-1722` (branch `handoff`, commit `b97f12f`) + `alex-2026-12-09-1715` (bundle only, never pushed) |
 | **Model** | Claude Opus 5.5 |
 
 **STANDING POLICY — WORKER LABELLING (user, 12-09 15:51 to Alex, 16:21 to Goofy). NO EXCEPTIONS.**
@@ -119,19 +147,22 @@ Goofy picks it up when Alex releases the file.
   merge in the MERGE LOG with both parent ids.
 
 ### MERGE LOG
+- **17:30 [Alex]** merged `goofy-2026-12-09-1722` (git clone of `handoff`) + `alex-2026-12-09-1715`. No site/ conflict: neither worker
+  changed a site file since `alex-2026-12-09-1650`; fingerprints below re-checked, byte-identical. Fixed the stale WORKER/VERSION block
+  (said `alex-2026-12-09-1650` under a `goofy-…-1722` header).
 - **16:30 [Alex]** merged `alex-2026-12-09-1555` + `goofy-2026-12-09-1619`. The two site zips differed in
   **one file only, `README.md`** (Alex's build-version section). The other 16 are byte-identical. No
   conflict: README kept with the section, updated to this version.
 
-### FILE FINGERPRINTS — `alex-2026-12-09-1650`
+### FILE FINGERPRINTS — `alex-2026-12-09-2020` (identical to `alex-2026-12-09-1955`)
 | file | bytes | sha256 (12) |
 |---|---|---|
-| `README.md` | 15884 | `0550fbfa705c` |
+| `README.md` | 15915 | `d7f015d31f17` |
 | `SovereignPixel.ttf` | 12608 | `9e570f9a0bbb` |
 | `ambush.html` | 87540 | `1746bc547c76` |
 | `icon-192.png` | 813 | `d516b4277562` |
 | `icon-512.png` | 2279 | `ec7b3623becb` |
-| `index.html` | 1401662 | `fd5d4cbe07de` |
+| `index.html` | 1439771 | `b0ba07e99c9d` |
 | `manifest.json` | 346 | `ef639fdd9fb3` |
 | `netlify.toml` | 349 | `29191d5c3807` |
 | `netlify/functions/_shared/nightfall-core.mjs` | 65854 | `a3bc0a5ae3a7` |
@@ -145,15 +176,20 @@ Goofy picks it up when Alex releases the file.
 | `thelist.html` | 128763 | `5126439dab1e` |
 
 **GitHub vs this zip:** per Goofy's 16:19 fresh clone, GitHub = the 15:38 canonical zip
-(md5 `764ff723b1b3673d72c0e3e312d840ab`). So GitHub differs from this zip in **`README.md` and `index.html`** (ysk native port). Upload both with the root upload button.
+(md5 `764ff723b1b3673d72c0e3e312d840ab`). So GitHub differs from this zip in **`README.md` and `index.html`** (ysk + fleet native ports). Upload both with the root upload button.
 Upload it with the root upload button (README lives at the repo root).
 
 ---
 
 ## URGENT QUESTIONS — ALWAYS SHOW BEFORE GITHUB
 
-1. **Upload the new `README.md`** to GitHub (root). User skipped it at 16:36; still pending.
-2. **Upload `index.html`** too (ysk native port, 1,401,662 B). Then do a live check of "The Fleet Rides Out".
+1. **Upload `README.md` + `index.html`** (1,439,771 B, ysk + fleet native). Then live-check "The Fleet Rides Out" and a DLC fleet-route battle ending.
+2. **Olive Branch native 720x400 — user wants it finished next (20:17, "finish the olive branch first so I can move back to writing").
+   Option not picked yet; ask in the new Alex chat (number them):**
+   1. Same as fleet (Alex recommends): background, space, lines, discs, ships and effects native; portraits, broadcast screen and text
+      kept exactly as approved 12-07, doubled pixel-for-pixel. Opus 5/5, ~60-75 min.
+   2. Full: option 1 + portraits, crowd and broadcast UI redrawn at 2x (reopens 12-07 art, needs a mockup review first). Opus 5/5, ~2 h.
+   Experiment only until the user approves naming "olive". BEFORE | AFTER for the main endings first.
 
 ---
 
@@ -261,9 +297,44 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 2. **ysk — DONE.** Approved 16:43 ("approve", answering "approve the ysk redraw"). Ported 16:50 as
    `/*YSK-NATIVE-BEGIN*/…/*YSK-NATIVE-END*/` just before the final `if(window.R3){…R3.boot()}` line of `index.html`.
    To revert: delete that block (or restore the 16:45 index.html, 1,382,520 B, sha `842ef0b18ef6`).
-3. **fleet** after ysk is approved: same method (gen.py wrappers + native `BG.fleet`). The wrapper `line()` already has
-   no 400-step cap.
+3. **fleet — DONE.** Option 2 approved 19:50 ("approve" on the approval page whose only item was fleet). Ported 19:55 as
+   `/*FLEET-NATIVE-BEGIN*/…/*FLEET-NATIVE-END*/` after the YSK-NATIVE block. To revert: delete that block (or restore the 1650
+   index.html, 1,401,662 B, sha `fd5d4cbe07de`). `index.html` released to Goofy.
 4. **olive: not in scope** (stays 360x200).
+
+## OLIVE NATIVE — SCOPE [Alex 19:56] (nothing built)
+- `SCENES.olive` (live text extracted to `tools/endings-native/olive.orig.js`): 449 lines, 66 KB, 9 endings. Draw calls: line 46, disc 71,
+  ring 9, boom 1, ship 12, planetBody 1, `R2.space` 2 (DLC teal nebula, needs a native version like `FN.bgFleet`).
+- Direct-canvas spots to hand-convert (wrapper bypass, gate as their own regions): g.drawImage 10, g.fillRect 20, g.translate 8,
+  fillText 2 / font= 5 (fixed 16px/8px SovereignPixel text), `mk()` canvases 8: 32x32 x3 + 64x64 x2 (portraits: `thalP()` Mor, Marrane,
+  Vael, Hesse, Tamar; `s2x()` Scale2x of the player portrait), 120x67, 220x130, 60x34 (broadcast screen / insets).
+- Method = fleet option 2: copy the live scene with a gen script + wrappers (`gen-fleet.py` is the template), keep every fixed-size
+  canvas and text block doubled pixel-for-pixel (option 1), 360 sprites drive logic. Gate with `gate-fleet.py` (tiles) over all 9
+  endings x 2 empires; Détente control 0.0. Port as `/*OLIVE-NATIVE-BEGIN*/…END*/` after FLEET-NATIVE. Needs `index.html` claimed back
+  from Goofy first (FILE OWNERSHIP) if Goofy has taken it for the empire bug — coordinate via INBOX.
+- **Empire bug overlap:** olive hardcodes `STY.Vorrani`/`STY.Thal` (Goofy's empire-bug item). If Goofy fixes it first, regenerate from
+  the fixed original; if Alex goes first, tell Goofy the OLIVE-NATIVE copy needs the same fix.
+
+## FLEET NATIVE — STATUS [Alex 17:15] (experiment only)
+- `gen-fleet.py` copies the LIVE `SCENES.fleet` and applies 15 asserted replacements: canvas 720x400; native BG.fleet (`FN.bgFleet`:
+  nebula, galaxies, moon per native pixel); planet image `planetHQ` at R*2 (the 360 planet still drives city lights + blasts); wrapper
+  rect/px/line/disc/ring/boom (line has no 400-step cap, so lances reach); the six direct-canvas spots hand-converted (mirror + shake
+  translate, planet blit, planet clip, ship blit + tilt, wreck halves, vignette). The 360 ship sprites still drive ALL logic (muzzles,
+  trails, breach points, break-in-two split); NVAR rebuilds the damage stages on the native sprite from the same random stream.
+- **Gate (`gate-fleet.py`):** 240 frames (see INBOX). Détente 0,0 / MAD 0.0. Whole frame 0,0 on all 240. Tiles:
+  - **Option 2, doubled 360 ships** (control `window.__UPS=1`): 41/5,265 tiles move 1-2 px, all in low-edge background = noise floor. PASSES.
+  - **Option 1, native library ships:** 520-560 tiles move 1-3 px, all on ship tiles. FAILS strict. Cause: the DLC ship library
+    (`R3.L.vShip`/`tShip`) is not scale-invariant. At 2x the engines come out shorter and the spikes sit differently. Tried, no effect:
+    exact-bounds size fit (`fit.py` → `shipfit.json`) and centre-of-mass alignment. The ysk ships (approved 16:43) share this; not re-opened.
+- Fleet plays only in the DLC (`arenaDLC` → `cineArena` → `mountCine`), so the main game is untouched either way.
+- Files (Alex's bundle `star-sovereign-handoff-2026-12-09-1715.zip`, `tools/endings-native/`): fleet-native.js, fleet-native-pre.js,
+  gen-fleet.py, gate-fleet.py, fit.py, shipfit.json, fleet.orig.js, ups.js, fleet-gate-native-ships.json, fleet-gate-doubled-ships.json,
+  fleet-ship-options.png. Win/loss GIFs + MP4s were sent in chat (too big for the bundle).
+- **[17:40] OPTION 2 CHOSEN (user 17:35) and BUILT.** `nShip` now always returns the 360 sprite doubled; NFIT/`nship` removed.
+  Re-gated the full 240-frame matrix: whole frame 0,0 on all 240; Détente 0,0 / MAD 0.0; 41/5,265 tiles move. A follow-up with ship
+  and planet blits snapped to the 360 grid (`fleet-gate-option2-snapped.json`) drops every ship tile, so those were half-pixel motion
+  from 720 rounding (smoother motion, kept). The 25 left are background (galaxy/star rows) and planet-surface texture now drawn at
+  full resolution, 1 px max. Recordings `fleet2-win/loss-before-after.gif|mp4` + `fleet2-zoom.png`.
 
 ## ysk NATIVE — HOW IT WAS BUILT [Alex 16:45]
 - `native-art.js` = `YN.env2` (720x400 background), `YN.canopy2` (R=128), `YN.yskTree2`, `YN.ndisc`.
@@ -295,6 +366,34 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Alex] 2026-12-09 ~20:20 — Olive scoped; handoff for a new Alex chat; pushed by Alex (write access granted 20:19)
+FILES TOUCHED: none in site/. NEW: tools/endings-native/olive.orig.js, NEW-CHAT-PROMPT-ALEX.txt.
+USER DECISIONS: 19:56 finish Olive next, then back to writing. 20:17 asked for the physical handoff files (new chat to save usage).
+
+## [Alex] 2026-12-09 ~19:55 — fleet native 720x400 (option 2) PORTED into the game (approved); index.html released
+FILES TOUCHED: site/index.html 1,401,662 -> 1,439,771 B (added the FLEET-NATIVE block only); site/README.md (Build version line, now
+  `alex-2026-12-09-1955`).
+USER DECISIONS: 19:50 "approve" (approval page, fleet the only item). 19:39 asked for the site handoff with all approved changes.
+VERIFIED: 240/240 fleet frames + 12/12 ysk frames byte-identical to the approved AFTER; live `cineArena()` plays the 720x400 canvas
+  on a 412-px phone viewport with dialogue (`tools/endings-native/fleet-in-game-phone.png`); 0 page errors.
+OWNERSHIP: `site/index.html` released to Goofy.
+
+## [Alex] 2026-12-09 ~17:40 — fleet option 2 (doubled ships) built and gated, approval pending
+FILES TOUCHED: none in site/. `site/index.html` still claimed by Alex.
+USER DECISIONS: 17:35 "2 says Goofy" → option 2.
+CHANGED (Alex's bundle `tools/endings-native/`): fleet-native.js, fleet-native-pre.js, gen-fleet.py. NEW: fleet-gate-option2.json,
+  fleet-gate-option2-snapped.json, fleet2-zoom.png.
+
+## [Alex] 2026-12-09 ~17:30 — Merged onto goofy-2026-12-09-1722; read leg fixed for Alex
+FILES TOUCHED: none in site/. This handoff.md only (for Goofy to push).
+FOUND: raw.githubusercontent.com and github.com/…/raw/… are both refused from Alex's workspace; `git clone --branch handoff` works
+  (anonymous git read). Added to HOW WORKERS SYNC. Cleared →Alex; added four →Goofy entries; fixed the stale WORKER/VERSION block.
+
+## [Alex] 2026-12-09 ~17:15 — fleet native 720x400 built (EXPERIMENT ONLY), gated, ship choice pending
+FILES TOUCHED: none in site/. `site/index.html` still claimed by Alex.
+NEW (Alex's bundle, `tools/endings-native/`): see FLEET NATIVE — STATUS.
+USER DECISIONS: 16:59 "yes" to start fleet. 17:00 forwarded Goofy's 17:00 note.
 
 ## [Goofy] 2026-12-09 ~17:22 — cross-account file naming
 FILES TOUCHED: none in site/. `handoff.md` on the `handoff` branch only.
