@@ -209,11 +209,32 @@ Upload it with the root upload button (README lives at the repo root).
    2. Full: option 1 + portraits, crowd and broadcast UI redrawn at 2x (reopens 12-07 art, needs a mockup review first). Opus 5/5, ~2 h.
    Experiment only until the user approves naming "olive". BEFORE | AFTER for the main endings first.
 
-3. ## CRITICAL — main-game art previews (Alex, 12-09 22:43). Files: `main` → `AI_TOOLKIT/previews/maingame-alex-2026-12-09-2145/`.
-   APPROVED (not built): **#5 resource icons, #6 tech icons, #8 sound**. Ask the user, numbered: approve, change or drop each of
-   **#1 ships · #2 planets · #3 faction emblems · #4 buildings · #7 explosions · #9 UI choice buttons · #10 space background.**
-   Also ask: sound on or off by default, and which of the 12 sounds; where the #5/#6 icons go (Systems screen, stat bar, or both).
-   Building #5/#6/#8 means claiming `index.html`, so do it after URGENT 1 (the held push) is settled, with before/afters first.
+3. ## CRITICAL — main-game art previews (Alex, 12-09 22:43). **RESOLVE LATER: user 22:45, don't ask now.**
+   APPROVED (not built): **#5 resource icons, #6 tech icons, #8 sound**. Still open: approve, change or drop each preview:
+
+   **#1 Ships: one per empire**<br>
+   ![#1 Ships: one per empire](https://raw.githubusercontent.com/mickyy212/StarSoverign2/main/AI_TOOLKIT/previews/maingame-alex-2026-12-09-2145/01_ships.gif)
+
+   **#2 Planets: colony worlds**<br>
+   ![#2 Planets: colony worlds](https://raw.githubusercontent.com/mickyy212/StarSoverign2/main/AI_TOOLKIT/previews/maingame-alex-2026-12-09-2145/02_planets.gif)
+
+   **#3 Faction emblems**<br>
+   ![#3 Faction emblems](https://raw.githubusercontent.com/mickyy212/StarSoverign2/main/AI_TOOLKIT/previews/maingame-alex-2026-12-09-2145/03_emblems.png)
+
+   **#4 Buildings: colony tile kit**<br>
+   ![#4 Buildings: colony tile kit](https://raw.githubusercontent.com/mickyy212/StarSoverign2/main/AI_TOOLKIT/previews/maingame-alex-2026-12-09-2145/04_buildings.gif)
+
+   **#7 Explosions**<br>
+   ![#7 Explosions](https://raw.githubusercontent.com/mickyy212/StarSoverign2/main/AI_TOOLKIT/previews/maingame-alex-2026-12-09-2145/07_explosions.gif)
+
+   **#9 UI choice buttons**<br>
+   ![#9 UI choice buttons](https://raw.githubusercontent.com/mickyy212/StarSoverign2/main/AI_TOOLKIT/previews/maingame-alex-2026-12-09-2145/09_ui.png)
+
+   **#10 Space background**<br>
+   ![#10 Space background](https://raw.githubusercontent.com/mickyy212/StarSoverign2/main/AI_TOOLKIT/previews/maingame-alex-2026-12-09-2145/10_background.gif)
+
+   Also open: sound on or off by default, and which of the 12 sounds; where the #5/#6 icons go (Systems screen, stat bar, or both).
+   Building #5/#6/#8 means claiming `index.html`, so do it after URGENT 1 is settled, with before/afters first.
 4. **Art assets for Goofy:** publish `tools/endings-native/` (gate scripts, native JS, GIFs) to a new `art` branch, as Goofy asked
    22:12. The files are in the earlier Alex chat's handoff zip, not in the AI_TOOLKIT chat. The user either uploads that zip
    to an Alex chat that can push, or gives it to Goofy directly.
@@ -283,6 +304,7 @@ after each change. Time-dated changelog with files touched. Say when a new chat 
 
 ## USER DECISIONS 2026-12-09
 
+- 22:45 [to Alex] skip the urgent questions for now; put the previews into the critical questions to resolve later.
 - 22:43 [to Alex] main-game previews: approve #5 resource icons, #6 tech icons, #8 sound; the rest are critical open questions;
   push the AI_TOOLKIT changes to `main` and update the critical questions here.
 - 17:06 — create the `handoff` branch; canonical handoff lives there.
@@ -397,6 +419,7 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ## CHANGELOG (newest first, all workers)
 
 ## [Alex] 2026-12-09 ~22:50 — AI_TOOLKIT pushed to `main`; preview decisions recorded
+(22:47) URGENT 3 now embeds each open preview image; user: resolve later, don't ask now.
 FILES TOUCHED: `main`: NEW folder `AI_TOOLKIT/` (18 files, commit `9d9e636`). No site file changed (index.html still 1,439,771 B).
   `handoff`: this file only (INBOX →Goofy, URGENT 3 + 4, USER DECISIONS, this entry).
 WHAT: art/audio toolkit from the "AI_TOOLKIT" Alex chat: research on 10 open-source tools (only PixelRefiner, Pivxel and
