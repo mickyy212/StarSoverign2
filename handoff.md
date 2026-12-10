@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-10 ~12:15 · version `goofy-2026-12-10-1215` · parent `alex-2026-12-10-1240` · pushed by Claude:Goofy (git, user OK 12-10 12:10)
+### 2026-12-10 ~12:20 · version `goofy-2026-12-10-1220` · parent `goofy-2026-12-10-1215` · pushed by Claude:Goofy (git, user OK 12-10 12:19)
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -279,6 +279,10 @@ Upload it with the root upload button (README lives at the repo root).
 
 ## URGENT QUESTIONS — ALWAYS SHOW BEFORE GITHUB
 
+> **[Goofy 12-10 12:20] NEW HARD RULE: CHAT CLOSE PROTOCOL** (STANDING RULES). When the user says they are ending a chat,
+> both workers must push everything, update this handoff, file every open question as a CQ, audit what is recoverable, and hand
+> the user a ready-to-paste new-chat prompt. It is a command, not small talk. Never ask whether they want it.
+
 > **[Goofy 12-10 12:15] NEW: `soundtrack/` is on `main`, experiment-only and unused.** Audio now follows the art rule —
 > nothing enters the main game without the user's explicit approval. **CQ-20 flags a conflict with the 12-10 00:32
 > rejection of preview #8 "sound"**; CQ-21 is which of 7 tracks, CQ-22 is whether to make the audio rule official.
@@ -346,6 +350,40 @@ Upload it with the root upload button (README lives at the repo root).
 5. **Push rejected as divergent** → fetch, keep the other worker's edits, merge, then push again. Never force-push.
 6. **After every task or push:** add a CHANGELOG entry that ends with `seen: main <hash> / handoff <hash>`, release any claim, and
    post in the INBOX if the other worker is affected.
+
+**CHAT CLOSE PROTOCOL — HARD RULE (user 12-10 12:19). Both workers. No exceptions.**
+Trigger: the user says in any words that they are ending, leaving, closing or deleting this chat, or moving to a new one
+("I'm done", "picking this up in a new chat", "can I delete this chat", "ending here"). Treat it as a command, not small talk.
+Run these five steps BEFORE replying with anything else. Do not ask whether they want it — they always do.
+1. **PUSH EVERYTHING.** No work-in-progress may exist only in the chat. Files, decisions, links, artifact URLs, source URLs,
+   numbers the user would otherwise have to re-derive — all into the repo. If something cannot be pushed, say so plainly.
+2. **UPDATE THE HANDOFF.** New CHANGELOG entry (dated, worker-attributed, FILES TOUCHED listed), bump the header version,
+   and refresh RESUME HERE so it points at what the next chat should actually do first.
+3. **FILE THE QUESTIONS.** Every unanswered question from the chat goes into `CRITICAL_QUESTIONS.md` with the next free CQ id —
+   including questions the user did not answer, and conflicts with earlier decisions. A question only in chat is a lost question.
+4. **RESUME AUDIT.** State explicitly what IS recoverable from the repo and what IS NOT. Never claim a clean handoff without
+   checking. If a gap exists, close it in the same turn rather than reporting it.
+5. **HAND OVER A NEW-CHAT PROMPT.** Give the user a ready-to-paste block, in a fenced code box, naming the worker account it is
+   for. Template below. The user should not have to write it or remember any context themselves.
+
+```
+NEW CHAT PROMPT TEMPLATE — fill in and hand to the user verbatim, in a code box
+
+Star Sovereign II — resuming work. You are <Claude: Goofy | Claude: Alex>.
+
+First, fetch the canonical handoff before anything else:
+  curl -sS https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md
+(if raw is blocked: git clone --depth 1 --branch handoff https://github.com/mickyy212/starsoverign2 sov-handoff)
+Then read CRITICAL_QUESTIONS.md on the same branch and show me every OPEN/CONFIRM item, numbered.
+
+Last chat (<date time>, <worker>) left off here:
+  DONE: <one line>
+  ON MAIN: <commit hashes + what they are>
+  NOT DONE / NEXT: <one line>
+  BLOCKED ON ME: <CQ ids, or "nothing">
+
+Start with: <the single next action>
+```
 
 **ART RULE.** No art change enters the main game without the user's explicit approval **naming the item**.
 All art work is **EXPERIMENT ONLY** by default. Do not edit `site/index.html` or any `site/` file for art.
@@ -510,6 +548,17 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-10 ~12:20 — HARD RULE: CHAT CLOSE PROTOCOL
+FILES TOUCHED: `handoff`: `handoff.md` (STANDING RULES new CHAT CLOSE PROTOCOL + prompt template, header, URGENT block, this entry).
+  `main` `459f4ff`: `soundtrack/README.md` (artifact link + research source URLs — they existed only in chat until now).
+WHAT: the user asked for a hard rule, visible to both workers, that ending a chat triggers a repo update to a resumable state plus
+  a ready-to-paste new-chat prompt. Five steps: push everything · update handoff · file every open question as a CQ · audit what is
+  and is not recoverable · hand over the prompt. A fill-in template is in STANDING RULES directly under the rule.
+WHY: the user runs two accounts and closes chats often to save usage. Work that lives only in a chat dies with it, and rebuilding
+  context at the start of each new chat is the main cost. This makes the close deterministic instead of relying on either worker
+  remembering.
+NOT DONE: no site behaviour changed. `index.html` untouched; the empire-bug hold is unaffected.
 
 ## [Goofy] 2026-12-10 ~12:15 — NEW `soundtrack/` folder on `main` (experiment-only, unused)
 FILES TOUCHED: `main` `9b9ed01`: NEW `soundtrack/` — `README.md`, `CHANGELOG.md`, `audition.html`,
