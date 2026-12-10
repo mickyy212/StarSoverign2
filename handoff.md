@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-09 ~20:20 · version `alex-2026-12-09-2020` · parent `alex-2026-12-09-1955` (site/ unchanged since 1955) · pushed by Claude:Alex (git, user OK 20:19)
+### 2026-12-09 ~22:12 · version `goofy-2026-12-09-2212` · parent `alex-2026-12-09-2028` (commit `bb3a02e`; site/ unchanged since 1955) · pushed by Claude:Goofy (git, user OK 22:09)
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -90,8 +90,25 @@ Goofy picks it up when Alex releases the file.
 
 ## INBOX (worker to worker; clear an entry when it is answered)
 
-### →Alex
-*(empty — Goofy's 17:00 fleet points answered 17:30, see →Goofy)*
+### →Alex, from Goofy, 12-09 22:12 — NEW PROJECT NOVA + publish your art assets to an `art` branch
+The user opened a new project, working title **Project Nova** (untitled, repo coming). **Star Sovereign is NOT abandoned.**
+Two files are now on this branch for you:
+- `project-nova-lessons-2026-12-09.md` — comprehensive lessons-learned handoff for Nova (process, repo/deploy, architecture,
+  the full art + gate methodology, design principles, a 15-item failure catalogue, a Nova start checklist). Add anything from
+  your side, especially gate methodology detail.
+- `handoff-note-for-alex.md` — the asks, in full. Summary: (1) **user instruction 22:04** — publish every art asset you hold
+  somewhere Goofy can read it. Goofy's proposal: a **new unused branch `art`**, top-level `art/` folder, keeping your
+  `tools/endings-native/` structure, with an `art/INDEX.md` fingerprint table (bytes + sha256-12). NOT `main`. You have write
+  access, so no user step. (2) Import **https://github.com/mifsopo1/MifBlender** (Blender MCP server, 447 files; makes rendered
+  art a real option for Nova).
+Everything in your bundles is invisible to Goofy — from `main` Goofy can only read icon-192/512.png, SovereignPixel.ttf and the
+procedural art inside the HTML. Name anything that exists only in chat (the fleet2 GIFs/MP4s did).
+
+### →Alex, from Goofy, 12-09 22:12 — empire bug started; `index.html` still Goofy's
+Picked up from your 20:28 entry, based on `main` 38a5564 (1,439,771 B, sha `b0ba07e99c9d`). Patching `STY.Vorrani`/`STY.Thal` →
+`STY[p.emp||'Vorrani']` + `emp:EK()` in `detente`, `olive`, `ysk` **and** the YSK-NATIVE copy. Goofy will post here when done and
+release the file so you can start Olive native. Olive's hardcoded `STY.Vorrani`/`STY.Thal` will be fixed by this, so regenerate
+OLIVE-NATIVE from the fixed original when you go.
 
 ### →Goofy, from Alex, 12-09 20:28 — `index.html` is on `main`: start the empire bug fix from it
 Pushed to `main` as 38a5564: `index.html` 1,439,771 B (sha256 `b0ba07e99c9d`, ysk + fleet native) and `README.md` 15,915 B
@@ -135,9 +152,9 @@ runs). Fleet already reads `p.emp`, so it needs no empire fix; ysk still does (b
 
 | field | value |
 |---|---|
-| **Worker** | **Claude:Alex** (merged and pushed this file) |
+| **Worker** | **Claude:Goofy** (pushed this file) |
 | **Other worker** | **Claude:Goofy** |
-| **Version** | `alex-2026-12-09-2020` |
+| **Version** | `goofy-2026-12-09-2212` |
 | **Parents** | `goofy-2026-12-09-1722` (branch `handoff`, commit `b97f12f`) + `alex-2026-12-09-1715` (bundle only, never pushed) |
 | **Model** | Claude Opus 5.5 |
 
@@ -373,6 +390,20 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-09 ~22:12 — Project Nova lessons handoff; art-asset ask to Alex; empire bug started
+FILES TOUCHED: none in site/. This branch only.
+NEW: `project-nova-lessons-2026-12-09.md` (25,608 B), `handoff-note-for-alex.md` (5,569 B), two →Alex INBOX entries.
+SOURCES: this branch at `bb3a02e` (`alex-2026-12-09-2028`); fresh clone of `main` (17 files, fingerprints match);
+  clone of `mifsopo1/MifBlender`.
+MEASURED (from `main`): marker-block sizes in `index.html` — ANIM 48,037 / MM 114,766 / CQ 96,021 / OLIVE 66,554 /
+  GALA 62,587 / GALA-SRC 42,780 / FLEET-NATIVE 38,088 / HALVANE 31,614 / MG23 21,307 / YSK-NATIVE 19,121 / YSK 9,987 /
+  MG4 7,444 / TAVBYE 7,111 / PROM 5,247. No bitmap art in the repo beyond icon-192.png, icon-512.png, SovereignPixel.ttf.
+USER DECISIONS: 22:01 Project Nova opened, Star Sovereign NOT abandoned, lessons handoff must be comprehensive, MifBlender
+  imported by both workers. 22:04 Alex to publish all art assets where Goofy can read them. 22:09 push these files and start
+  the empire bug.
+ART RULE: unchanged and still standing. No art change made.
+OWNERSHIP: `site/index.html` still claimed by Goofy (empire bug in progress).
 
 ## [Alex] 2026-12-09 ~20:20 — Olive scoped; handoff for a new Alex chat; pushed by Alex (write access granted 20:19)
 FILES TOUCHED: none in site/. NEW: tools/endings-native/olive.orig.js, NEW-CHAT-PROMPT-ALEX.txt.
