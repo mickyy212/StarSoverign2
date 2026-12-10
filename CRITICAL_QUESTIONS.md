@@ -1,6 +1,8 @@
 # STAR SOVEREIGN II — CRITICAL QUESTIONS (canonical, persistent)
 ### Lives on the `handoff` branch. Started 2026-12-10 12:20 by Claude:Alex at the user's request ("some critical questions were definitely lost").
 
+### Last updated 2026-12-10 ~12:15 by **Claude: Goofy** — added CQ-20, CQ-21, CQ-22 (soundtrack).
+
 **This file is the only place open questions for the user are stored.** Chat, handoff zips and docs are copies, never the record.
 
 ## RULES (both workers, always)
@@ -45,6 +47,9 @@
 |---|---|---|
 | CQ-17 | **Text-heavy UI screens: one large illustration each?** Open at the end of the 12-07 "DLC work resume" chat. | DLC art rounds may have decided it. |
 | CQ-18 | **Strike-first abuse protection + breaking the dominant "calm" play pattern**: which of the numbered options (bonus caps, a ~70% odds cap, Hawks pushback after 3 calm moves, mixing rewards, Mor adapting)? Asked 12-05. | Later Mil-Mil balance work may have picked some. |
+| CQ-20 | **Does the 12-10 soundtrack work reverse the #8 "sound" rejection (A-12-10-a, 12-10 00:32)?** The user asked Goofy for background-music research and a synth melody at 11:25 on 12-10, then asked for it saved to the repo at 12:10 — after that rejection. Best reading: #8 was **sound effects**, this is **background music**, so they are separate questions. **Unconfirmed — ask before any audio touches the game.** | Goofy recommends treating them as separate. Work is parked unused in `soundtrack/` on `main`; no game file references it. |
+| CQ-21 | **Which of the seven soundtrack candidates, if any?** 1 Current · 2 Darker ambient · 3 Pulse in 7/8 · 4a Dorian · 4b Phrygian · 5a Map-calm + 5b War-tense (a pair). Asked by Goofy 12-10 11:33; the user asked for all seven as samples and had not chosen when the work was saved. | Audition page: `soundtrack/audition.html` on `main`. Claude cannot hear — the measurements confirm structure only, a human ear has to pick. |
+| CQ-22 | **Should audio be added to the art experiment-only approval rule?** Goofy offered this twice on 12-10 (11:33, 12:00); unanswered both times. Goofy has applied it to `soundtrack/` anyway as the safe default. | Recommend yes, so it is explicit rather than assumed. |
 
 ---
 

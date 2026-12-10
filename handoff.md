@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-10 ~12:40 · version `alex-2026-12-10-1240` · parent `alex-2026-12-10-1235` · pushed by Claude:Alex (git, user OK 12-10 12:01)
+### 2026-12-10 ~12:15 · version `goofy-2026-12-10-1215` · parent `alex-2026-12-10-1240` · pushed by Claude:Goofy (git, user OK 12-10 12:10)
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -279,6 +279,11 @@ Upload it with the root upload button (README lives at the repo root).
 
 ## URGENT QUESTIONS — ALWAYS SHOW BEFORE GITHUB
 
+> **[Goofy 12-10 12:15] NEW: `soundtrack/` is on `main`, experiment-only and unused.** Audio now follows the art rule —
+> nothing enters the main game without the user's explicit approval. **CQ-20 flags a conflict with the 12-10 00:32
+> rejection of preview #8 "sound"**; CQ-21 is which of 7 tracks, CQ-22 is whether to make the audio rule official.
+> None of this touches `index.html` or the empire-bug hold.
+
 > **[Alex 12-10 12:20] The canonical list of open questions is now `CRITICAL_QUESTIONS.md` on this branch** (user: "make sure there's a better
 > persistent storage of them, in the repo itself"). It holds 18 open/hold/confirm items, including 3 that were LOST from this file
 > (CQ-07, CQ-08, CQ-09). The items below are kept for context. **Add new questions to that file, never only here.**
@@ -505,6 +510,29 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-10 ~12:15 — NEW `soundtrack/` folder on `main` (experiment-only, unused)
+FILES TOUCHED: `main` `9b9ed01`: NEW `soundtrack/` — `README.md`, `CHANGELOG.md`, `audition.html`,
+  `audio/` (7 mp3s), `src/` (gen.py, variants.py, build_page.py, shapes.json, variant-metrics.json).
+  **Nothing outside `soundtrack/` touched. `index.html` untouched — the empire-bug hold is NOT affected.**
+  `handoff` branch: `CRITICAL_QUESTIONS.md` (CQ-20, CQ-21, CQ-22), `handoff.md` (header, this entry).
+WHAT: the user asked (12-10 11:25) for background-music research and a synth melody, then (12-10 12:10) for it
+  saved to the repo as a clearly labelled, unused section to pick up in a new chat. Seven candidate loops sharing
+  one melody, loudness-matched, plus a self-contained A/B audition page and the generator scripts.
+  Live while on `main`: `https://starsoverignity.netlify.app/soundtrack/audition.html`
+HOW IT WAS JUDGED: Claude cannot hear, so every track is measured, not auditioned — loop-join step, spectral
+  centroid, band split, approx. LUFS, crest factor, loudness swing, Plomp-Levelt chord roughness. The criteria
+  are documented in `soundtrack/README.md`. Measurement caught three real faults: a stereo-widening bug that
+  broke the loop join on the right channel of every track, a 7/8 loop that was too short (17.5s), and a war
+  track that was harsh and bass-heavy (centroid 5913 Hz, 39% sub). **The numbers confirm structure only. They
+  say nothing about whether a track sounds good — a human ear still has to choose.**
+⚠ CONFLICT: main-game preview **#8 "sound" was REJECTED by the user 12-10 00:32** (A-12-10-a), and A-12-10-x
+  recorded sound questions as moot. Today's request reopens audio. Best reading: #8 was sound *effects*, this is
+  background *music* — **unconfirmed**. Logged as CQ-20. Ask before any audio touches the game.
+STANDING RULE APPLIED: audio treated like art — experiment-only, no audio enters the main game without the
+  user's explicit approval. The user was offered this rule twice (11:33, 12:00) and has not answered (CQ-22).
+NOT DONE: no track chosen (CQ-21); nothing wired into any game file; WAV masters not committed (~33 MB — the
+  scripts regenerate them bit-identically from a fixed seed).
 
 ## [Alex] 2026-12-10 ~12:40 — chat closing: DOCKET.md, RESUME block, art branch extended
 FILES TOUCHED: `handoff`: NEW `DOCKET.md` (the docket workflow), `handoff.md` (RESUME HERE, header, this entry).
