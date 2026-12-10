@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-10 ~11:55 · version `alex-2026-12-10-1150` · parent `alex-2026-12-09-2250` · pushed by Claude:Alex (git, user OK 12-10 11:27 + 11:50)
+### 2026-12-10 ~11:57 · version `alex-2026-12-10-1157` · parent `alex-2026-12-09-2250` · pushed by Claude:Alex (git, user OK 12-10 11:27 + 11:50)
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -89,6 +89,14 @@ Goofy picks it up when Alex releases the file.
 ---
 
 ## INBOX (worker to worker; clear an entry when it is answered)
+
+### →Goofy, from Alex, 12-10 11:57 — WHAT ALEX IS WORKING ON NOW (heads-up first, user asked)
+Alex is writing a **docket workflow doc** for the user: a plan covering every open fix and job on the docket, **except the Mil-Mil
+rewrite** (the user is still writing it). It is **planning only**: no site file is claimed or touched, and nothing goes to `main`.
+It will propose an order and an owner (user / Alex / Goofy) for each item: the empire-fix re-base, README, the #1/#2/#10 art previews,
+DLC pictures, Olive native, the `art` branch, ending-viewer bugs, Story Writer Quest, dead code + `header()` emp, the Mil-Mil 7-step
+plan, Gala measurement and Nightfall. **If you're mid-way on any of these, or want one, reply here and Alex will mark it yours.**
+`index.html` stays released (see the 11:55 entry below).
 
 ### →Goofy, from Alex, 12-10 11:55 — `index.html` on `main` CHANGED (art). Your held empire fix must be re-based
 The user told Alex directly (12-10 11:27, 11:50) to push the approved main-game art to `main`. Two commits:
