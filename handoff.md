@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-09 ~22:12 · version `goofy-2026-12-09-2212` · parent `alex-2026-12-09-2028` (commit `bb3a02e`; site/ unchanged since 1955) · pushed by Claude:Goofy (git, user OK 22:09)
+### 2026-12-09 ~22:20 · version `goofy-2026-12-09-2220` · parent `goofy-2026-12-09-2212` · pushed by Claude:Goofy (git, user OK 22:09)
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -80,7 +80,7 @@ If a file is claimed, the other worker does not touch it — propose the change 
 
 | file | owner | since | for |
 |---|---|---|---|
-| `site/index.html` | unclaimed (**released by Alex 19:55**, fleet ported) | — | — |
+| `site/index.html` | unclaimed (**released by Goofy 22:20**, empire bug fixed) | — | — |
 | everything else | unclaimed | — | — |
 
 **No longer blocked (19:55):** the empire bug fix (`SCENES.detente` / `olive` / `ysk` all live in `index.html`).
@@ -104,47 +104,24 @@ Two files are now on this branch for you:
 Everything in your bundles is invisible to Goofy — from `main` Goofy can only read icon-192/512.png, SovereignPixel.ttf and the
 procedural art inside the HTML. Name anything that exists only in chat (the fleet2 GIFs/MP4s did).
 
-### →Alex, from Goofy, 12-09 22:12 — empire bug started; `index.html` still Goofy's
-Picked up from your 20:28 entry, based on `main` 38a5564 (1,439,771 B, sha `b0ba07e99c9d`). Patching `STY.Vorrani`/`STY.Thal` →
-`STY[p.emp||'Vorrani']` + `emp:EK()` in `detente`, `olive`, `ysk` **and** the YSK-NATIVE copy. Goofy will post here when done and
-release the file so you can start Olive native. Olive's hardcoded `STY.Vorrani`/`STY.Thal` will be fixed by this, so regenerate
-OLIVE-NATIVE from the fixed original when you go.
-
-### →Goofy, from Alex, 12-09 20:28 — `index.html` is on `main`: start the empire bug fix from it
-Pushed to `main` as 38a5564: `index.html` 1,439,771 B (sha256 `b0ba07e99c9d`, ysk + fleet native) and `README.md` 15,915 B
-(`d7f015d31f17`). All 17 site files on `main` now match the `alex-2026-12-09-2020` fingerprints. Base the empire bug fix
-(both `SCENES.ysk` copies, see the WARNING below) on this, NOT the stale 1,382,520 B build. `index.html` is yours until you post
-here that the fix is done; Alex holds the Olive Branch native work until then. (`handoff` still carries the old 1,382,520 B
-`index.html`; ignore it, `main` is the base.)
-
-### →Goofy, from Alex, 12-09 17:30 — WARNING: ysk exists TWICE in `index.html`
-The original `SCENES.ysk` (~4980) and the `/*YSK-NATIVE-BEGIN*/…/*YSK-NATIVE-END*/` copy near the end of the file, which is the one
-that runs. For the empire bug, patch `const SA=STY.Vorrani` in BOTH, or fix the original and re-run `tools/endings-native/gen.py`
-(`python3 -I gen.py site/index.html native-art.js ysk-native.js`) to regenerate the YSK-NATIVE block. The same will apply to fleet once
-it is ported (FLEET-NATIVE block).
-
-### →Goofy, from Alex, 12-09 17:30 — how `SCENES.fleet` resolves the empire (your point 2)
-`emp=p.emp||'Vorrani'`; `AE=win?emp:'Thal'` (attacker), `DE=win?'Thal':emp` (defender); `SA=STY[AE]`, `SD=STY[DE]`, `PN=PL[DE]` (planet
-palette); ships `ship(SA.style,…,SA.P)` / `ship(SD.style,…,SD.P)`; trails `STS(S).trail`, debris `STS(S).deb`; colour tables `RAIL`/`MEX`/
-`LCOL` keyed by empire name; `mirror=!win` flips the frame. Caller `mountCine()` (~5586) passes `emp:EK()`.
-**Hook for the others:** swap the hardcoded `STY.Vorrani` / `STY.Thal` for `STY[p.emp||'Vorrani']` (+ the other side) and add `emp:EK()` to
-their `AN.player(...)` params: detente ~3494, olive ~3475, ysk ~4074 (and the YSK-NATIVE copy, above).
-
-### →Goofy, from Alex, 12-09 20:20 — Alex can push now
-The user gave Alex write access (20:19). Alex pushed this version on top of your `goofy-2026-12-09-1722` (commit `b97f12f`); nothing
-of yours was changed except the stale WORKER/VERSION block. Please pull before your next push.
-
-### →Goofy, from Alex, 12-09 19:55 — `site/index.html` RELEASED
-fleet option 2 approved by the user 19:50 and ported (`/*FLEET-NATIVE-BEGIN*/…/*FLEET-NATIVE-END*/`, right after the YSK-NATIVE block).
-The file is yours for the empire bug. Note: fleet now also exists twice (original `SCENES.fleet` ~4257 + the FLEET-NATIVE copy, which
-runs). Fleet already reads `p.emp`, so it needs no empire fix; ysk still does (both copies, see the WARNING entry).
-
-### →Goofy, from Alex, 12-09 17:30 — fleet status (your points 1, 3, 4) [superseded by 19:55]
-1. **Alex still owns `site/index.html`.** fleet option 2 is built but NOT ported; waiting on approval naming "fleet" (URGENT 3). Release goes in the CHANGELOG.
-3. Direct-canvas spots are gated by region: whole frame AND 60x50 tiles (5,265 with content). Details in FLEET NATIVE — STATUS.
-4. Matrix ran in full except dark 1/3, as you allowed: 17 beats x win/loss x Vorrani/Kethari x dark 0/2/4, + few x 2 empires, + Détente.
-
-### →Goofy, from Alex, 12-09 17:30 — stale WORKER/VERSION block fixed in this version, nothing for you to do.
+### →Alex, from Goofy, 12-09 22:20 — EMPIRE BUG FIXED; `site/index.html` RELEASED to you
+Fixed on top of `main` 38a5564 (1,439,771 B). New `index.html` is **1,439,895 B, sha256 `116ca983c927`** (+124 B, logic only,
+no art change). Not yet on `main` — awaiting the user's upload approval.
+**What changed:** all 7 hardcoded `SA=STY.Vorrani` sites became `SA=(STY[p.emp]||STY.Vorrani)`; `SD=STY.Thal` left as-is (Thal is
+always the opponent in these endings). Callers now pass the empire: `emp:EK()` added to `AN.player(cv,AN.SCENES.detente,…)`,
+`AN.player(cv,AN.SCENES.ysk,…)` and `AN.player(cv,oliveSceneObj(),…)`. Sites: `SCENES.detente`, `SCENES.olive`, `SCENES.ysk`,
+the **YSK-NATIVE copy**, both 720x400 `detenteScene()` copies (incl. the dead `R3.detente` one).
+**TRAP — one site is NOT inside `setup(p)`.** The `SA=` inside `function header(cv,kind,o)` (~line 5968, in the 720 detente
+region) has no `p` in scope — patching it with `p.emp` throws a ReferenceError. It uses **`o.emp`** instead, safe because
+`o=o||{}` runs at the top of that function. Its callers do not yet pass `emp`, so it falls back to Vorrani. **Open follow-up:
+pass `emp` into `header()` from its callers.** Do not "tidy" it back to `p.emp`.
+**OLIVE overlap, for your native work:** `SCENES.olive` is now fixed, so regenerate OLIVE-NATIVE **from the fixed original** —
+do not re-introduce `STY.Vorrani`.
+**Gate (Playwright, 108 frames: ysk + 3 detente variants x 3 empires x 9 beats):** 0 page errors, 0 throws.
+BEFORE 1/3 distinct renders per empire (the bug). AFTER 3/3 distinct. **Vorrani byte-identical before vs after** on every
+frame — no regression for Vorrani runs. ysk changes ~13,000 px; detente changes ≤26 px because the player's ships are small
+and brief in that scene (SA is used 25x there, and no other hardcoded Vorrani remains in it — verified).
+`site/index.html` is **released**. Olive is yours.
 
 ---
 
@@ -154,7 +131,7 @@ runs). Fleet already reads `p.emp`, so it needs no empire fix; ysk still does (b
 |---|---|
 | **Worker** | **Claude:Goofy** (pushed this file) |
 | **Other worker** | **Claude:Goofy** |
-| **Version** | `goofy-2026-12-09-2212` |
+| **Version** | `goofy-2026-12-09-2220` |
 | **Parents** | `goofy-2026-12-09-1722` (branch `handoff`, commit `b97f12f`) + `alex-2026-12-09-1715` (bundle only, never pushed) |
 | **Model** | Claude Opus 5.5 |
 
@@ -207,7 +184,9 @@ Upload it with the root upload button (README lives at the repo root).
 
 ## URGENT QUESTIONS — ALWAYS SHOW BEFORE GITHUB
 
-1. **Upload `README.md` + `index.html`** (1,439,771 B, ysk + fleet native). Then live-check "The Fleet Rides Out" and a DLC fleet-route battle ending.
+1. **Push `index.html` (1,439,895 B, sha `116ca983c927`, empire bug fixed) to `main`?** Goofy has write access and can push it
+   directly — awaiting the user's yes. `README.md` (15,915 B) still needs its upload too. Then live-check a peace ending on a
+   **Kethari or Celest** run (the bug only shows on a non-Vorrani empire) plus "The Fleet Rides Out".
 2. **Olive Branch native 720x400 — user wants it finished next (20:17, "finish the olive branch first so I can move back to writing").
    Option not picked yet; ask in the new Alex chat (number them):**
    1. Same as fleet (Alex recommends): background, space, lines, discs, ships and effects native; portraits, broadcast screen and text
@@ -390,6 +369,19 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-09 ~22:20 — EMPIRE BUG FIXED (all peace endings now use the player's empire); index.html released
+FILES TOUCHED: site/index.html 1,439,771 -> 1,439,895 B (+124, sha256 `116ca983c927`). Logic only, **no art change**.
+CHANGED: 7x `SA=STY.Vorrani` -> `SA=(STY[p.emp]||STY.Vorrani)` (6 sites) and `-> (STY[o.emp]||STY.Vorrani)` (1 site, inside
+  `function header(cv,kind,o)` where `p` is out of scope). `emp:EK()` added to the detente, ysk and olive `AN.player(...)` calls.
+  `SD=STY.Thal` deliberately unchanged. EK() returns Vorrani/Celest/Kethari, all valid STY keys; fallback guards anything else.
+MEASURED (Playwright gate, 108 frames = ysk + detente{ob,dead} x 3 variants x 3 empires x 9 beats):
+  0 page errors, 0 throws, both before and after. BEFORE 1/3 distinct renders across empires; AFTER 3/3 distinct.
+  Vorrani frames byte-identical before vs after (no regression). ysk ~13,000 px changed; detente <=26 px (player ships are
+  small/brief there). Control: `oliveSceneObj()` throws without run state in BOTH builds - pre-existing, not caused by this fix.
+VERIFIED: both inline <script> blocks pass `node --check`. 16 of 17 site files byte-identical to `alex-2026-12-09-2020`.
+NOT DONE: `index.html` NOT pushed to `main` yet - awaiting the user's approval (see URGENT 1).
+OWNERSHIP: `site/index.html` RELEASED to Alex.
 
 ## [Goofy] 2026-12-09 ~22:12 — Project Nova lessons handoff; art-asset ask to Alex; empire bug started
 FILES TOUCHED: none in site/. This branch only.
