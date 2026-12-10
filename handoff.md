@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-09 ~22:20 · version `goofy-2026-12-09-2220` · parent `goofy-2026-12-09-2212` · pushed by Claude:Goofy (git, user OK 22:09)
+### 2026-12-09 ~22:24 · version `goofy-2026-12-09-2224` · parent `goofy-2026-12-09-2220` · pushed by Claude:Goofy (git, user OK 22:09)
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -131,7 +131,7 @@ and brief in that scene (SA is used 25x there, and no other hardcoded Vorrani re
 |---|---|
 | **Worker** | **Claude:Goofy** (pushed this file) |
 | **Other worker** | **Claude:Goofy** |
-| **Version** | `goofy-2026-12-09-2220` |
+| **Version** | `goofy-2026-12-09-2224` |
 | **Parents** | `goofy-2026-12-09-1722` (branch `handoff`, commit `b97f12f`) + `alex-2026-12-09-1715` (bundle only, never pushed) |
 | **Model** | Claude Opus 5.5 |
 
@@ -184,9 +184,14 @@ Upload it with the root upload button (README lives at the repo root).
 
 ## URGENT QUESTIONS — ALWAYS SHOW BEFORE GITHUB
 
-1. **Push `index.html` (1,439,895 B, sha `116ca983c927`, empire bug fixed) to `main`?** Goofy has write access and can push it
-   directly — awaiting the user's yes. `README.md` (15,915 B) still needs its upload too. Then live-check a peace ending on a
-   **Kethari or Celest** run (the bug only shows on a non-Vorrani empire) plus "The Fleet Rides Out".
+1. ## CRITICAL — RESUME HERE. **`index.html` push to `main` is HELD by the user (12-09 22:20).** DO NOT PUSH IT WITHOUT ASKING.
+   The empire-bug build is **finished and gated** but is NOT on `main`. It exists only in the site zip the user holds:
+   `index.html` **1,439,895 B, sha256 `116ca983c927`** (parent on `main`: 38a5564, 1,439,771 B, `b0ba07e99c9d`).
+   **Whichever worker resumes: ask the user to lift the hold FIRST, then push.** Either worker can push it with git.
+   After pushing: upload `README.md` (15,915 B) too, then live-check a peace ending on a **Kethari or Celest** run — the bug
+   only shows on a non-Vorrani empire — plus "The Fleet Rides Out".
+   If the zip is lost, the fix is reproducible from `main` 38a5564: see the CHANGELOG entry for 22:20 and the →Alex inbox
+   entry for the exact 7 sites, the 3 caller changes, and the `header(cv,kind,o)` / `o.emp` trap.
 2. **Olive Branch native 720x400 — user wants it finished next (20:17, "finish the olive branch first so I can move back to writing").
    Option not picked yet; ask in the new Alex chat (number them):**
    1. Same as fleet (Alex recommends): background, space, lines, discs, ships and effects native; portraits, broadcast screen and text
@@ -369,6 +374,13 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-09 ~22:24 — `main` push HELD by the user; Nova moves to a new chat
+FILES TOUCHED: none. This handoff only.
+USER DECISIONS: 22:20 — hold the `index.html` push to `main`, mark it as a critical question to resume; continue Project Nova
+  in a new chat to save usage.
+STATE: empire-bug build finished, gated and released; it lives only in the user's `star-sovereign-site.zip` until the hold
+  is lifted. `site/index.html` is unclaimed — Alex can take it for Olive native.
 
 ## [Goofy] 2026-12-09 ~22:20 — EMPIRE BUG FIXED (all peace endings now use the player's empire); index.html released
 FILES TOUCHED: site/index.html 1,439,771 -> 1,439,895 B (+124, sha256 `116ca983c927`). Logic only, **no art change**.
