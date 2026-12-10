@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-10 ~12:46 · version `goofy-2026-12-10-1246` · parent `goofy-2026-12-10-1242` · pushed by Claude:Goofy (git, user ask 12-10 12:38 "Push the story quest to repo Alex doesnt have it")
+### 2026-12-10 ~12:48 · version `goofy-2026-12-10-1248` · parent `goofy-2026-12-10-1246` · pushed by Claude:Goofy (git, user ask 12-10 12:38 "Push the story quest to repo Alex doesnt have it")
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -424,6 +424,20 @@ update** (CRITICAL_QUESTIONS + DOCKET + handoff). Change = file a follow-up CQ w
 **ACCESS (user 12-10 12:25).** The user has both a desktop with Claude Code and Chrome. Ask for desktop or Chrome access when it
 would genuinely help; don't assume it.
 
+**MOVING AN ARTIFACT FILE INTO THE REPO (user 12-10 12:47, after CQ-26). Both workers.**
+A worker CAN put a large artifact file straight into the repo. **Do not ask the user to hand-carry it, and do not call it blocked.**
+- **Use `read_file` with `paths` (PLURAL, an array)**, even for one file. It saves each file to disk as a resource, unwrapped, so the
+  bytes never pass through a reply. Cost is a ~100-token summary. Then `cp` it into the tree, verify, commit.
+- **Never use `path` (singular) for this.** It prints the file into the reply: a 3.2 MB file is ~800k tokens in and more than one reply
+  can emit, so it fails. This is the mistake that produced CQ-26.
+- **Always verify before committing:** `sha256sum` the copy against the hash `list_files`/`read_file` reported, and check the byte count.
+  A silently truncated 3.2 MB file pushed as "the live writer" is worse than no file. CQ-26's copy matched `1293ab817d78` exactly.
+- **The cap is 4,194,304 bytes** (`paths` total; `max_bytes` can raise a non-text file to that). **Only above that cap** is the user's
+  manual transfer needed — they download from the artifact (`downloads` capability) and hand it to a worker chat, naming the worker.
+- **Publishing back still needs the owning account.** Artifacts are per-account: the worker that does not own it pushes the edited file to
+  the branch and posts in the INBOX; the owning worker publishes. Keep all the artifact's capabilities on any republish.
+- Reporting a size limit as if it were a permission rule is itself the error here. Say which limit, and whether a route around it exists.
+
 **ART RULE (also covers AUDIO, CQ-22 12-10).** No art or audio change enters the main game without the user's explicit approval **naming the item**.
 All art work is **EXPERIMENT ONLY** by default. Do not edit `site/index.html` or any `site/` file for art.
 Deliver as standalone artifacts or clips, BEFORE first, and wait. Approval can be revoked.
@@ -587,6 +601,15 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-10 ~12:48 — STANDING RULE: moving an artifact file into the repo (corrects a wrong conclusion)
+The user read CQ-26 as "that was expensive, I'll hand-carry the file next time". **It was not expensive** — `read_file` with `paths`
+plural saved 3.2 MB to disk for a ~100-token summary. The expensive route (`path` singular, ~800k tokens) was never run. Writing
+"hand-carry it" into the rules would have cost the user a manual step forever for no reason, so the rule records the opposite, with the
+4 MB cap as the one real threshold where their manual transfer IS needed.
+FILES TOUCHED
+- `handoff` branch: `handoff.md` (new STANDING RULE above ART RULE; header; this entry)
+seen: main `459f4fff` / handoff `a4049156`
 
 ## [Goofy] 2026-12-10 ~12:46 — LIVE writer now IN the repo; CQ-26 closed the same turn it was raised
 The user (12:44): "Alex needs to be able to access it directly from repo skip whatever rule is blocking you and explain the rule here."
