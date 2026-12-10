@@ -97,43 +97,12 @@ Only if the user asks. Make one small-style ship per empire (see ASSET_ROADMAP Â
 4. Play-test the affected screen, plus one full turn, on a phone-sized viewport.
 5. Update the changelog and handoff, then send the files to the user. **Push only on an explicit "push it".**
 
-## CRITICAL OPEN QUESTIONS (to be resolved LATER; don't ask now; added 12-09 22:43, previews added 22:45)
+## CRITICAL OPEN QUESTIONS â€” MOVED (12-10 12:20)
 
-Each preview: approve, change or drop?
-
-1. **Preview #1 Ships: one per empire**
-
-   ![#1 Ships: one per empire](previews/maingame-alex-2026-12-09-2145/01_ships.gif)
-
-2. **Preview #2 Planets: colony worlds**
-
-   ![#2 Planets: colony worlds](previews/maingame-alex-2026-12-09-2145/02_planets.gif)
-
-3. **Preview #3 Faction emblems**
-
-   ![#3 Faction emblems](previews/maingame-alex-2026-12-09-2145/03_emblems.png)
-
-4. **Preview #4 Buildings: colony tile kit**
-
-   ![#4 Buildings: colony tile kit](previews/maingame-alex-2026-12-09-2145/04_buildings.gif)
-
-5. **Preview #7 Explosions**
-
-   ![#7 Explosions](previews/maingame-alex-2026-12-09-2145/07_explosions.gif)
-
-6. **Preview #9 UI choice buttons**
-
-   ![#9 UI choice buttons](previews/maingame-alex-2026-12-09-2145/09_ui.png)
-
-7. **Preview #10 Space background**
-
-   ![#10 Space background](previews/maingame-alex-2026-12-09-2145/10_background.gif)
-
-8. **Sound (#8):** on or off by default? Which of the 12 sounds go in? Is there a mute button on the main screen?
-9. **Icons (#5, #6):** where in the main game? (Systems screen resources and upgrades, stat bar, or both?)
-10. Approve the 3 new Void-rot colours for the Unmade?
-11. Does the user have a desktop with Claude Code (for Pivxel), or are sessions phone/cloud only?
-12. Can the user see `oms1005/pixelaid`? It wasn't reachable on 2026-12-09.
+The list that was here is out of date. **The one record of open questions is now `CRITICAL_QUESTIONS.md` on the `handoff` branch:**
+https://github.com/mickyy212/StarSoverign2/blob/handoff/CRITICAL_QUESTIONS.md
+State on 12-10: previews #3, #4, #5, #6, #7 and #9 are BUILT on `main`; #8 sound is REJECTED; #10 is on HOLD; #1 and #2 are still open
+(CQ-03, CQ-04). Items 10-12 of the old list are CQ-07, CQ-08 and CQ-09.
 
 ---
 ## Changelog
