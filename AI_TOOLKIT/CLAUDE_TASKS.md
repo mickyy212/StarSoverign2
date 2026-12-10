@@ -97,15 +97,38 @@ Only if the user asks. Make one small-style ship per empire (see ASSET_ROADMAP �
 4. Play-test the affected screen, plus one full turn, on a phone-sized viewport.
 5. Update the changelog and handoff, then send the files to the user. **Push only on an explicit "push it".**
 
-## CRITICAL OPEN QUESTIONS (ask the user first, numbered; added 12-09 22:43)
+## CRITICAL OPEN QUESTIONS (to be resolved LATER; don't ask now; added 12-09 22:43, previews added 22:45)
 
-1. **Preview #1 Ships** (one silhouette per empire, engine flicker): approve, change or drop?
-2. **Preview #2 Planets** (land/sea shading, night-side city lights, orbiting station): approve, change or drop?
-3. **Preview #3 Faction emblems** (5 emblems, shown on the empire cards): approve, change or drop?
-4. **Preview #4 Buildings** (dome, spire, shipyard, shield pylon, lance battery): approve, change or drop?
-5. **Preview #7 Explosions** (flash → fireball → sparks → smoke): approve, change or drop?
-6. **Preview #9 UI choice buttons** (notched frame, gold arrows, hazard stripe): approve, change or drop?
-7. **Preview #10 Space background** (3-layer drifting starfield, twinkles, slow nebula): approve, change or drop?
+Each preview: approve, change or drop?
+
+1. **Preview #1 Ships: one per empire**
+
+   ![#1 Ships: one per empire](previews/maingame-alex-2026-12-09-2145/01_ships.gif)
+
+2. **Preview #2 Planets: colony worlds**
+
+   ![#2 Planets: colony worlds](previews/maingame-alex-2026-12-09-2145/02_planets.gif)
+
+3. **Preview #3 Faction emblems**
+
+   ![#3 Faction emblems](previews/maingame-alex-2026-12-09-2145/03_emblems.png)
+
+4. **Preview #4 Buildings: colony tile kit**
+
+   ![#4 Buildings: colony tile kit](previews/maingame-alex-2026-12-09-2145/04_buildings.gif)
+
+5. **Preview #7 Explosions**
+
+   ![#7 Explosions](previews/maingame-alex-2026-12-09-2145/07_explosions.gif)
+
+6. **Preview #9 UI choice buttons**
+
+   ![#9 UI choice buttons](previews/maingame-alex-2026-12-09-2145/09_ui.png)
+
+7. **Preview #10 Space background**
+
+   ![#10 Space background](previews/maingame-alex-2026-12-09-2145/10_background.gif)
+
 8. **Sound (#8):** on or off by default? Which of the 12 sounds go in? Is there a mute button on the main screen?
 9. **Icons (#5, #6):** where in the main game? (Systems screen resources and upgrades, stat bar, or both?)
 10. Approve the 3 new Void-rot colours for the Unmade?
@@ -118,3 +141,4 @@ Only if the user asks. Make one small-style ship per empire (see ASSET_ROADMAP �
 - [Alex] alex-2026-12-09-2137: added the main-game-maybe small faction ships (ASSET_ROADMAP §1-M, T07-M).
 - [Alex] alex-2026-12-09-2145: `previews/maingame-alex-2026-12-09-2145/`: 10 main-game before/after previews (ships, planets, emblems, buildings, resources, tech, explosions, sound page, UI buttons, background) plus the source scripts. Previews only; no game file changed.
 - [Alex] alex-2026-12-09-2245: recorded the user's decisions (approved #5, #6, #8; the rest are critical open questions); pushed AI_TOOLKIT to `main` (user OK 22:43).
+- [Alex] alex-2026-12-09-2250: critical questions now show their preview images; marked as resolve later (user 22:45).
