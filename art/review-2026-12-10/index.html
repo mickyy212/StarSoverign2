@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Sovereign review 12-10</title>
+<meta name="claude:search" content="A review board for Star Sovereign art and ending questions. Each item shows a pixel-art preview with Approve, Reject and Change buttons and a notes box, and a button copies all answers as one message. Dark starfield styling with a pixel font, like a game's approval console.">
+<style>
+/* VOICE: a game studio's sign-off console, brief and clear
+   IDEA: the game's own pixel UI panels, one per decision
+   PICTURE: each preview large, as the main thing on its card
+   COLOUR and TYPE: void navy ground, gold titles, pixel font for headings
+   LAYOUT: single column of cards, sticky answer bar at the bottom */
+@font-face{font-family:Sov;src:url(SovereignPixel.ttf)}
+:root{color-scheme:dark;--bg:#05070f;--panel:#0a1020;--line:#1b2547;--ink:#e8ecf8;--dim:#8f98b8;--gold:#ffd166;--ok:#6fdc8c;--no:#ff6a5a;--ch:#8fd3ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2{font-family:Sov,monospace;color:var(--gold);font-weight:400;line-height:1.1;margin:0}
+img{image-rendering:pixelated;max-width:100%;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{padding:28px max(5vw,16px) 8px;max-width:860px;margin:auto}
+header h1{font-size:clamp(26px,6vw,40px)}
+header p{color:var(--dim);margin:8px 0 0}
+</style>
+<header><h1>Review: 5 items</h1><p>Pick Approve, Reject or Change on each item, add a note if you like, then tap <b>Copy my answers</b> and paste it back in chat. The repo isn't updated until you send it.</p></header>
+
+<style>
+main{max-width:860px;margin:auto;padding:0 max(5vw,16px);display:grid;gap:22px}
+.card{background:var(--panel);border:2px solid var(--line);padding:18px}
+.card h2{font-size:22px}
+.tag{font:13px/1 Sov,monospace;color:var(--dim);margin-bottom:6px}
+.card>p{color:var(--dim);margin:8px 0 14px}
+.pic{background:#000;border:2px solid var(--line);padding:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid2 figure{margin:0}.grid2 figcaption{font:13px Sov,monospace;color:var(--dim);margin-top:4px}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sw div{width:76px;font:12px Sov,monospace;color:var(--dim);text-align:center}
+.sw span{display:block;height:44px;border:2px solid var(--line);margin-bottom:4px}
+.sw .new span{border-color:var(--gold)}
+canvas.spr{width:100%;max-width:420px;image-rendering:pixelated;background:#05070f;border:2px solid var(--line)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.acts button{flex:1 1 100px;min-height:44px;font:16px Sov,monospace;background:#0f1730;color:var(--ink);border:2px solid var(--line);cursor:pointer}
+.acts button:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.acts button[data-v=Approve].on{background:var(--ok);color:#05070f;border-color:var(--ok)}
+.acts button[data-v=Reject].on{background:var(--no);color:#05070f;border-color:var(--no)}
+.acts button[data-v=Change].on{background:var(--ch);color:#05070f;border-color:var(--ch)}
+textarea{width:100%;margin-top:10px;min-height:64px;font:16px system-ui;background:#05070f;color:var(--ink);border:2px solid var(--line);padding:8px}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="cards"></main>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0a1020ee;border-top:2px solid var(--line);padding:12px max(5vw,16px);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.bar span{font:14px Sov,monospace;color:var(--dim)}
+.bar button{min-height:44px;padding:0 20px;font:16px Sov,monospace;background:var(--gold);color:#05070f;border:0;cursor:pointer}
+#out{display:none;max-width:860px;margin:16px auto 0;padding:0 max(5vw,16px)}
+#out textarea{min-height:140px}
+</style>
+<div id="out"><p style="color:var(--dim)">Couldn't copy automatically. Select all of this and copy it:</p><textarea id="outt" readonly></textarea></div>
+<div class="bar"><span id="cnt">0 of 5 answered</span><button id="copy" type="button">Copy my answers</button></div>
+
+<script>
+{
+const ITEMS=[
+ {id:'CQ-03',t:'Ships: one per empire',d:'Main game. Today every empire flies the same ship in a different colour. The proposal gives each empire its own hull (same size as today), engines flicker.',h:'<div class="pic"><img src="01_ships.gif" alt="Before: one shared ship. After: four distinct empire ships."></div>'},
+ {id:'CQ-04',t:'Planets: colony worlds',d:'Main game. Today a colony is a plain banded orange disc. The proposal adds oceans and land, city lights on the night side, and a small orbiting station.',h:'<div class="pic"><img src="02_planets.gif" alt="Before: plain orange planet. After: blue-green world with city lights and a station."></div>'},
+ {id:'CQ-07',t:'Void-rot colours for the Unmade',d:'A palette ramp for the extradimensional invaders. Only the 3 gold-outlined shades are new. The light lavender is already in the game. The creature below is a mockup to show the ramp in use, not a final sprite.',h:'<div class="sw"><div class="new"><span style="background:#140a1e"></span>#140a1e new</div><div class="new"><span style="background:#3a1a52"></span>#3a1a52 new</div><div class="new"><span style="background:#7a3aa8"></span>#7a3aa8 new</div><div><span style="background:#c58bff"></span>#c58bff in game</div></div><canvas class="spr" id="spr" width="24" height="14" aria-label="Mockup Unmade creature in the Void-rot colours"></canvas>'},
+ {id:'CQ-19',t:'Olive Branch: the 4 outcomes',d:'Found while making this page: they do look different. The 12-10 audit that called them identical left out the scene\'s shot list, so that finding was wrong. The scenes are shared until the last stretch, shown here (last ~28%, Vorrani). Approve = keep them as they are.',h:'<div class="grid2"><figure><div class="pic"><img src="olive_ok-alive.gif" alt="Peace holds, envoy alive"></div><figcaption>Peace holds · envoy alive</figcaption></figure><figure><div class="pic"><img src="olive_ok-dead.gif" alt="Peace holds, envoy dead"></div><figcaption>Peace holds · envoy dead</figcaption></figure><figure><div class="pic"><img src="olive_fail-alive.gif" alt="Peace fails, envoy alive"></div><figcaption>Peace fails · envoy alive</figcaption></figure><figure><div class="pic"><img src="olive_fail-dead.gif" alt="Peace fails, envoy dead"></div><figcaption>Peace fails · envoy dead</figcaption></figure></div>'},
+ {id:'CQ-16',t:'Space background',d:'Main game. You put this on hold 12-10. Shown again since you asked. Before vs proposed starfield.',h:'<div class="pic"><img src="10_background.gif" alt="Before and after space background"></div>'}
+];
+let S={};try{S=JSON.parse(localStorage.getItem('ssrev1210')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ssrev1210',JSON.stringify(S))}catch(e){}};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const box=document.getElementById('cards');
+box.innerHTML=ITEMS.map((it,i)=>`<section class="card" id="c${i}"><div class="tag">${i+1} · ${it.id}</div><h2>${it.t}</h2><p>${it.d}</p>${it.h}<div class="acts">${['Approve','Reject','Change'].map(v=>`<button type="button" data-i="${it.id}" data-v="${v}">${v}</button>`).join('')}</div><textarea data-n="${it.id}" placeholder="Notes (optional; say what to change)"></textarea></section>`).join('');
+const paint=()=>{
+ document.querySelectorAll('.acts button').forEach(b=>b.classList.toggle('on',(S[b.dataset.i]||{}).v===b.dataset.v));
+ document.getElementById('cnt').textContent=ITEMS.filter(it=>(S[it.id]||{}).v).length+' of 5 answered'};
+document.querySelectorAll('textarea[data-n]').forEach(t=>{t.value=(S[t.dataset.n]||{}).n||'';t.addEventListener('input',()=>{S[t.dataset.n]=Object.assign(S[t.dataset.n]||{},{n:t.value});save()})});
+box.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const r=S[b.dataset.i]||{};r.v=r.v===b.dataset.v?'':b.dataset.v;S[b.dataset.i]=r;save();paint()});
+paint();
+document.getElementById('copy').addEventListener('click',async()=>{
+ const txt='Review 12-10 answers:\n'+ITEMS.map((it,i)=>{const r=S[it.id]||{};return `${i+1}. ${it.id} ${it.t}: ${r.v||'(no answer)'}${r.n?' - '+r.n.trim():''}`}).join('\n');
+ const btn=document.getElementById('copy');
+ try{await navigator.clipboard.writeText(txt);btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy my answers',1800)}
+ catch(e){document.getElementById('out').style.display='block';const o=document.getElementById('outt');o.value=txt;o.focus();o.select()}});
+// Void-rot mockup creature (invented for the swatch demo)
+const P={a:'#140a1e',b:'#3a1a52',c:'#7a3aa8',d:'#c58bff',w:'#fff4d0'};
+const R=["........aaaaaaa.........","......aabbbbbbbaa.......","....aabbcccccccbbaa.....","...abbccddcccddccbba....","..abbccdwdcccdwdccbba...","..abbcccddcccddcccbba...",".aabbcccccccccccccbbaa..","a.abbbcccbcccbcccbbba.a.","a..abbbbbbbbbbbbbbba..a.",".a..aabcb.bcb.bcbaa..a..","..a...bc..bc..bc....a...","......b...b...b.........",".....b...b...b..........","........................"];
+const cv=document.getElementById('spr'),g=cv.getContext('2d');
+R.forEach((row,y)=>[...row].forEach((ch,x)=>{if(P[ch]){g.fillStyle=P[ch];g.fillRect(x,y,1,1)}}));
+}
+</script>
+</body></html>
