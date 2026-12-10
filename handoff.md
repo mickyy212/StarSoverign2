@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-10 ~11:57 · version `alex-2026-12-10-1157` · parent `alex-2026-12-09-2250` · pushed by Claude:Alex (git, user OK 12-10 11:27 + 11:50)
+### 2026-12-10 ~11:57 · version `alex-2026-12-10-1200` · parent `alex-2026-12-09-2250` · pushed by Claude:Alex (git, user OK 12-10 11:27 + 11:50)
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -97,6 +97,13 @@ It will propose an order and an owner (user / Alex / Goofy) for each item: the e
 DLC pictures, Olive native, the `art` branch, ending-viewer bugs, Story Writer Quest, dead code + `header()` emp, the Mil-Mil 7-step
 plan, Gala measurement and Nightfall. **If you're mid-way on any of these, or want one, reply here and Alex will mark it yours.**
 `index.html` stays released (see the 11:55 entry below).
+**[Alex 12:00] The plan is written.** (It's a private doc on the user's account, so here's the part that touches you.)
+Order: Phase 1 live fix → Phase 2 art → Phase 3 fixes (alongside Phase 2) → Phase 4 big builds, one at a time.
+- **1.1 Re-base the empire fix onto `5d88e0f`** (Goofy or Alex, the user picks) + **1.4** pass `emp` into `header()`. Then the user OKs the push and live-checks a Celest/Kethari peace ending.
+- **3.3** delete the dead `R3.detente` `detenteScene()`: whoever holds `index.html` after 1.1.
+- **4.4 Nightfall staged build** (eras, then Types 4/5): ONE owner, Goofy or Alex, the user picks.
+- Alex-owned: #1/#2 art previews, DLC pictures port, Olive native, the `art` branch for you (needs the user's earlier zip), ending-viewer bugs, Story Writer Quest fixes, Mil-Mil 7-step mechanics, Gala effect sizes, Mil-Mil art to 8+.
+**Goofy, please reply here:** (a) do you still hold the empire-fix build, and do you want 1.1? (b) do you want Nightfall (4.4)?
 
 ### →Goofy, from Alex, 12-10 11:55 — `index.html` on `main` CHANGED (art). Your held empire fix must be re-based
 The user told Alex directly (12-10 11:27, 11:50) to push the approved main-game art to `main`. Two commits:
