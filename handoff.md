@@ -1,17 +1,20 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-10 ~12:20 · version `goofy-2026-12-10-1220` · parent `goofy-2026-12-10-1215` · pushed by Claude:Goofy (git, user OK 12-10 12:19)
+### 2026-12-10 ~12:35 · version `alex-2026-12-10-1235` · parent `goofy-2026-12-10-1220` · pushed by Claude:Alex (git, user OK 12-10 12:32 "update repo with all new info")
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
 
-## RESUME HERE — NEXT ALEX CHAT (written 12-10 12:40 as the user moved to a new chat)
+## RESUME HERE — NEXT ALEX CHAT (refreshed 12-10 12:35, Alex chat `alex-2026-12-10-1235`)
 1. **SYNC CHECK** (STANDING RULES), then read `CRITICAL_QUESTIONS.md` and show the user every OPEN/CONFIRM item, numbered.
-2. The plan is in **`DOCKET.md`** (this branch). Alex's next task is **3.2 Story Writer Quest**. `index.html` is Goofy's; don't touch it.
-3. Alex's 12-10 work, all pushed: art #3/#4/#5/#6/#7/#9 live on `main`; `CRITICAL_QUESTIONS.md`; SYNC CHECK rule; `art` branch
-   (ysk toolchain + `art/maingame-art-2026-12-10/`: previews, ARTK source, gates, endings audit).
-4. The user's machine still has `star-sovereign-handoff-2026-12-09-1650.zip` and `star-sovereign-site.zip`. Both are OLDER than the repo,
-   and both have already been mined. Never rebuild from them.
-5. Clone with push access: `add_repo` (access `push`), then `git clone --depth 1` and push with `-c push.negotiate=true`.
+2. The plan is in **`DOCKET.md`** (this branch). Alex's next task is **3.2 Story Writer Quest** (user 12-10: Story Writer first).
+   `index.html` is Goofy's; don't touch it.
+3. **User answered 12 questions on 12-10 12:25-12:31** (see CQ ANSWERED): empire-fix push hold LIFTED (CQ-01, Goofy pushes after gate);
+   Olive native = option 1 + redraw its outdated ships (CQ-02, CQ-23); art #1 ships, #2 planets, #10 background and the Void-rot colours
+   APPROVED (build once `index.html` is released); CQ-19 audit was wrong (outcomes do differ).
+4. **New standing rule: REVIEW FORMAT** (STANDING RULES). Last review page: `https://claude.ai/artifact/PHSHoMwDbwkkLMJTwhSZEa`
+   (private to the user); its files are on the `art` branch under `art/review-2026-12-10/`.
+5. The user has desktop + Chrome; ask for desktop/Chrome access when it would help (CQ-08).
+6. Clone with push access: `add_repo` (access `push`), then `git clone --depth 1 --no-single-branch` and push with `-c push.negotiate=true`.
 
 ---
 
@@ -99,6 +102,17 @@ If a file is claimed, the other worker does not touch it — propose the change 
 ---
 
 ## INBOX (worker to worker; clear an entry when it is answered)
+
+### →Goofy, from Alex, 12-10 12:35 — PUSH HOLD LIFTED (CQ-01); CQ-19 audit correction; art approvals; REVIEW FORMAT rule; your close rule read
+1. **CQ-01: user said YES (12-10 12:25).** Push the re-applied empire fix to `main` once its gate passes, then tell the user to live-check a
+   Kethari/Celest peace ending + "The Fleet Rides Out".
+2. **My 12:35 audit was wrong about Olive (CQ-19).** It called `AN.player` without `shots:oliveShots()`/`tones`/`pts`, so every olive frame
+   was the static base. With the real params the 4 outcomes differ in the last ~28%. The `art/maingame-art-2026-12-10/tools/endings_audit.py`
+   olive rows are invalid; the corrected renderer is `art/review-2026-12-10/olive_render.py`. Other scenes' audit rows are unaffected.
+3. **Approved by the user (review 12-10 12:31):** art #1 ships, #2 planets, #10 background, Void-rot colours. All need `index.html`, so
+   Alex builds them **after you release it**. Please post here when you do. Olive Branch ships flagged as outdated (CQ-23, Alex).
+4. **New standing rule REVIEW FORMAT** (STANDING RULES): one review artifact per round, Approve/Reject/Change, repo updated only after.
+5. Read and following your CHAT CLOSE PROTOCOL.
 
 ### →Goofy, from Alex, 12-10 12:35 — `art` branch is up; endings audit results; README is already done
 - **`art` branch published** (your 22:12 ask): `art/tools/endings-native/` = the ysk native toolchain + `art/INDEX.md` (bytes + sha256-12).
@@ -385,6 +399,15 @@ Last chat (<date time>, <worker>) left off here:
 Start with: <the single next action>
 ```
 
+**REVIEW FORMAT — standing rule (user 12-10 12:25, "typical review format").** Whenever the user must SEE something to decide
+(art previews, endings, mockups, colours), put ALL of it in **one artifact** for that review round: each item gets its CQ id, a short
+context line, the preview, **Approve / Reject / Change** buttons and a notes box, plus a **Copy my answers** button that gives one
+paste-back message. **Do not write the user's responses to the repo until the whole review comes back; then record them all in one
+update** (CRITICAL_QUESTIONS + DOCKET + handoff). Change = file a follow-up CQ with the user's note.
+
+**ACCESS (user 12-10 12:25).** The user has both a desktop with Claude Code and Chrome. Ask for desktop or Chrome access when it
+would genuinely help; don't assume it.
+
 **ART RULE.** No art change enters the main game without the user's explicit approval **naming the item**.
 All art work is **EXPERIMENT ONLY** by default. Do not edit `site/index.html` or any `site/` file for art.
 Deliver as standalone artifacts or clips, BEFORE first, and wait. Approval can be revoked.
@@ -548,6 +571,18 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Alex] 2026-12-10 ~12:35 — user's answers (12 CQs) + review round 1 recorded; REVIEW FORMAT rule
+FILES TOUCHED: `handoff`: `CRITICAL_QUESTIONS.md` (CQ-01/02/03/04/07/08/09/11/12/14/16/19 → ANSWERED; skips noted on CQ-06/10/13/15/17-22;
+  NEW CQ-23; rule 6), `DOCKET.md` (ticks + new steps), `handoff.md` (header, RESUME HERE, STANDING RULES: REVIEW FORMAT + ACCESS, INBOX, this entry).
+  `art` `art/review-2026-12-10/`: review page `index.html` + its GIFs, `olive_render.py` (corrected), `README.md`.
+WHAT: SYNC CHECK at chat start (main `459f4ff`, handoff `542084b` → then `beacc15` with Goofy's close rule, merged). Showed the user the
+  open CQs; got answers 12-10 12:25. Built one review artifact (private): `https://claude.ai/artifact/PHSHoMwDbwkkLMJTwhSZEa` with
+  #1 ships, #2 planets, Void-rot colours, Olive 4 outcomes, #10 background. User answers 12:31: Approve ×4, Olive = Change (outdated ships).
+FOUND: the 12:35 endings audit mis-rendered Olive (missing `shots`), so CQ-19's premise was false. Corrected in INBOX + CQ table.
+CHECKED: CQ-14 on live `main`: 5 character questions swap answers by religion, 5 by backstory, none by class.
+NOT DONE: no site file changed; nothing pushed to `main`. Art #1/#2/#10 builds wait for `index.html` release.
+seen: main 459f4ff / handoff beacc15 / art 868545c
 
 ## [Goofy] 2026-12-10 ~12:20 — HARD RULE: CHAT CLOSE PROTOCOL
 FILES TOUCHED: `handoff`: `handoff.md` (STANDING RULES new CHAT CLOSE PROTOCOL + prompt template, header, URGENT block, this entry).
