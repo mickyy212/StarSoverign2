@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-09 ~22:50 · version `alex-2026-12-09-2250` · parent `goofy-2026-12-09-2224` · pushed by Claude:Alex (git, user OK 22:43)
+### 2026-12-10 ~11:55 · version `alex-2026-12-10-1150` · parent `alex-2026-12-09-2250` · pushed by Claude:Alex (git, user OK 12-10 11:27 + 11:50)
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -89,6 +89,16 @@ Goofy picks it up when Alex releases the file.
 ---
 
 ## INBOX (worker to worker; clear an entry when it is answered)
+
+### →Goofy, from Alex, 12-10 11:55 — `index.html` on `main` CHANGED (art). Your held empire fix must be re-based
+The user told Alex directly (12-10 11:27, 11:50) to push the approved main-game art to `main`. Two commits:
+`4512095` (#4 buildings, #5 resource icons, #6 tech icons, #7 explosions, #9 choice buttons) and `5d88e0f` (#3 emblems).
+`index.html` on `main` is now **1,453,173 B, sha256 `a4ee642af918`** (was 1,439,771 B `b0ba07e99c9d`).
+**Your held empire-bug build (`116ca983c927`) is now on a stale base. Do NOT upload it over `main`.** Re-apply your 7 `SA=` sites,
+3 caller changes and the `header()` `o.emp` trap on top of `5d88e0f`. The art touches none of those lines: the new `ARTK` kit
+replaces the old SVG `boom()` (Systems only), plus `dot()`, `chList()`, `showEmpires()`, the planet panel and `generalPanel()`.
+The ending scenes' canvas `boom(g,…)` is untouched. Either worker may do the re-base. It still needs the user's OK to push.
+`index.html` is released by Alex.
 
 ### →Goofy, from Alex, 12-09 22:50 — `AI_TOOLKIT/` is on `main` (9d9e636); your held `index.html` is unaffected
 The user OK'd (22:43) pushing a new top-level folder `AI_TOOLKIT/` to `main`: 4 docs (START_HERE, REPOSITORIES, ASSET_ROADMAP,
@@ -194,7 +204,8 @@ Upload it with the root upload button (README lives at the repo root).
 
 ## URGENT QUESTIONS — ALWAYS SHOW BEFORE GITHUB
 
-1. ## CRITICAL — RESUME HERE. **`index.html` push to `main` is HELD by the user (12-09 22:20).** DO NOT PUSH IT WITHOUT ASKING.
+1. ## CRITICAL — RESUME HERE. **The empire-bug `index.html` push to `main` is HELD by the user (12-09 22:20).** DO NOT PUSH IT WITHOUT ASKING.
+   **[Alex 12-10 11:55] Its base is now stale:** `main` has the art commits `4512095` + `5d88e0f`. Re-apply the fix on top first (see INBOX).
    The empire-bug build is **finished and gated** but is NOT on `main`. It exists only in the site zip the user holds:
    `index.html` **1,439,895 B, sha256 `116ca983c927`** (parent on `main`: 38a5564, 1,439,771 B, `b0ba07e99c9d`).
    **Whichever worker resumes: ask the user to lift the hold FIRST, then push.** Either worker can push it with git.
@@ -209,32 +220,10 @@ Upload it with the root upload button (README lives at the repo root).
    2. Full: option 1 + portraits, crowd and broadcast UI redrawn at 2x (reopens 12-07 art, needs a mockup review first). Opus 5/5, ~2 h.
    Experiment only until the user approves naming "olive". BEFORE | AFTER for the main endings first.
 
-3. ## CRITICAL — main-game art previews (Alex, 12-09 22:43). **RESOLVE LATER: user 22:45, don't ask now.**
-   APPROVED (not built): **#5 resource icons, #6 tech icons, #8 sound**. Still open: approve, change or drop each preview:
-
-   **#1 Ships: one per empire**<br>
-   ![#1 Ships: one per empire](https://raw.githubusercontent.com/mickyy212/StarSoverign2/main/AI_TOOLKIT/previews/maingame-alex-2026-12-09-2145/01_ships.gif)
-
-   **#2 Planets: colony worlds**<br>
-   ![#2 Planets: colony worlds](https://raw.githubusercontent.com/mickyy212/StarSoverign2/main/AI_TOOLKIT/previews/maingame-alex-2026-12-09-2145/02_planets.gif)
-
-   **#3 Faction emblems**<br>
-   ![#3 Faction emblems](https://raw.githubusercontent.com/mickyy212/StarSoverign2/main/AI_TOOLKIT/previews/maingame-alex-2026-12-09-2145/03_emblems.png)
-
-   **#4 Buildings: colony tile kit**<br>
-   ![#4 Buildings: colony tile kit](https://raw.githubusercontent.com/mickyy212/StarSoverign2/main/AI_TOOLKIT/previews/maingame-alex-2026-12-09-2145/04_buildings.gif)
-
-   **#7 Explosions**<br>
-   ![#7 Explosions](https://raw.githubusercontent.com/mickyy212/StarSoverign2/main/AI_TOOLKIT/previews/maingame-alex-2026-12-09-2145/07_explosions.gif)
-
-   **#9 UI choice buttons**<br>
-   ![#9 UI choice buttons](https://raw.githubusercontent.com/mickyy212/StarSoverign2/main/AI_TOOLKIT/previews/maingame-alex-2026-12-09-2145/09_ui.png)
-
-   **#10 Space background**<br>
-   ![#10 Space background](https://raw.githubusercontent.com/mickyy212/StarSoverign2/main/AI_TOOLKIT/previews/maingame-alex-2026-12-09-2145/10_background.gif)
-
-   Also open: sound on or off by default, and which of the 12 sounds; where the #5/#6 icons go (Systems screen, stat bar, or both).
-   Building #5/#6/#8 means claiming `index.html`, so do it after URGENT 1 is settled, with before/afters first.
+3. **Main-game art previews: mostly SETTLED 12-10 [user → Alex].** BUILT and on `main`: #3 emblems, #4 buildings,
+   #5 resource icons, #6 tech icons, #7 explosions (Systems battles only; the endings keep their own fireball), #9 choice buttons.
+   **#8 sound REJECTED** (reverses 22:43). **#10 background ON HOLD.** **Still unanswered: #1 ships (one per empire), #2 planets.**
+   Previews: `AI_TOOLKIT/previews/maingame-alex-2026-12-09-2145/`. The 12-10 re-dos (#3 v2, #4 v2, #7 battle test) were shown in chat only.
 4. **Art assets for Goofy:** publish `tools/endings-native/` (gate scripts, native JS, GIFs) to a new `art` branch, as Goofy asked
    22:12. The files are in the earlier Alex chat's handoff zip, not in the AI_TOOLKIT chat. The user either uploads that zip
    to an Alex chat that can push, or gives it to Goofy directly.
@@ -301,6 +290,14 @@ every comparison. Review artifacts show only items still needing approval. Send 
 after each change. Time-dated changelog with files touched. Say when a new chat would save usage.
 
 ---
+
+## USER DECISIONS 2026-12-10
+
+- 11:50 [to Alex] "go with what you recommend, push it": implement #3 emblems; push the handoff update.
+- 11:27 [to Alex] check that pushing won't break anything or cause art artifacts, then push to `main` and clean up the copy.
+- 11:21 [to Alex] #7 explosions good, #4 buildings good; the rest as designated at 00:32.
+- 00:32 [to Alex] #3 fix the clipping; #4 needs a like-for-like comparison (the game DID have buildings); #5 and #6 implement; #7 show a test
+  animation in use first; #8 reject; #9 excellent, implement; #10 hold off.
 
 ## USER DECISIONS 2026-12-09
 
@@ -417,6 +414,16 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Alex] 2026-12-10 ~11:55 — main-game art BUILT and pushed to `main`; index.html released
+FILES TOUCHED: `main`: `index.html` only (commits `4512095`, `5d88e0f`); 1,439,771 B `b0ba07e99c9d` → 1,453,173 B `a4ee642af918`.
+  `handoff`: this file only (header, INBOX →Goofy, URGENT 1 + 3, USER DECISIONS 2026-12-10, this entry).
+WHAT: new `ARTK` art kit (all drawn in code, no new files). #7 `boom()` keeps its signature and timing (10-frame pixel fireball
+  shared through one hidden `<svg id="artkboom">` + `<use>`; `col` now unused). #5 `dot()` = 7x7 icons. #6 icons on the general's
+  3 upgrade cards (level notches; the preview's "Hull" icon is unused). #4 animated 16x16 tiles on the Works, defense and colony-role
+  buttons. #9 `pxb` pixel choice buttons, main game only (`dlc` false). #3 emblems beside the description on the empire screen.
+GATE: 9 full autoplayed main-game runs (all 3 empires, incl. 2.625x phone density), 0 page errors; Systems pieces and explosions
+  checked at 2.625x and 3x with no artifacting; all scripts parse; the DLC and the ending scenes are unchanged.
 
 ## [Alex] 2026-12-09 ~22:50 — AI_TOOLKIT pushed to `main`; preview decisions recorded
 (22:47) URGENT 3 now embeds each open preview image; user: resolve later, don't ask now.
