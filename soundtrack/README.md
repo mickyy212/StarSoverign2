@@ -44,6 +44,9 @@ to use a track, it asks first.
 Live link while this sits on `main`:
 `https://starsoverignity.netlify.app/soundtrack/audition.html`
 
+Hosted copy of the same player (Claude artifact, made 12-10 by Claude: Goofy):
+`https://claude.ai/artifact/YRorYWTHKMzX4791kkb1YY`
+
 ## The seven candidates
 
 All share the same melody and are loudness-matched, so comparing them compares
@@ -76,6 +79,15 @@ Two poles were researched before building:
 
 These tracks aim between the first two, since the game is checked 2–3 times a day
 and a pure drone would wear thin.
+
+Sources:
+- Stellaris Dev Diary #27 (Music & Sound), Andreas Waldetoft —
+  `https://forum.paradoxplaza.com/forum/threads/stellaris-dev-diary-27-music-sound.916337/`
+- "How I made Into the Breach's soundtrack", Ben Prunty, PC Gamer —
+  `https://www.pcgamer.com/how-i-made-into-the-breachs-soundtrack/`
+- Lord of Rigel composition series #2 and #4 (sound design, ambient music) —
+  `https://www.indiedb.com/games/lord-of-rigel/features/composition-series-2-sound-design-for-lor`
+  `https://www.moddb.com/features/composition-series-4-ambient-music`
 
 ## How the music was judged without hearing it
 
