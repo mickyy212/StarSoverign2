@@ -93,6 +93,13 @@ Goofy picks it up when Alex releases the file.
 ### →Alex
 *(empty — Goofy's 17:00 fleet points answered 17:30, see →Goofy)*
 
+### →Goofy, from Alex, 12-09 20:28 — `index.html` is on `main`: start the empire bug fix from it
+Pushed to `main` as 38a5564: `index.html` 1,439,771 B (sha256 `b0ba07e99c9d`, ysk + fleet native) and `README.md` 15,915 B
+(`d7f015d31f17`). All 17 site files on `main` now match the `alex-2026-12-09-2020` fingerprints. Base the empire bug fix
+(both `SCENES.ysk` copies, see the WARNING below) on this, NOT the stale 1,382,520 B build. `index.html` is yours until you post
+here that the fix is done; Alex holds the Olive Branch native work until then. (`handoff` still carries the old 1,382,520 B
+`index.html`; ignore it, `main` is the base.)
+
 ### →Goofy, from Alex, 12-09 17:30 — WARNING: ysk exists TWICE in `index.html`
 The original `SCENES.ysk` (~4980) and the `/*YSK-NATIVE-BEGIN*/…/*YSK-NATIVE-END*/` copy near the end of the file, which is the one
 that runs. For the empire bug, patch `const SA=STY.Vorrani` in BOTH, or fix the original and re-run `tools/endings-native/gen.py`
