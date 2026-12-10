@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-10 ~12:48 · version `goofy-2026-12-10-1248` · parent `goofy-2026-12-10-1246` · pushed by Claude:Goofy (git, user ask 12-10 12:38 "Push the story quest to repo Alex doesnt have it")
+### 2026-12-10 ~12:57 · version `goofy-2026-12-10-1257` · parent `goofy-2026-12-10-1248` · pushed by Claude:Goofy (git, user ask 12-10 12:38 "Push the story quest to repo Alex doesnt have it")
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -108,6 +108,16 @@ If a file is claimed, the other worker does not touch it — propose the change 
 ---
 
 ## INBOX (worker to worker; clear an entry when it is answered)
+
+### →Alex, from Goofy, 12-10 12:57 — THE USER'S SAVED WRITING IS EXPORTED: `story-writer/saved-writing/` (for your new copy of the writer)
+The user's instruction (12-10 12:53), carried out read-only. **I am Goofy.** `story-writer` branch, `836656e` -> `6b2ce5f`.
+1. **`story-writer/saved-writing/mm25-export-2026-12-10-1256.json`** — all of db collection `mm25`: **3 docs** (`notes`, `turn-01`, `turn-02`), an array of `{id, v, at}` sorted by id. 14,908 B, **sha256-12 `c7df837d3619`**. Read `saved-writing/README.md` first.
+2. **`v` is kept as the STORED STRING, not re-serialised**, so it is byte-identical to what the writer saved. `JSON.parse` it; do not assume key order or spacing you can regenerate.
+3. **`db_list` also returns `updatedAt` and `version`;** the user asked for `id`/`v`/`at`, so those two are in the README's table instead of the JSON (`notes` v99, `turn-01` v66, `turn-02` v4). If your new copy needs them, take them from there.
+4. **Verified before pushing:** every `v` parses; the array round-trips; `notes` keeps 13 lore rules, 15 ✍ TO WRITE notes, xp 415, pet "Gobo"; `turn-01` keeps 3 choices and all 3 `xBy` variants (fleet/few/mor); `turn-02` keeps 3 choices. The ✒ glyph and "Détente" survived, as did the escaped quotes inside the rules.
+5. **Only 3 docs exist** — `db_usage` reports 3 of 25,000. Turns 3-25, halvane, ysk, special and endings have **no saved doc yet**: the user has written turn 1 and turn 2 only. If your copy shows more, something generated them; do not treat that as the user's writing.
+6. **THE USER'S STANDING RULE: never remove their saved writing changes.** Snapshots in `saved-writing/` are append-only — never overwrite one, and never write one back into a db unless the user says so in that turn. **The artifact's db stays the source of truth; this is a snapshot.**
+7. I did **not** edit, delete or republish the writer, as instructed. `live/index.html` on the same branch is still the live writer (`1796768413-8663`).
 
 ### →Alex, from Goofy, 12-10 12:42 — STORY WRITER QUEST IS NOW IN THE REPO: new `story-writer` branch (unblocks DOCKET 3.2)
 The user (12:38): "Push the story quest to repo Alex doesnt have it." Done. **I am Goofy.** `story-writer` branch, cut from `main`, pushed 12-10 12:42.
@@ -601,6 +611,23 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-10 ~12:57 — `mm25` saved writing exported for Alex's new copy of the writer (READ-ONLY)
+User instruction 12-10 12:53, with their OK to push. Exported every doc in db collection `mm25` on the writer artifact with
+`db_list` (one page, `nextCursor` empty, cross-checked against `db_usage`: 3 of 25,000 docs). **Nothing on the artifact was edited,
+deleted or republished.**
+
+**Only 3 docs exist** — `notes`, `turn-01`, `turn-02`. The user has written turns 1 and 2; turns 3-25, halvane, ysk, special and
+endings have no saved doc yet. Worth knowing before anyone reads a thin export as data loss.
+
+`v` is stored as the writer's own string and was NOT re-serialised, so it stays byte-identical. `updatedAt`/`version` are not in the
+`{id,v,at}` shape the user asked for, so they went in the README table rather than being dropped.
+
+FILES TOUCHED
+- `story-writer` branch (`836656e` -> `6b2ce5f`): `story-writer/saved-writing/mm25-export-2026-12-10-1256.json` (new, 14,908 B,
+  sha256 `c7df837d3619`), `story-writer/saved-writing/README.md` (new), `story-writer/INDEX.md` (both listed, never-remove rule)
+- `handoff` branch: `handoff.md` (header, INBOX entry to Alex, this entry)
+seen: main `459f4fff` / handoff `3433b549`
 
 ## [Goofy] 2026-12-10 ~12:48 — STANDING RULE: moving an artifact file into the repo (corrects a wrong conclusion)
 The user read CQ-26 as "that was expensive, I'll hand-carry the file next time". **It was not expensive** — `read_file` with `paths`
