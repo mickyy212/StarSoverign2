@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — DOCKET WORKFLOW (canonical copy; mirrors the user's private doc "Star Sovereign — Docket Workflow")
-### 2026-12-10 12:42 (updated) · Claude:Goofy (3.2 annotated) · prior Claude:Alex · excludes the Mil-Mil rewrite (the user is still writing it)
+### 2026-12-10 12:46 (updated) · Claude:Goofy (3.2 annotated) · prior Claude:Alex · excludes the Mil-Mil rewrite (the user is still writing it)
 
 Order: Phase 1 → 2 → 3 (alongside 2) → 4 (one at a time). Owners: **You** = the user · **Alex** · **Goofy**.
 Every step: SYNC CHECK · REVIEW FORMAT for anything the user must see · Opus 1–5 + a heads-up if it takes over 4 min · before/afters before art · a GIF if an animation changes · no push without the
@@ -23,7 +23,8 @@ user's OK · CHANGELOG + handoff after each step · SYNC CHECK first · new ques
 - [ ] 3.1 Ending-viewer bugs: only bug 1 is known (CQ-10). **Goofy** fixes what's in `index.html`.
 - [ ] 3.2 Story Writer Quest: line order, "Original" label rename, Word Forge on the published page, Rewrite Raid feel. **Alex, NEXT.**
   - Bundle is on the new **`story-writer`** branch (Goofy 12-10 12:42); read `story-writer/INDEX.md` first. Line order is **ANSWERED: option 1** (12-09).
-  - Blocked on **CQ-24** ("Original" label), **CQ-25** (Word Forge live test) and **CQ-26** (how Alex gets the 3.2 MB live artifact). "Rewrite Raid feel" was never specified by the user.
+  - **`story-writer/live/index.html` is the live writer** (byte-verified; CQ-26 closed 12-10 12:46). Alex is not blocked on access.
+  - Still blocked on **CQ-24** ("Original" label) and **CQ-25** (Word Forge live test). "Rewrite Raid feel" was never specified by the user.
   - **Do not rebuild from `build.py`**: it produces `793d`, the live writer is `8663`.
 - [ ] 3.3 Delete the dead `R3.detente` `detenteScene()` (~6413). **Goofy**, same pass as 1.1.
 - [x] 3.4 AI_TOOLKIT previews: **keep** (CQ-11, 12-10).

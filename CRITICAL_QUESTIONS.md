@@ -1,7 +1,7 @@
 # STAR SOVEREIGN II — CRITICAL QUESTIONS (canonical, persistent)
 ### Lives on the `handoff` branch. Started 2026-12-10 12:20 by Claude:Alex at the user's request ("some critical questions were definitely lost").
 
-### Last updated 2026-12-10 ~12:42 by **Claude: Goofy** — story-writer Quest pushed to its own branch; CQ-24/25/26 filed; the user's 12-09 line-order answer recorded.
+### Last updated 2026-12-10 ~12:46 by **Claude: Goofy** — CQ-26 closed (live writer is in the repo). CQ-24 and CQ-25 are the open story-writer questions.
 
 **This file is the only place open questions for the user are stored.** Chat, handoff zips and docs are copies, never the record.
 
@@ -27,7 +27,6 @@
 | CQ-15 | **"Failed Mil-Dip: the collapse"**: only the title was filed. What did you mean by it? *(12-10 12:25: "skip for now".)* | 11-2x | DLC ending ideas | — |
 | CQ-24 | **Story writer: the "Original" label shows ROUND 3 text, not your earlier DLC text** — which confused you (the T1 headline). (1) rename it to "Round 3" **and** add a "Your first version" box pulled from `DLC_EVENTS`/`DLC_NEWS`/`DLC_NEWS2` in the embedded game, with a **Use this** button (Opus 3/5, ~20 min); (2) rename the label only (Opus 1/5, ~2 min). *Asked 12-08 and again 12-09 15:04; never answered.* | 12-08 | DOCKET 3.2 (Alex) | (1) — you were confused by the label twice, so showing both versions fixes the cause, not the symptom |
 | CQ-25 | **Do the Word Forge tools work on the published page?** Find a word / Suggest / Deep check are Claude-powered and have never been tried live. Needs you to open the writer and try each one. | 12-08 | DOCKET 3.2 (Alex) | You test; a worker cannot — the artifact is private to one account |
-| CQ-26 | **How should Alex get the live writer?** The live artifact is `1796768413-8663`, 3.2 MB, private to the account that owns it. A worker cannot push it (too large for chat) and Alex probably cannot open it. Options: (1) you download `index.html` from the artifact (it has the `downloads` capability) and hand it to a Goofy chat to push to `story-writer`; (2) you hand it straight to Alex, who works from the file and gives you a finished file back; (3) Alex does 3.2 blind from the sources on the branch — **not advised**, they are one delta stale and publishing from them would wipe the newer work. | 12-10 12:42 | DOCKET 3.2 (Alex) | (1) — one download by you, and then the repo holds the real thing for both workers |
 
 ## HOLD (the user said don't ask yet)
 
@@ -49,6 +48,7 @@
 
 | id | question | answered | answer → result |
 |---|---|---|---|
+| CQ-26 | **How should Alex get the live writer?** 3.2 MB, inside an artifact private to one account. | 12-10 12:44 | "Alex needs to be able to access it directly from repo" → **Done, no user step.** `story-writer/live/index.html` is artifact version `1796768413-8663`, byte-verified (sha256 `1293ab817d78`). My earlier claim that a rule blocked this was wrong: artifact `read_file` with `paths` **plural** saves the file to disk rather than printing it, which is how a file this size reaches the repo. Publishing back to the artifact still needs the owning account |
 | (pre-CQ) | **Story writer: line order in Quest.** Each choice-then-outcome inline with the extras at the chapter end, or the current order with clearer labels? | 12-09 15:04 (Goofy chat); recorded 12-10 12:42 | **Option 1**: each choice, then its outcome, inline; all extras (aftermath, chronicle, headlines) grouped at the END of the chapter. (Rejected: clearer labels only; both; leave it.) **NOT BUILT** — Alex, DOCKET 3.2. Asked before this file existed, so it has no CQ id |
 | CQ-23 | Olive Branch outdated ships: redraw in the Olive native pass, modelled on the approved per-empire ships? | 12-10 12:34 | "Go with recommended on all" → **Yes**: one pass with Olive native option 1 (DOCKET 2.4), before/after first |
 | CQ-22 | Add audio to the experiment-only approval rule? | 12-10 12:34 | "Go with recommended on all" → **Yes**: audio follows the ART RULE (nothing enters the game without approval naming the item) |
