@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-11 ~13:50 · version `goofy-2026-12-11-1350` · parent `goofy-2026-12-10-1257` · pushed by Claude:Goofy (git, user ask 12-11 13:46 "reconcile the handoff with Alex's three commits")
+### 2026-12-11 ~13:52 · version `goofy-2026-12-11-1352` · parent `goofy-2026-12-11-1350` · pushed by Claude:Goofy (git, user ask 12-11 13:46 "reconcile the handoff with Alex's three commits")
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -341,7 +341,15 @@ Upload it with the root upload button (README lives at the repo root).
 > persistent storage of them, in the repo itself"). It holds 18 open/hold/confirm items, including 3 that were LOST from this file
 > (CQ-07, CQ-08, CQ-09). The items below are kept for context. **Add new questions to that file, never only here.**
 
-> **[Goofy 12-11 13:50] NEW: the game is now ALSO on GitHub Pages**, and `main` carries a static-host mode that no
+> **[Goofy 12-11 13:52] HOSTING IS SETTLED (user 12-11 13:49). READ THIS BEFORE ANY DEPLOY OR LIVE CHECK.**
+> **Netlify is still up but its BUILDS ARE PAUSED on purpose** (saving Netlify credits while the game is under construction).
+> Netlify therefore serves a **frozen old deploy**, and **GitHub Pages — `https://mickyy212.github.io/StarSoverign2/` — is the
+> only host that reflects `main`.** Consequences both workers must honour: (a) after a push to `main`, verify on **Pages**, not
+> Netlify; (b) the Netlify Functions (`/api/scores`, Systems, Nightfall) are the frozen copy, and on Pages `offline.js` stubs
+> them with the "under construction" toast — so **online features cannot be live-tested on either host right now**;
+> (c) **never re-enable Netlify builds without asking.** CQ-27 and CQ-28 are ANSWERED.
+
+> **[Goofy 12-11 13:50] The game is now ALSO on GitHub Pages**, and `main` carries a static-host mode that no
 > handoff recorded until this entry. Nothing destructive: Netlify untouched, `netlify.toml` unchanged, `offline.js` is a
 > no-op on `*.netlify.app`. **Open with the user: CQ-27 (which host is canonical / is itch.io packaging wanted) and
 > CQ-28 (were Netlify builds actually stopped — the commit message says "check Netlify builds are stopped", but Netlify
@@ -649,7 +657,9 @@ and `https://starsoverignity.netlify.app/` still serves it too. So there are now
 (1,439,895 B, `116ca983c927`) lives only in the user's zip and its base has moved twice (`5d88e0f` -> `b6ec664`). Re-apply
 on `92440c0` per the 22:20 recipe; push hold is lifted (CQ-01).
 
-**Questions filed this turn:** CQ-27 (canonical host + itch.io), CQ-28 (Netlify builds stopped?). Both OPEN.
+**Questions filed this turn:** CQ-27, CQ-28 — **both ANSWERED by the user at 13:49, same turn:** Netlify builds are paused
+deliberately to save credits while under construction, so Netlify is a frozen deploy and **GitHub Pages is the only updating
+host**. Live checks move to Pages; online features are untestable on either host until builds resume. itch.io not wanted.
 
 FILES TOUCHED: `handoff`: `handoff.md` (header, RESUME HERE rewritten, URGENT top note, FILE OWNERSHIP breach note, this
 entry); `CRITICAL_QUESTIONS.md` (NEW CQ-27, CQ-28, Last-updated line). Nothing on `main`, `art` or `story-writer`.
