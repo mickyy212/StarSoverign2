@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-11 ~13:56 · version `goofy-2026-12-11-1356` · parent `goofy-2026-12-11-1353` · pushed by Claude:Goofy (git, user ask 12-11 13:46 "reconcile the handoff with Alex's three commits")
+### 2026-12-11 ~13:58 · version `goofy-2026-12-11-1358` · parent `goofy-2026-12-11-1356` · pushed by Claude:Goofy (git, user ask 12-11 13:46 "reconcile the handoff with Alex's three commits")
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -94,7 +94,8 @@ user's machine awake with Chrome and the extension running.
 It does **not** make the workers concurrent or give them a private channel: they share one GitHub identity
 and one browser, and anything needing a decision still goes to the user.
 
-**Still ferried by hand:** `star-sovereign-site.zip`. Site files go to `main` by the existing rules —
+**Nothing is ferried by hand any more (user 12-11 13:57).** Both workers push to the repo; `star-sovereign-site.zip` is sent
+only on an explicit ask or if the repo is unreachable. Historic note — site files used to go to `main` by these rules:
 path-scoped `/upload/main/<folder>` URLs for anything under `netlify/functions`, root upload button
 for root files.
 
@@ -328,6 +329,10 @@ Upload it with the root upload button (README lives at the repo root).
 
 ## URGENT QUESTIONS — ALWAYS SHOW BEFORE GITHUB
 
+> **[Goofy 12-11 13:58] POLICY CHANGE: NO ROUTINE FILE DELIVERY.** The user no longer wants the site zip or a handoff
+> file after each change — the repo is the delivery mechanism. Send files **only** on an explicit ask, or if the repo is
+> unreachable (then use the SITE ZIP FORMAT and say why). Full rule in STANDING RULES.
+
 > **[Goofy 12-10 12:20] NEW HARD RULE: CHAT CLOSE PROTOCOL** (STANDING RULES). When the user says they are ending a chat,
 > both workers must push everything, update this handoff, file every open question as a CQ, audit what is recoverable, and hand
 > the user a ready-to-paste new-chat prompt. It is a command, not small talk. Never ask whether they want it.
@@ -475,8 +480,15 @@ A worker CAN put a large artifact file straight into the repo. **Do not ask the 
 All art work is **EXPERIMENT ONLY** by default. Do not edit `site/index.html` or any `site/` file for art.
 Deliver as standalone artifacts or clips, BEFORE first, and wait. Approval can be revoked.
 
-**SITE ZIP FORMAT (user, 12-09 15:41).** Every site zip is `star-sovereign-site.zip`, one top-level `site/`
-folder, **all 17 canonical files, changed or not.** Never partial. List and diff contents against the last
+**NO ROUTINE FILE DELIVERY — POLICY CHANGE (user, 12-11 13:57). SUPERSEDES the 12-09 "send after each change" rule.**
+The repo is now fully integrated, so **the repo is the delivery mechanism.** Both workers:
+- **Do NOT send the site zip or a handoff file after a change.** Push to the repo and give the user the branch/commit instead.
+- **Send files only when (a) the user explicitly asks for a backup or a file, or (b) the repo is unreachable** — a push that
+  cannot be made, a clone or fetch that fails. Then fall back to the format below, and say plainly why you are sending it.
+- The user asks explicitly when they want a backup. Do not offer one every turn.
+
+**SITE ZIP FORMAT (still binding whenever a zip IS sent — user, 12-09 15:41).** Every site zip is `star-sovereign-site.zip`,
+one top-level `site/` folder, **every canonical file on `main`, changed or not** (63 files as of 12-11). Never partial. List and diff contents against the last
 known-good set before sending; name every differing and missing file in the reply.
 ```
 site/  index.html ambush.html nightfall.html thelist.html README.md manifest.json netlify.toml
@@ -506,8 +518,8 @@ act on it. This applies to chat replies, handoffs, notes and the INBOX alike.
 
 Short replies. Number every question and option. One question at a time. Rate Opus need (1-5) + ETA before
 any build; ask before anything over ~4 min. Show a recording whenever an animation changes. BEFORE first in
-every comparison. Review artifacts show only items still needing approval. Send the site zip + handoff
-after each change. Time-dated changelog with files touched. Say when a new chat would save usage.
+every comparison. Review artifacts show only items still needing approval. **Do NOT send the site zip or
+handoff file after a change (user 12-11 13:57) — see NO ROUTINE FILE DELIVERY below.** Time-dated changelog with files touched. Say when a new chat would save usage.
 
 ---
 
@@ -634,6 +646,22 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-11 ~13:58 — POLICY CHANGE: no routine site zip / handoff file; the repo is the delivery mechanism
+User 12-11 13:57: they no longer need the physical handoff or site zip now that the repo is fully integrated; if the repo
+ever becomes unreachable the old format may be used as a fallback; and **they will ask explicitly when they want a backup.**
+
+Both workers, effective now:
+1. **Stop sending the site zip and the handoff file after a change.** Push, then give the user the branch and commit.
+2. **Send files only** when the user explicitly asks, or when the repo is unreachable (push/clone/fetch failing) — and say why.
+3. The **SITE ZIP FORMAT rule still stands for any zip that IS sent**: `star-sovereign-site.zip`, one top-level `site/`,
+   every canonical file on `main`, never partial. Its file count is now **63**, not 17.
+4. Do not offer a backup every turn.
+
+This supersedes the 12-09 15:41 "send the site zip + handoff after each change" rule, which is kept above as history.
+
+FILES TOUCHED: `handoff`: `handoff.md` (STANDING RULES two places, HOW WORKERS SYNC ferry note, URGENT top note, header, this entry).
+seen: main `4df24ae` / handoff `747db6f`
 
 ## [Goofy] 2026-12-11 ~13:56 — Soundtrack audition artifact (7 tracks, art + waveform each); README live link fixed on `main`
 User 12-11 13:53: "Show me artifact with sounds plus a graphic for each and push the read me."
