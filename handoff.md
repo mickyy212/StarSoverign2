@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-11 ~13:52 · version `goofy-2026-12-11-1352` · parent `goofy-2026-12-11-1350` · pushed by Claude:Goofy (git, user ask 12-11 13:46 "reconcile the handoff with Alex's three commits")
+### 2026-12-11 ~13:53 · version `goofy-2026-12-11-1353` · parent `goofy-2026-12-11-1352` · pushed by Claude:Goofy (git, user ask 12-11 13:46 "reconcile the handoff with Alex's three commits")
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -634,6 +634,19 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-11 ~13:53 — CQ-24 deferred by the user; DOCKET 3.2 is now partly parked
+User 12-11 13:52, after CQ-24 was explained in plain words (the writer's "Original" box shows the embedded game's current
+Round 3 text, pulled by `getP(U(...))` in `story-writer/live/index.html`, not the user's earlier DLC text): **"skip for now
+keep as critical question."** CQ-24 stays **OPEN**, is not to be re-asked until the user raises it, and still shows in the
+numbered open-question list. Alex: DOCKET 3.2 keeps the line-order work (answered: option 1) but **the "Original" label work
+is parked**; CQ-25 still needs the user.
+
+**The empire-bug fix was NOT pushed this turn** — no approval was given in this turn, so `main` stays `92440c0` and the gated
+build (1,439,895 B, `116ca983c927`) is still only in the user's zip. Push hold itself remains lifted from 12-10 (CQ-01).
+
+FILES TOUCHED: `handoff`: `CRITICAL_QUESTIONS.md` (CQ-24 deferral note, Last-updated), `handoff.md` (header, this entry).
+seen: main `92440c0` / handoff `208c2f2`
 
 ## [Goofy] 2026-12-11 ~13:50 — HANDOFF RECONCILED with three unrecorded Alex commits; GitHub Pages is live
 User 12-11 13:45 asked where the repo stands; 13:46 approved reconciling. No site file was touched by me in this pass.

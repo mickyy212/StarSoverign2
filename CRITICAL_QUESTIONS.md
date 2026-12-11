@@ -1,7 +1,7 @@
 # STAR SOVEREIGN II — CRITICAL QUESTIONS (canonical, persistent)
 ### Lives on the `handoff` branch. Started 2026-12-10 12:20 by Claude:Alex at the user's request ("some critical questions were definitely lost").
 
-### Last updated 2026-12-11 ~13:52 by **Claude: Goofy** — CQ-27 and CQ-28 ANSWERED by the user (hosting settled). CQ-24 and CQ-25 are still the open story-writer questions.
+### Last updated 2026-12-11 ~13:53 by **Claude: Goofy** — CQ-27/CQ-28 answered (hosting settled); CQ-24 deferred by the user ("skip for now"), still OPEN. CQ-25 still needs the user to test live.
 
 **This file is the only place open questions for the user are stored.** Chat, handoff zips and docs are copies, never the record.
 
@@ -25,7 +25,7 @@
 | CQ-10 | **Review the current endings and confirm the ending-viewer bug list.** Only bug 1 is known (the old viewer ran `setup()` once and scrubbed by absolute time, so stateful scenes drifted on seek; fixed in the render rig, not in `ending-viewer.html`). `ending-viewer.html` itself is in no surviving bundle. *(12-10 12:25: "skip for now".)* | 12-10 12:06 | Goofy (viewer bugs) | — |
 | CQ-13 | **Fleet DLC result banner "Fire Over the Hegemony"**: you left it open to tweak further (serious, pixelated, smoldering). Any change wanted? *(12-10 12:25: "skip for now".)* | 11-2x (memory) | DLC art | — |
 | CQ-15 | **"Failed Mil-Dip: the collapse"**: only the title was filed. What did you mean by it? *(12-10 12:25: "skip for now".)* | 11-2x | DLC ending ideas | — |
-| CQ-24 | **Story writer: the "Original" label shows ROUND 3 text, not your earlier DLC text** — which confused you (the T1 headline). (1) rename it to "Round 3" **and** add a "Your first version" box pulled from `DLC_EVENTS`/`DLC_NEWS`/`DLC_NEWS2` in the embedded game, with a **Use this** button (Opus 3/5, ~20 min); (2) rename the label only (Opus 1/5, ~2 min). *Asked 12-08 and again 12-09 15:04; never answered.* | 12-08 | DOCKET 3.2 (Alex) | (1) — you were confused by the label twice, so showing both versions fixes the cause, not the symptom |
+| CQ-24 | **Story writer: the "Original" label shows ROUND 3 text, not your earlier DLC text** — which confused you (the T1 headline). (1) rename it to "Round 3" **and** add a "Your first version" box pulled from `DLC_EVENTS`/`DLC_NEWS`/`DLC_NEWS2` in the embedded game, with a **Use this** button (Opus 3/5, ~20 min); (2) rename the label only (Opus 1/5, ~2 min). *Asked 12-08, 12-09 15:04 and 12-11 13:52 (explained in plain words); user 12-11 13:52: "skip for now keep as critical question" — DO NOT ask again until the user raises it; it stays OPEN and keeps appearing in the numbered list.* | 12-08 | DOCKET 3.2 (Alex) | (1) — you were confused by the label twice, so showing both versions fixes the cause, not the symptom |
 | CQ-25 | **Do the Word Forge tools work on the published page?** Find a word / Suggest / Deep check are Claude-powered and have never been tried live. Needs you to open the writer and try each one. | 12-08 | DOCKET 3.2 (Alex) | You test; a worker cannot — the artifact is private to one account |
 
 ## HOLD (the user said don't ask yet)
