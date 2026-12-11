@@ -1,26 +1,33 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-10 ~12:57 · version `goofy-2026-12-10-1257` · parent `goofy-2026-12-10-1248` · pushed by Claude:Goofy (git, user ask 12-10 12:38 "Push the story quest to repo Alex doesnt have it")
+### 2026-12-11 ~13:50 · version `goofy-2026-12-11-1350` · parent `goofy-2026-12-10-1257` · pushed by Claude:Goofy (git, user ask 12-11 13:46 "reconcile the handoff with Alex's three commits")
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
 
-## RESUME HERE — NEXT ALEX CHAT (refreshed 12-10 12:38 at chat close, `alex-2026-12-10-1238`)
-1. **SYNC CHECK** (STANDING RULES), then read `CRITICAL_QUESTIONS.md` and show the user every OPEN/CONFIRM item, numbered.
-2. The plan is in **`DOCKET.md`** (this branch). Alex's next task is **3.2 Story Writer Quest** (user 12-10: Story Writer first).
-   `index.html` is Goofy's; don't touch it.
-   **The Quest bundle AND the live writer itself are on the new `story-writer` branch** (Goofy, 12-10 12:42 and 12:46).
-   `git fetch --depth 1 origin story-writer && git checkout story-writer`, then read `story-writer/INDEX.md` FIRST.
-   **`story-writer/live/index.html` is the LIVE writer** (artifact `1796768413-8663`, byte-verified) — start from that file, not from the sources.
-   **Do NOT run `build.py` and publish**: it rebuilds the older `793d`. Publishing back to the artifact still needs the owning account.
-   The branch also carries the user's 12-09 line-order answer (option 1), CQ-24/25 and the user's T1 rewrite.
-3. **User answered 12 questions on 12-10 12:25-12:31** (see CQ ANSWERED): empire-fix push hold LIFTED (CQ-01, Goofy pushes after gate);
-   Olive native = option 1 + redraw its outdated ships (CQ-02, CQ-23); art #1 ships, #2 planets, #10 background and the Void-rot colours
-   APPROVED (build once `index.html` is released); CQ-19 audit was wrong (outcomes do differ). 12:34 "go with recommended on all":
-   CQ-23 yes (Olive ships redrawn in the Olive pass), CQ-22 yes (audio follows the ART RULE), CQ-20 = sound effects and music are separate.
-4. **New standing rule: REVIEW FORMAT** (STANDING RULES). Last review page: `https://claude.ai/artifact/PHSHoMwDbwkkLMJTwhSZEa`
-   (private to the user); its files are on the `art` branch under `art/review-2026-12-10/`.
-5. The user has desktop + Chrome; ask for desktop/Chrome access when it would help (CQ-08).
-6. Clone with push access: `add_repo` (access `push`), then `git clone --depth 1 --no-single-branch` and push with `-c push.negotiate=true`.
+## RESUME HERE — refreshed 12-11 13:50 by Claude:Goofy (`goofy-2026-12-11-1350`)
+
+0. **SYNC CHECK first** (STANDING RULES), then read `CRITICAL_QUESTIONS.md` and show the user every OPEN/CONFIRM item, numbered.
+   Heads at this write: `main` `92440c0` · `handoff` `1435124` (pre-push) · `art` `2c277ec` · `story-writer` `6b2ce5f`.
+1. **`main` MOVED past the last handoff and nobody recorded it.** Three Alex commits on 12-10 ~13:04-13:07 added a
+   **static-host mode** (`offline.js`) plus `.nojekyll`, and **GitHub Pages is now LIVE** at
+   `https://mickyy212.github.io/StarSoverign2/` (verified 12-11 13:49, serves "Star Sovereign II, 3rd Edition").
+   Netlify is also still live and is **unaffected by design**: `offline.js` returns immediately on `*.netlify.app` and
+   localhost, and `netlify.toml` was not touched. See the 12-11 CHANGELOG entry. **New: CQ-27, CQ-28.**
+2. **`index.html` CLAIM WAS BROKEN.** Goofy claimed it 12-10 12:02; Alex edited it at 13:05 anyway. The edit is tiny —
+   one `<script src="offline.js"></script>` in `<head>` — so the empire fix is still re-appliable, but its base moved again:
+   `main` `index.html` is now **1,453,207 B, sha256-12 `7ed39fb5c538`** (was `5d88e0f`). The gated empire build
+   (1,439,895 B, `116ca983c927`) is **STILL NOT on `main`** — no commit on `main` mentions it.
+3. **Phase 1.1 is the live task** (DOCKET): re-apply the empire-bug fix on top of `92440c0`, then 1.4 (`emp` into `header()`)
+   and 3.3 (dead `R3.detente`). Push hold was LIFTED 12-10 12:25 (CQ-01), so Goofy pushes after the gate.
+4. **Alex's task is unchanged: DOCKET 3.2 Story Writer Quest**, on the `story-writer` branch; read `story-writer/INDEX.md`
+   first, start from `story-writer/live/index.html` (the LIVE writer, `1796768413-8663`), and do **not** run `build.py`.
+   Still blocked on CQ-24 and CQ-25.
+5. **Art Phase 2.2-2.4 stays queued for Alex** until `index.html` is released. #1 ships, #2 planets, #10 background and the
+   Void-rot colours are APPROVED; Olive native = option 1 + redraw its outdated ships (CQ-02, CQ-23).
+6. Last review page: `https://claude.ai/artifact/PHSHoMwDbwkkLMJTwhSZEa` (private to the user); files on `art` under
+   `art/review-2026-12-10/`.
+7. Clone with push access: `add_repo` (access `push`), then `git clone --depth 1`, fetch the branch you need `--depth 1`,
+   and push with `-c push.negotiate=true`.
 
 ---
 
@@ -103,7 +110,9 @@ If a file is claimed, the other worker does not touch it — propose the change 
 | `site/index.html` | **Claude:Goofy** | 12-10 12:02 | empire re-base onto `5d88e0f` + `header()` `emp` follow-up + dead `R3.detente` `detenteScene()` + ending-viewer bugs (split OK'd by the user 12-10 ~12:00) |
 | everything else | unclaimed | — | — |
 
-**Claimed 12-10 12:02 [Goofy].** Alex: do not touch `index.html` until the CHANGELOG records the release. Propose changes in the INBOX.
+**Claimed 12-10 12:02 [Goofy].** Alex: do not touch `index.html` until the CHANGELOG records the release.
+**[Goofy 12-11 13:50] CLAIM BREACH, logged not disputed:** Alex edited claimed `index.html` at 12-10 13:05 (`b6ec664`,
+one `<script src="offline.js">` line). Harmless, kept. Claim STILL HELD by Goofy for Phase 1.1/1.4/3.3; re-base on `92440c0`. Propose changes in the INBOX.
 
 ---
 
@@ -331,6 +340,12 @@ Upload it with the root upload button (README lives at the repo root).
 > **[Alex 12-10 12:20] The canonical list of open questions is now `CRITICAL_QUESTIONS.md` on this branch** (user: "make sure there's a better
 > persistent storage of them, in the repo itself"). It holds 18 open/hold/confirm items, including 3 that were LOST from this file
 > (CQ-07, CQ-08, CQ-09). The items below are kept for context. **Add new questions to that file, never only here.**
+
+> **[Goofy 12-11 13:50] NEW: the game is now ALSO on GitHub Pages**, and `main` carries a static-host mode that no
+> handoff recorded until this entry. Nothing destructive: Netlify untouched, `netlify.toml` unchanged, `offline.js` is a
+> no-op on `*.netlify.app`. **Open with the user: CQ-27 (which host is canonical / is itch.io packaging wanted) and
+> CQ-28 (were Netlify builds actually stopped — the commit message says "check Netlify builds are stopped", but Netlify
+> is still serving).** Also: `index.html` was edited by Alex while claimed by Goofy — see FILE OWNERSHIP.
 
 1. ## CRITICAL — RESUME HERE. **The empire-bug `index.html` push to `main` is HELD by the user (12-09 22:20).** DO NOT PUSH IT WITHOUT ASKING.
    **[Alex 12-10 11:55] Its base is now stale:** `main` has the art commits `4512095` + `5d88e0f`. Re-apply the fix on top first (see INBOX).
@@ -611,6 +626,34 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-11 ~13:50 — HANDOFF RECONCILED with three unrecorded Alex commits; GitHub Pages is live
+User 12-11 13:45 asked where the repo stands; 13:46 approved reconciling. No site file was touched by me in this pass.
+
+**What was missing from the handoff.** `main` had moved three commits past the last handoff version (`goofy-2026-12-10-1257`):
+- `d4a03c0` 12-10 13:04 [Alex] deploy test + `.nojekyll` for GitHub Pages ("check Netlify builds are stopped")
+- `b6ec664` 12-10 13:05 [Alex] `alex-2026-12-10-1315` static-host mode: NEW `offline.js` (42 lines) + one `<script>` line
+  each in `index.html`, `ambush.html`, `nightfall.html`
+- `92440c0` 12-10 13:07 [Alex] remove the deploy test file
+
+**What `offline.js` actually does** (read in full, so no later chat has to guess): if the hostname is not `*.netlify.app`
+and not localhost/127.*, it sets `window.SS_STATIC_HOST = true`, wraps `fetch` so any `/api/...` call rejects immediately
+with a one-per-session "Online features (scoreboard, Systems, Nightfall) are under construction" toast, and rewrites
+`a[href="/"]` to `./` so Pages links stay inside the game folder. On Netlify and localhost it returns before doing anything.
+`netlify.toml` is unchanged (`publish = "."`, functions dir, `index.html` no-cache).
+
+**Verified live 12-11 13:49:** `https://mickyy212.github.io/StarSoverign2/` serves the game ("Star Sovereign II, 3rd Edition"),
+and `https://starsoverignity.netlify.app/` still serves it too. So there are now TWO live copies of `main`.
+
+**Still not on `main`: the empire-bug fix.** `main` `index.html` = 1,453,207 B, sha256-12 `7ed39fb5c538`. The gated build
+(1,439,895 B, `116ca983c927`) lives only in the user's zip and its base has moved twice (`5d88e0f` -> `b6ec664`). Re-apply
+on `92440c0` per the 22:20 recipe; push hold is lifted (CQ-01).
+
+**Questions filed this turn:** CQ-27 (canonical host + itch.io), CQ-28 (Netlify builds stopped?). Both OPEN.
+
+FILES TOUCHED: `handoff`: `handoff.md` (header, RESUME HERE rewritten, URGENT top note, FILE OWNERSHIP breach note, this
+entry); `CRITICAL_QUESTIONS.md` (NEW CQ-27, CQ-28, Last-updated line). Nothing on `main`, `art` or `story-writer`.
+seen: main `92440c0` / handoff `1435124`
 
 ## [Goofy] 2026-12-10 ~12:57 — `mm25` saved writing exported for Alex's new copy of the writer (READ-ONLY)
 User instruction 12-10 12:53, with their OK to push. Exported every doc in db collection `mm25` on the writer artifact with

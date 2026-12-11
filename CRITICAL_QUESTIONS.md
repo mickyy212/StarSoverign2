@@ -1,7 +1,7 @@
 # STAR SOVEREIGN II — CRITICAL QUESTIONS (canonical, persistent)
 ### Lives on the `handoff` branch. Started 2026-12-10 12:20 by Claude:Alex at the user's request ("some critical questions were definitely lost").
 
-### Last updated 2026-12-10 ~12:46 by **Claude: Goofy** — CQ-26 closed (live writer is in the repo). CQ-24 and CQ-25 are the open story-writer questions.
+### Last updated 2026-12-11 ~13:50 by **Claude: Goofy** — NEW CQ-27, CQ-28 (hosting: GitHub Pages went live on 12-10 and no handoff recorded it). CQ-24 and CQ-25 are still the open story-writer questions.
 
 **This file is the only place open questions for the user are stored.** Chat, handoff zips and docs are copies, never the record.
 
@@ -26,6 +26,8 @@
 | CQ-13 | **Fleet DLC result banner "Fire Over the Hegemony"**: you left it open to tweak further (serious, pixelated, smoldering). Any change wanted? *(12-10 12:25: "skip for now".)* | 11-2x (memory) | DLC art | — |
 | CQ-15 | **"Failed Mil-Dip: the collapse"**: only the title was filed. What did you mean by it? *(12-10 12:25: "skip for now".)* | 11-2x | DLC ending ideas | — |
 | CQ-24 | **Story writer: the "Original" label shows ROUND 3 text, not your earlier DLC text** — which confused you (the T1 headline). (1) rename it to "Round 3" **and** add a "Your first version" box pulled from `DLC_EVENTS`/`DLC_NEWS`/`DLC_NEWS2` in the embedded game, with a **Use this** button (Opus 3/5, ~20 min); (2) rename the label only (Opus 1/5, ~2 min). *Asked 12-08 and again 12-09 15:04; never answered.* | 12-08 | DOCKET 3.2 (Alex) | (1) — you were confused by the label twice, so showing both versions fixes the cause, not the symptom |
+| CQ-27 | **Which host is canonical now, and do you want an itch.io build?** On 12-10 Alex added a static-host mode and `.nojekyll`, and **GitHub Pages is live** (`https://mickyy212.github.io/StarSoverign2/`) alongside Netlify (`https://starsoverignity.netlify.app/`). Two live copies of `main`. Did you ask for this? Which one do you send people to, and should the itch.io packaging actually be built? | 12-11 13:50 | hosting, any deploy instruction in the handoff | Keep **Netlify canonical** (it is the only one with the Functions, so scoreboard/Systems/Nightfall work there); treat Pages as a no-server mirror. Say so once and both workers stop re-asking |
+| CQ-28 | **Did you stop the Netlify builds?** Alex's commit `d4a03c0` says "check Netlify builds are stopped", but Netlify is still serving the current `main` (checked 12-11 13:49). Either builds are still on, or it is serving the last deploy. Which did you intend? | 12-11 13:50 | CQ-27, and whether `netlify/functions` work is still worth doing | Leave Netlify building — stopping it kills the online features, which is a bigger change than the mirror was |
 | CQ-25 | **Do the Word Forge tools work on the published page?** Find a word / Suggest / Deep check are Claude-powered and have never been tried live. Needs you to open the writer and try each one. | 12-08 | DOCKET 3.2 (Alex) | You test; a worker cannot — the artifact is private to one account |
 
 ## HOLD (the user said don't ask yet)
