@@ -1,7 +1,7 @@
 # STAR SOVEREIGN II — CRITICAL QUESTIONS (canonical, persistent)
 ### Lives on the `handoff` branch. Started 2026-12-10 12:20 by Claude:Alex at the user's request ("some critical questions were definitely lost").
 
-### Last updated 2026-12-11 ~13:53 by **Claude: Goofy** — CQ-27/CQ-28 answered (hosting settled); CQ-24 deferred by the user ("skip for now"), still OPEN. CQ-25 still needs the user to test live.
+### Last updated 2026-12-11 ~14:16 by **Claude: Goofy** — soundtrack round 2 researched and built; CQ-21 restated, NEW CQ-29/CQ-30/CQ-31. Earlier note: — CQ-27/CQ-28 answered (hosting settled); CQ-24 deferred by the user ("skip for now"), still OPEN. CQ-25 still needs the user to test live.
 
 **This file is the only place open questions for the user are stored.** Chat, handoff zips and docs are copies, never the record.
 
@@ -26,6 +26,9 @@
 | CQ-13 | **Fleet DLC result banner "Fire Over the Hegemony"**: you left it open to tweak further (serious, pixelated, smoldering). Any change wanted? *(12-10 12:25: "skip for now".)* | 11-2x (memory) | DLC art | — |
 | CQ-15 | **"Failed Mil-Dip: the collapse"**: only the title was filed. What did you mean by it? *(12-10 12:25: "skip for now".)* | 11-2x | DLC ending ideas | — |
 | CQ-24 | **Story writer: the "Original" label shows ROUND 3 text, not your earlier DLC text** — which confused you (the T1 headline). (1) rename it to "Round 3" **and** add a "Your first version" box pulled from `DLC_EVENTS`/`DLC_NEWS`/`DLC_NEWS2` in the embedded game, with a **Use this** button (Opus 3/5, ~20 min); (2) rename the label only (Opus 1/5, ~2 min). *Asked 12-08, 12-09 15:04 and 12-11 13:52 (explained in plain words); user 12-11 13:52: "skip for now keep as critical question" — DO NOT ask again until the user raises it; it stays OPEN and keeps appearing in the numbered list.* | 12-08 | DOCKET 3.2 (Alex) | (1) — you were confused by the label twice, so showing both versions fixes the cause, not the symptom |
+| CQ-29 | **Should the round-2 audio be committed to the repo?** The nine tracks plus six stem files are **40 MB of mp3**. `src/variants2.py` regenerates them bit-identically, so the repo can stay lean — but then only the artifact can play them, and GitHub Pages (the only live host) cannot. | 12-11 14:16 | whether `soundtrack/audition.html` on Pages can play round 2 | Commit the chosen track(s) only, once you pick — not all 15 files |
+| CQ-30 | **Music default on or off, and does it follow the existing sound setting?** Browsers block autoplay, so music must start on a real click; the first menu click is the natural hook. Note preview #8 "sound effects" was rejected 12-10, and CQ-20 settled that music is a separate question. | 12-11 14:16 | any wiring of audio into the game | Default ON at low volume with a persistent mute, but give music its own control, separate from sound effects |
+| CQ-31 | **Fix the three flagged measurements before you choose, or after?** #9 choir swings 9.96 (target 1.5–4) and drops near silence mid-loop; #11 march centroid 3206 Hz (target 1800–2600) is bright and thin; #13 unmade leans hard on the sub band. | 12-11 14:16 | round-2 polish | After — pick first, then I fix only what you keep |
 | CQ-25 | **Do the Word Forge tools work on the published page?** Find a word / Suggest / Deep check are Claude-powered and have never been tried live. Needs you to open the writer and try each one. | 12-08 | DOCKET 3.2 (Alex) | You test; a worker cannot — the artifact is private to one account |
 
 ## HOLD (the user said don't ask yet)
@@ -40,7 +43,7 @@
 |---|---|---|
 | CQ-17 | **Text-heavy UI screens: one large illustration each?** Open at the end of the 12-07 "DLC work resume" chat. | DLC art rounds may have decided it. |
 | CQ-18 | **Strike-first abuse protection + breaking the dominant "calm" play pattern**: which of the numbered options (bonus caps, a ~70% odds cap, Hawks pushback after 3 calm moves, mixing rewards, Mor adapting)? Asked 12-05. | Later Mil-Mil balance work may have picked some. |
-| CQ-21 | **Which of the seven soundtrack candidates, if any?** 1 Current · 2 Darker ambient · 3 Pulse in 7/8 · 4a Dorian · 4b Phrygian · 5a Map-calm + 5b War-tense (a pair). Asked by Goofy 12-10 11:33; the user asked for all seven as samples and had not chosen when the work was saved. | Audition page: `soundtrack/audition.html` on `main`. Claude cannot hear — the measurements confirm structure only, a human ear has to pick. |
+| CQ-21 | **Which soundtrack track, if any — now 16 candidates, not 7.** Round 2 (12-11) added nine long-form tracks and an adaptive five-stem bed. Recommendation: the **adaptive bed**, with #6 long-form aeolian as the fallback if one fixed track is wanted; #7 endings, #14 war, #12 discovery. | Round-2 audition page (every track + the working bed + round 1): `https://claude.ai/artifact/TwqUyHvoWmKYQAEwqFNevt`. Round 1 page: `soundtrack/audition.html` on `main`. Claude cannot hear — measurements confirm structure only, a human ear has to pick. |
 
 ---
 

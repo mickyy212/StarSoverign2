@@ -647,6 +647,47 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 
 ## CHANGELOG (newest first, all workers)
 
+## [Goofy] 2026-12-11 ~14:16 — SOUNDTRACK ROUND 2: research, nine new tracks, an adaptive five-stem bed
+User 12-11 13:59: at least ten minutes of research into Stellaris's music, synth music and effective sci-fi
+soundtracks, then report back with more variety. Research notes with every source are on `main` in
+**`soundtrack/RESEARCH-2026-12-11.md`** — read that before touching audio again.
+
+**The finding that mattered:** round-1 loops were **21–32 seconds**. Guidance is minutes, not seconds, before a
+loop repeats. Round 2 runs **2:05–4:45**. Fatigue comes from landmarks, spectral buildup and dynamic stasis, so
+every round-2 track has unequal phrase lengths, instrumentation that rotates pass to pass, irregular fills,
+transposed passes, a slow filter movement across the body, a reverb swell peaking mid-loop, and **flat dynamics
+at the loop boundary**. Reverb is a **circular** convolution so the tail wraps into the start; drones are snapped
+to whole cycles over the loop; full-length filtering is FFT-domain because a causal IIR leaves a seam transient.
+
+**New tracks** (`soundtrack/src/variants2.py`, fixed seeds, regenerates bit-identically): #6 long-form aeolian
+(4:45, eight unequal passes), #7 Vangelis brass (CS-80 recipe: two detuned saws, per-note filter envelope, 3.4 s
+hall), #8 Oldfield ostinato (bells in eighths against a second line in fives), #9 choir + orchestral, #10 frame
+drum in 9/8 with a double reed, #11 march in 5/4 mixolydian, #12 discovery in lydian, #13 the Unmade in locrian
+(melody kept — the Into the Breach warning), #14 long-form war in phrygian.
+
+**The adaptive bed is the real answer to "one track or music by state":** `stems()` renders drone / pad / arp /
+pulse / lead at one tempo and length, balanced to stand alone, plus a reference mix. Vertical layering — all
+layers run in sync, game state drives the gains. **It works in the audition page**, with Map / Thinking /
+Rising / War presets. No middleware needed; in a browser it is looping audio elements with gain control.
+
+**Audition page (round 2 + the bed + round 1 for comparison):** `https://claude.ai/artifact/TwqUyHvoWmKYQAEwqFNevt`
+Each card carries a bespoke pixel scene, the measured envelope and spectrum, and amber chips on any measurement
+outside target. `main` `1cc2482`.
+
+**Flagged, not hidden:** #9 swing 9.96 (target 1.5–4, drops near silence mid-loop); #11 centroid 3206 Hz (target
+1800–2600, bright and thin); #13 heavy on sub; `stem-drone` join 0.025 vs typical step 0.006 — the only layer
+that may tick. Claude cannot hear any of it.
+
+**Audio is NOT in the repo** — 40 MB of mp3. It lives in the artifact; the script rebuilds it. **CQ-29** asks
+whether to commit it. **CQ-30** = default on/off and whether music follows the sound setting. **CQ-31** = fix the
+flagged three before or after the pick. **CQ-21 restated: 16 candidates now, not 7.** Nothing is wired into the
+game; the ART/AUDIO RULE still holds.
+
+FILES TOUCHED: `main`: NEW `soundtrack/RESEARCH-2026-12-11.md`, NEW `soundtrack/src/variants2.py`, NEW
+`soundtrack/src/variant2-metrics.json`, NEW `soundtrack/src/shapes2.json`, `soundtrack/README.md`.
+`handoff`: `CRITICAL_QUESTIONS.md` (CQ-21 restated, NEW CQ-29/30/31), `handoff.md` (header, this entry).
+seen: main `1cc2482` / handoff `bbc5961`
+
 ## [Goofy] 2026-12-11 ~13:58 — POLICY CHANGE: no routine site zip / handoff file; the repo is the delivery mechanism
 User 12-11 13:57: they no longer need the physical handoff or site zip now that the repo is fully integrated; if the repo
 ever becomes unreachable the old format may be used as a fallback; and **they will ask explicitly when they want a backup.**
