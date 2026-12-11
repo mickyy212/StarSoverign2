@@ -517,7 +517,10 @@ or "let me know". The user runs two Claude accounts and a bare "me" is ambiguous
 act on it. This applies to chat replies, handoffs, notes and the INBOX alike.
 
 Short replies. Number every question and option. One question at a time. Rate Opus need (1-5) + ETA before
-any build; ask before anything over ~4 min. Show a recording whenever an animation changes. BEFORE first in
+any build; ask before anything over ~4 min. **Do NOT report estimate-vs-actual timing in chat or correct
+yourself about it (user 12-11 14:22)** — log the estimate data to the Duet repo (`mickyy212/Duet-`, branch
+`main`) silently and automatically at chat close / when switching chats, as part of the CHAT CLOSE PROTOCOL.
+Only measure or discuss timing in chat if the user raises Duet and assigns it. Show a recording whenever an animation changes. BEFORE first in
 every comparison. Review artifacts show only items still needing approval. **Do NOT send the site zip or
 handoff file after a change (user 12-11 13:57) — see NO ROUTINE FILE DELIVERY below.** Time-dated changelog with files touched. Say when a new chat would save usage.
 
@@ -646,6 +649,17 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-11 ~14:24 — RULE: no estimate-vs-actual talk in chat; it goes to the Duet repo at chat close
+User 12-11 14:22. Both workers: keep the Opus rating and the ETA before a build, and keep asking before anything
+over ~4 min — but **stop reporting how long things actually took against the estimate, and stop correcting
+yourself about it in chat.** Instead, at chat close / when switching chats, **silently and automatically** log
+the estimate data to the Duet repo (`https://github.com/mickyy212/Duet-`, branch `main`), the repo the user made
+for Claude Duet's usage measurements. Do not announce it, do not ask. Measure or discuss timing in chat only if
+the user raises Duet and assigns that task. Added to the CHAT CLOSE PROTOCOL's step 1 in effect.
+
+FILES TOUCHED: `handoff`: `handoff.md` (STANDING RULES, header, this entry).
+seen: main `1cc2482` / handoff `0512464`
 
 ## [Goofy] 2026-12-11 ~14:22 — MAIN GAME + the recommended mix, as a standalone EXPERIMENT artifact
 User 12-11 14:18: "build an artifact with main game only recommended mix of the new audios for me to look at."
