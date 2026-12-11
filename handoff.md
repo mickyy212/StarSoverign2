@@ -526,8 +526,10 @@ Short replies. Number every question and option. One question at a time. Rate Op
 any build; ask before anything over ~4 min. **Do NOT report estimate-vs-actual timing in chat or correct
 yourself about it (user 12-11 14:22)** — estimate logging is **OFF BY DEFAULT (user 12-11 16:22)** —
 log NOTHING to the Duet repo unless the user turns on **ETA mode**. When ETA mode is on, at chat close /
-when switching chats do **ONE minimal check-through followed by ONE silent push** to `mickyy212/Duet-`, as
-part of the CHAT CLOSE PROTOCOL. **Minimal usage:** no per-action measuring during the chat, no extra reads,
+when switching chats do **ONE minimal check-through followed by ONE silent push** to `mickyy212/Duet-` (push
+`main` AND `claude/project-thread-w7kn1k` identically, per that repo's CLAUDE.md), as part of the CHAT CLOSE
+PROTOCOL, and **end the chat with a two-sentence summary of how accurate that chat's ETAs were** (user
+12-11 16:23) — that summary is the one exception to the no-timing-talk rule. **Minimal usage:** no per-action measuring during the chat, no extra reads,
 no second push, no announcement. Only measure or discuss timing in chat if the user raises Duet and assigns it. Show a recording whenever an animation changes. BEFORE first in
 every comparison. Review artifacts show only items still needing approval. **Do NOT send the site zip or
 handoff file after a change (user 12-11 13:57) — see NO ROUTINE FILE DELIVERY below.** Time-dated changelog with files touched. Say when a new chat would save usage.
@@ -657,6 +659,19 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-11 ~16:25 — ETA mode: adds a two-sentence accuracy summary at chat end; Duet repo updated
+User 12-11 16:23. With **ETA mode ON**, the chat ends with a two-sentence summary of how accurate that chat's
+ETAs were — the single exception to "no timing talk in chat". With ETA mode OFF (the default) nothing is logged
+and nothing is said.
+
+Pushed the same rule to the Duet repo (`mickyy212/Duet-` `d93e642`, both `main` and
+`claude/project-thread-w7kn1k`, identical as its CLAUDE.md requires), scoped so it does not touch Duet Channel
+1's own measuring or its Tracker mode. On the 14:27 push flagged earlier: Channel 1 has since built on it and
+both branches are level, so nothing needs fixing unless the user wants it reverted.
+
+FILES TOUCHED: `handoff`: `handoff.md` (STANDING RULES, header, this entry). Duet repo: `handoff.md`.
+seen: main `c225ba8` / handoff `07cce8f` / duet `d93e642`
 
 ## [Goofy] 2026-12-11 ~16:23 — Duet estimate logging is now OFF BY DEFAULT; "ETA mode" turns it on
 User 12-11 16:22. Supersedes the 14:22 and 14:25 rules in one respect only: the one-check-one-push shape stays,
