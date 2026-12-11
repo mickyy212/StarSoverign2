@@ -41,11 +41,16 @@ to use a track, it asks first.
 | `src/variant-metrics.json` | Measured numbers for every track. |
 | `src/shapes.json` | Waveform envelope + spectrum curve per track, used to draw the page. |
 
-Live link while this sits on `main`:
-`https://starsoverignity.netlify.app/soundtrack/audition.html`
+Live link (**use this one**):
+`https://mickyy212.github.io/StarSoverign2/soundtrack/audition.html`
 
-Hosted copy of the same player (Claude artifact, made 12-10 by Claude: Goofy):
-`https://claude.ai/artifact/YRorYWTHKMzX4791kkb1YY`
+**Not Netlify.** The user paused Netlify builds on purpose (12-11, saving credits while the game is under
+construction), so `starsoverignity.netlify.app` serves a frozen older deploy. GitHub Pages is the only host
+that tracks `main`. Never re-enable Netlify builds without asking — see CQ-27/CQ-28 on the `handoff` branch.
+
+Hosted copies of the player (Claude artifacts, Claude: Goofy):
+- 12-11, **with a pixel scene, waveform and measured numbers per track**: `https://claude.ai/artifact/N1Fg3vQFWqaqDAWfKBQCuF`
+- 12-10, plain player: `https://claude.ai/artifact/YRorYWTHKMzX4791kkb1YY`
 
 ## The seven candidates
 
