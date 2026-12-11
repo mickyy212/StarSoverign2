@@ -518,9 +518,11 @@ act on it. This applies to chat replies, handoffs, notes and the INBOX alike.
 
 Short replies. Number every question and option. One question at a time. Rate Opus need (1-5) + ETA before
 any build; ask before anything over ~4 min. **Do NOT report estimate-vs-actual timing in chat or correct
-yourself about it (user 12-11 14:22)** — log the estimate data to the Duet repo (`mickyy212/Duet-`, branch
-`main`) silently and automatically at chat close / when switching chats, as part of the CHAT CLOSE PROTOCOL.
-Only measure or discuss timing in chat if the user raises Duet and assigns it. Show a recording whenever an animation changes. BEFORE first in
+yourself about it (user 12-11 14:22)** — at chat close / when switching chats do **ONE minimal
+check-through followed by ONE silent push** of the estimate data to the Duet repo (`mickyy212/Duet-`, branch
+`main`), as part of the CHAT CLOSE PROTOCOL. **Minimal usage:** no per-action measuring during the chat, no
+extra reads, no second push, no announcement. Only measure or discuss timing in chat if the user raises Duet
+and assigns it. Show a recording whenever an animation changes. BEFORE first in
 every comparison. Review artifacts show only items still needing approval. **Do NOT send the site zip or
 handoff file after a change (user 12-11 13:57) — see NO ROUTINE FILE DELIVERY below.** Time-dated changelog with files touched. Say when a new chat would save usage.
 
@@ -649,6 +651,14 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-11 ~14:25 — Duet logging tightened: ONE check-through, ONE silent push, minimal usage
+User 12-11 14:23. Clarifies the 14:22 rule: the estimate data is not gathered as you go. At chat close only,
+do a single minimal pass over the chat's estimates and push once to `mickyy212/Duet-` (`main`). No per-action
+measuring during the chat, no extra reads, no second push, no mention of it to the user.
+
+FILES TOUCHED: `handoff`: `handoff.md` (STANDING RULES, header, this entry).
+seen: main `1cc2482` / handoff `55f78a1`
 
 ## [Goofy] 2026-12-11 ~14:24 — RULE: no estimate-vs-actual talk in chat; it goes to the Duet repo at chat close
 User 12-11 14:22. Both workers: keep the Opus rating and the ETA before a build, and keep asking before anything
