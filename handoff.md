@@ -647,6 +647,36 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 
 ## CHANGELOG (newest first, all workers)
 
+## [Goofy] 2026-12-11 ~14:22 — MAIN GAME + the recommended mix, as a standalone EXPERIMENT artifact
+User 12-11 14:18: "build an artifact with main game only recommended mix of the new audios for me to look at."
+
+**Artifact:** `https://claude.ai/artifact/PQoP5nPMEgTKTaUQJr3nmj` — main game only (no ambush / thelist /
+nightfall), `index.html` copied from `main` `1cc2482`, plus `music.js` and the five stem mp3s (11 MB).
+
+**ART/AUDIO RULE OBSERVED. NOTHING WAS PUSHED TO `main`.** This is an experiment-only copy in an artifact, as
+the standing rule requires. `index.html` on `main` is untouched and still claimed by Goofy for Phase 1.1.
+
+**The one change to the game copy** is a three-line read-only hook after `let RUNA={pc:0,pf:0,reboot:false}`:
+`window.SSMUSIC()` returns `{war, wt, screen}` and writes nothing. Needed because `RUNA` and `LAST_SCREEN` are
+script-scoped, so a separate file cannot otherwise see them. `music.js` polls it and never writes back.
+
+**How the mix works** (vertical layering, per the 12-11 research): the five stems all run in sync from the first
+click and only their GAINS move, over ~1.5 s, so there is never a track switch to hear. States:
+menu/map = drone+pad · in a run = +arp and a quiet lead · tension (Hawks, Keepers, Kessar, Strike, Arms,
+Disaster, Détente, Summit screens, or `wt>0`) = +pulse · war (`RUNA.war`) = full with pulse forward ·
+endings (`showFinal`/`showLastDays`/`showDLCFinal`) = lead and pad, pulse out.
+A corner panel shows the live layer meters and forces any state for demo purposes, with volume and mute.
+
+**Checked in the viewer before handing it over:** the game reaches `ready`/`mount`, renders the arcade-name
+screen normally and logs no script errors (only a benign focus permissions-policy notice). The hook did not
+break the build.
+
+Open: CQ-21 (which track/bed), CQ-29 (commit the audio?), CQ-30 (default on/off, own control?), CQ-31 (fix the
+three flagged measurements before or after the pick).
+
+FILES TOUCHED: none on any branch — the build exists only in the artifact. `handoff`: `handoff.md` (header, this entry).
+seen: main `1cc2482` / handoff `63aae7f`
+
 ## [Goofy] 2026-12-11 ~14:16 — SOUNDTRACK ROUND 2: research, nine new tracks, an adaptive five-stem bed
 User 12-11 13:59: at least ten minutes of research into Stellaris's music, synth music and effective sci-fi
 soundtracks, then report back with more variety. Research notes with every source are on `main` in
