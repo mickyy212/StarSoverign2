@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-11 ~13:53 · version `goofy-2026-12-11-1353` · parent `goofy-2026-12-11-1352` · pushed by Claude:Goofy (git, user ask 12-11 13:46 "reconcile the handoff with Alex's three commits")
+### 2026-12-11 ~13:56 · version `goofy-2026-12-11-1356` · parent `goofy-2026-12-11-1353` · pushed by Claude:Goofy (git, user ask 12-11 13:46 "reconcile the handoff with Alex's three commits")
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -634,6 +634,27 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-11 ~13:56 — Soundtrack audition artifact (7 tracks, art + waveform each); README live link fixed on `main`
+User 12-11 13:53: "Show me artifact with sounds plus a graphic for each and push the read me."
+
+**Artifact (experiment-only, nothing wired into the game):** `https://claude.ai/artifact/N1Fg3vQFWqaqDAWfKBQCuF`
+8 files, 4.5 MB — `index.html` plus the seven mp3s from `soundtrack/audio/`. Each card carries a **bespoke pixel scene**
+(1 planet + arpeggio steps, 2 dim nebula, 3 seven beat ticks with the 7th accented in red, 4a colony sunrise, 4b Void-rot
+monolith in the approved `#3a1a52`/`#7a3aa8`/`#c58bff`, 5a star-map nodes, 5b fleet with explosions), the track's **real
+measured envelope and spectrum** drawn from `soundtrack/src/shapes.json`, a looping player (one at a time, shared volume),
+the measured chips from `variant-metrics.json`, and a one-line read of what the track does for the game. No track chosen —
+**CQ-21 still OPEN.**
+
+**`main` `4df24ae`:** `soundtrack/README.md` live link now points at `https://mickyy212.github.io/StarSoverign2/soundtrack/audition.html`
+and states plainly that Netlify builds are paused on purpose and must not be re-enabled without asking (CQ-27/CQ-28).
+The audition page is verified live on Pages. `index.html` untouched — Goofy's claim for Phase 1.1 still stands.
+
+Three decisions put to the user in the artifact's footer: (1) which track or the 5a/5b pair, (2) one track or music by state
+(map / war / endings), (3) default on or off.
+
+FILES TOUCHED: `main`: `soundtrack/README.md`. `handoff`: `handoff.md` (header, this entry).
+seen: main `4df24ae` / handoff `bbc5961`
 
 ## [Goofy] 2026-12-11 ~13:53 — CQ-24 deferred by the user; DOCKET 3.2 is now partly parked
 User 12-11 13:52, after CQ-24 was explained in plain words (the writer's "Original" box shows the embedded game's current
