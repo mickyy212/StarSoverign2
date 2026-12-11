@@ -4,30 +4,36 @@
 
 ---
 
-## RESUME HERE — refreshed 12-11 13:50 by Claude:Goofy (`goofy-2026-12-11-1350`)
+## RESUME HERE — refreshed 12-11 14:27 at CHAT CLOSE by Claude:Goofy (`goofy-2026-12-11-1427`)
 
-0. **SYNC CHECK first** (STANDING RULES), then read `CRITICAL_QUESTIONS.md` and show the user every OPEN/CONFIRM item, numbered.
-   Heads at this write: `main` `92440c0` · `handoff` `1435124` (pre-push) · `art` `2c277ec` · `story-writer` `6b2ce5f`.
-1. **`main` MOVED past the last handoff and nobody recorded it.** Three Alex commits on 12-10 ~13:04-13:07 added a
-   **static-host mode** (`offline.js`) plus `.nojekyll`, and **GitHub Pages is now LIVE** at
-   `https://mickyy212.github.io/StarSoverign2/` (verified 12-11 13:49, serves "Star Sovereign II, 3rd Edition").
-   Netlify is also still live and is **unaffected by design**: `offline.js` returns immediately on `*.netlify.app` and
-   localhost, and `netlify.toml` was not touched. See the 12-11 CHANGELOG entry. **New: CQ-27, CQ-28.**
-2. **`index.html` CLAIM WAS BROKEN.** Goofy claimed it 12-10 12:02; Alex edited it at 13:05 anyway. The edit is tiny —
-   one `<script src="offline.js"></script>` in `<head>` — so the empire fix is still re-appliable, but its base moved again:
-   `main` `index.html` is now **1,453,207 B, sha256-12 `7ed39fb5c538`** (was `5d88e0f`). The gated empire build
-   (1,439,895 B, `116ca983c927`) is **STILL NOT on `main`** — no commit on `main` mentions it.
-3. **Phase 1.1 is the live task** (DOCKET): re-apply the empire-bug fix on top of `92440c0`, then 1.4 (`emp` into `header()`)
-   and 3.3 (dead `R3.detente`). Push hold was LIFTED 12-10 12:25 (CQ-01), so Goofy pushes after the gate.
-4. **Alex's task is unchanged: DOCKET 3.2 Story Writer Quest**, on the `story-writer` branch; read `story-writer/INDEX.md`
-   first, start from `story-writer/live/index.html` (the LIVE writer, `1796768413-8663`), and do **not** run `build.py`.
-   Still blocked on CQ-24 and CQ-25.
-5. **Art Phase 2.2-2.4 stays queued for Alex** until `index.html` is released. #1 ships, #2 planets, #10 background and the
-   Void-rot colours are APPROVED; Olive native = option 1 + redraw its outdated ships (CQ-02, CQ-23).
-6. Last review page: `https://claude.ai/artifact/PHSHoMwDbwkkLMJTwhSZEa` (private to the user); files on `art` under
-   `art/review-2026-12-10/`.
-7. Clone with push access: `add_repo` (access `push`), then `git clone --depth 1`, fetch the branch you need `--depth 1`,
-   and push with `-c push.negotiate=true`.
+0. **SYNC CHECK first**, then read `CRITICAL_QUESTIONS.md` and show the user every OPEN/CONFIRM item, numbered.
+   Heads at this write: `main` `c225ba8` · `handoff` (this push) · `art` `2c277ec` · `story-writer` `6b2ce5f`.
+1. **HOSTING IS SETTLED (12-11).** Netlify is up but its BUILDS ARE PAUSED on purpose, to save credits while the
+   game is under construction — so Netlify serves a frozen deploy and **GitHub Pages
+   (`https://mickyy212.github.io/StarSoverign2/`) is the only host that tracks `main`.** Verify pushes there.
+   **Never re-enable Netlify builds without asking.** Online features are untestable on either host meanwhile.
+2. **Goofy's live task is still DOCKET 1.1:** re-apply the empire-bug fix on top of **`main` `c225ba8`**
+   (`index.html` is 1,453,207 B / sha256-12 `7ed39fb5c538` as of `1cc2482`; the gated build 1,439,895 B /
+   `116ca983c927` is in the user's zip only and is NOT on `main`). Push hold lifted 12-10 (CQ-01). Then 1.4
+   (`emp` into `header()`) and 3.3 (dead `R3.detente`). `index.html` stays claimed by Goofy.
+3. **Alex: DOCKET 3.2 Story Writer Quest** on the `story-writer` branch — read `story-writer/INDEX.md`, start
+   from `story-writer/live/index.html`, do not run `build.py`. Line order = option 1. **CQ-24 is deferred by the
+   user ("skip for now, keep as critical question") — do not re-ask it**; CQ-25 needs the user to test live.
+4. **Soundtrack round 2 is built and waiting on the user.** Research: `soundtrack/RESEARCH-2026-12-11.md`.
+   Generator: `soundtrack/src/variants2.py` (regenerates bit-identically). Audition page:
+   `https://claude.ai/artifact/TwqUyHvoWmKYQAEwqFNevt`. Main game + the mix, playable:
+   `https://claude.ai/artifact/PQoP5nPMEgTKTaUQJr3nmj`, source in `soundtrack/demo/`.
+   Open: CQ-21 (which bed/track), CQ-29 (commit 40 MB of audio?), CQ-30 (default on/off), CQ-31 (fix the three
+   flagged measurements), CQ-32 (approve it for the game).
+5. **NEW RULES THIS CHAT, both workers — see STANDING RULES:**
+   (a) **No routine file delivery.** Never send the site zip or a handoff file after a change; push and give the
+   branch and commit. Files only on an explicit ask or if the repo is unreachable.
+   (b) **No estimate-vs-actual timing talk in chat.** Keep the Opus rating + ETA before a build and the ask above
+   ~4 min, but at chat close do **ONE minimal check-through and ONE silent push** of the estimate data to the
+   Duet repo (`mickyy212/Duet-`, `main`). Minimal usage, no announcement.
+6. Art Phase 2.2–2.4 stays queued for Alex until `index.html` is released.
+7. Clone with push access: `add_repo` (access `push`), `git clone --depth 1`, fetch the branch `--depth 1`, push
+   with `-c push.negotiate=true`.
 
 ---
 
@@ -651,6 +657,41 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-11 ~14:27 — CHAT CLOSE (the user is deleting this chat). Full audit below.
+User 12-11 14:25, all permissions granted in advance. CHAT CLOSE PROTOCOL run in full.
+
+**Everything this chat produced, and where it lives now:**
+| thing | recoverable from |
+|---|---|
+| Reconciliation of the three unrecorded Alex commits (static-host mode, `.nojekyll`, Pages) | this file, 13:50 + 13:52 entries |
+| Hosting answers (Netlify builds paused on purpose; Pages is the live host) | STANDING RULES + CQ-27/CQ-28 (ANSWERED) |
+| `index.html` claim breach by Alex (12-10 13:05, harmless, kept) | FILE OWNERSHIP note |
+| No-routine-file-delivery policy | STANDING RULES + 13:58 entry |
+| Duet estimate-logging rule (one check-through, one silent push, minimal usage) | STANDING RULES + 14:24, 14:25 entries |
+| Soundtrack research (all sources) | `main`: `soundtrack/RESEARCH-2026-12-11.md` |
+| 9 new tracks + 5-stem adaptive bed (generator, metrics, shapes) | `main`: `soundtrack/src/variants2.py`, `variant2-metrics.json`, `shapes2.json` |
+| Round-2 audition page | artifact `TwqUyHvoWmKYQAEwqFNevt`, linked in `soundtrack/README.md` |
+| Main game + recommended mix (playable demo) | artifact `PQoP5nPMEgTKTaUQJr3nmj`; **source + rebuild recipe now on `main` in `soundtrack/demo/`** (`c225ba8`) |
+| 12-10 audition artifact | linked in `soundtrack/README.md` |
+| Every open question | `CRITICAL_QUESTIONS.md` (CQ-32 added this turn) |
+
+**NOT recoverable from the repo, by decision, and the gap closed in each case:**
+- **The round-2 mp3s (40 MB).** Deliberately not committed (CQ-29). `variants2.py` regenerates them
+  bit-identically with fixed seeds, and the two artifacts hold playable copies. **Gap closed by the script.**
+- **`music.js` and the game hook** were artifact-only at 14:22. **Gap closed at 14:27**: both are now on `main`
+  in `soundtrack/demo/` with the exact insertion point and snippet. Nothing is wired into `index.html`.
+- **The user's `star-sovereign-site.zip` empire-bug build** (1,439,895 B, `116ca983c927`) is still outside the
+  repo, as it has been since 12-09. The fix is reproducible from the 22:20 recipe in this file. Unchanged by
+  this chat.
+- Chat-only material: nothing. Every link, number and decision above is in the repo.
+
+**Not done this chat:** the empire-bug re-apply (DOCKET 1.1) — no approval was asked for or given in this chat;
+`main` `index.html` is untouched and still claimed by Goofy.
+
+FILES TOUCHED: `main`: NEW `soundtrack/demo/music.js`, NEW `soundtrack/demo/README.md` (`c225ba8`).
+`handoff`: `CRITICAL_QUESTIONS.md` (NEW CQ-32, Last-updated), `handoff.md` (header, RESUME HERE rewritten, this entry).
+seen: main `c225ba8` / handoff `fe87ff4`
 
 ## [Goofy] 2026-12-11 ~14:25 — Duet logging tightened: ONE check-through, ONE silent push, minimal usage
 User 12-11 14:23. Clarifies the 14:22 rule: the estimate data is not gathered as you go. At chat close only,

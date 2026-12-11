@@ -1,7 +1,7 @@
 # STAR SOVEREIGN II — CRITICAL QUESTIONS (canonical, persistent)
 ### Lives on the `handoff` branch. Started 2026-12-10 12:20 by Claude:Alex at the user's request ("some critical questions were definitely lost").
 
-### Last updated 2026-12-11 ~14:16 by **Claude: Goofy** — soundtrack round 2 researched and built; CQ-21 restated, NEW CQ-29/CQ-30/CQ-31. Earlier note: — CQ-27/CQ-28 answered (hosting settled); CQ-24 deferred by the user ("skip for now"), still OPEN. CQ-25 still needs the user to test live.
+### Last updated 2026-12-11 ~14:27 by **Claude: Goofy** at CHAT CLOSE — NEW CQ-32 (approve the music demo for the game?). Open story-writer items are still CQ-24 (deferred by the user 12-11) and CQ-25.
 
 **This file is the only place open questions for the user are stored.** Chat, handoff zips and docs are copies, never the record.
 
@@ -29,6 +29,7 @@
 | CQ-29 | **Should the round-2 audio be committed to the repo?** The nine tracks plus six stem files are **40 MB of mp3**. `src/variants2.py` regenerates them bit-identically, so the repo can stay lean — but then only the artifact can play them, and GitHub Pages (the only live host) cannot. | 12-11 14:16 | whether `soundtrack/audition.html` on Pages can play round 2 | Commit the chosen track(s) only, once you pick — not all 15 files |
 | CQ-30 | **Music default on or off, and does it follow the existing sound setting?** Browsers block autoplay, so music must start on a real click; the first menu click is the natural hook. Note preview #8 "sound effects" was rejected 12-10, and CQ-20 settled that music is a separate question. | 12-11 14:16 | any wiring of audio into the game | Default ON at low volume with a persistent mute, but give music its own control, separate from sound effects |
 | CQ-31 | **Fix the three flagged measurements before you choose, or after?** #9 choir swings 9.96 (target 1.5–4) and drops near silence mid-loop; #11 march centroid 3206 Hz (target 1800–2600) is bright and thin; #13 unmade leans hard on the sub band. | 12-11 14:16 | round-2 polish | After — pick first, then I fix only what you keep |
+| CQ-32 | **Approve the adaptive music demo for the actual game?** The main game plus the recommended mix is playable as an experiment: `https://claude.ai/artifact/PQoP5nPMEgTKTaUQJr3nmj`. Putting it in `index.html` needs your explicit approval naming it (ART/AUDIO RULE). Requires CQ-21 (which bed/track), CQ-29 (commit the audio) and CQ-30 (default on/off) first. Source and rebuild recipe: `soundtrack/demo/` on `main`. | 12-11 14:27 | any audio reaching the game | Decide CQ-21/29/30 first; this is the last gate, not the first |
 | CQ-25 | **Do the Word Forge tools work on the published page?** Find a word / Suggest / Deep check are Claude-powered and have never been tried live. Needs you to open the writer and try each one. | 12-08 | DOCKET 3.2 (Alex) | You test; a worker cannot — the artifact is private to one account |
 
 ## HOLD (the user said don't ask yet)
