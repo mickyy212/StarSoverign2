@@ -1,5 +1,15 @@
 # SOUNDTRACK — experimental, NOT wired into the game
 
+## ROUND 2 (12-11) — read `RESEARCH-2026-12-11.md` first
+Nine new tracks (2:05–4:45, vs round 1's 21–32 s) plus a five-layer adaptive bed, built from the
+12-11 research. Generator: `src/variants2.py` (regenerates bit-identically, fixed seeds).
+Metrics: `src/variant2-metrics.json`. Shapes: `src/shapes2.json`.
+**Audition page with every track, the working adaptive bed, and round 1 for comparison:**
+`https://claude.ai/artifact/TwqUyHvoWmKYQAEwqFNevt`
+**The round-2 mp3s are NOT in the repo** (40 MB). They live in the artifact; `python3 src/variants2.py OUTDIR`
+rebuilds them. Open question for the user (CQ-29): should the audio be committed so GitHub Pages can play it?
+Round 1's seven mp3s remain in `audio/`.
+
 **Status: UNUSED.** Nothing in this folder is referenced by `index.html`,
 `ambush.html`, `thelist.html`, `nightfall.html` or any other game file.
 Deleting this whole folder would change nothing about how the game plays.
