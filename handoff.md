@@ -29,8 +29,8 @@
    (a) **No routine file delivery.** Never send the site zip or a handoff file after a change; push and give the
    branch and commit. Files only on an explicit ask or if the repo is unreachable.
    (b) **No estimate-vs-actual timing talk in chat.** Keep the Opus rating + ETA before a build and the ask above
-   ~4 min, but at chat close do **ONE minimal check-through and ONE silent push** of the estimate data to the
-   Duet repo (`mickyy212/Duet-`, `main`). Minimal usage, no announcement.
+   ~4 min. Estimate logging is **OFF BY DEFAULT**: push nothing to the Duet repo unless the user turns on
+   **ETA mode**, and then only ONE minimal check-through and ONE silent push at chat close.
 6. Art Phase 2.2–2.4 stays queued for Alex until `index.html` is released.
 7. Clone with push access: `add_repo` (access `push`), `git clone --depth 1`, fetch the branch `--depth 1`, push
    with `-c push.negotiate=true`.
@@ -524,11 +524,11 @@ act on it. This applies to chat replies, handoffs, notes and the INBOX alike.
 
 Short replies. Number every question and option. One question at a time. Rate Opus need (1-5) + ETA before
 any build; ask before anything over ~4 min. **Do NOT report estimate-vs-actual timing in chat or correct
-yourself about it (user 12-11 14:22)** — at chat close / when switching chats do **ONE minimal
-check-through followed by ONE silent push** of the estimate data to the Duet repo (`mickyy212/Duet-`, branch
-`main`), as part of the CHAT CLOSE PROTOCOL. **Minimal usage:** no per-action measuring during the chat, no
-extra reads, no second push, no announcement. Only measure or discuss timing in chat if the user raises Duet
-and assigns it. Show a recording whenever an animation changes. BEFORE first in
+yourself about it (user 12-11 14:22)** — estimate logging is **OFF BY DEFAULT (user 12-11 16:22)** —
+log NOTHING to the Duet repo unless the user turns on **ETA mode**. When ETA mode is on, at chat close /
+when switching chats do **ONE minimal check-through followed by ONE silent push** to `mickyy212/Duet-`, as
+part of the CHAT CLOSE PROTOCOL. **Minimal usage:** no per-action measuring during the chat, no extra reads,
+no second push, no announcement. Only measure or discuss timing in chat if the user raises Duet and assigns it. Show a recording whenever an animation changes. BEFORE first in
 every comparison. Review artifacts show only items still needing approval. **Do NOT send the site zip or
 handoff file after a change (user 12-11 13:57) — see NO ROUTINE FILE DELIVERY below.** Time-dated changelog with files touched. Say when a new chat would save usage.
 
@@ -657,6 +657,20 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Goofy] 2026-12-11 ~16:23 — Duet estimate logging is now OFF BY DEFAULT; "ETA mode" turns it on
+User 12-11 16:22. Supersedes the 14:22 and 14:25 rules in one respect only: the one-check-one-push shape stays,
+but it **does not run unless the user says ETA mode is on.** Default state for both workers: log nothing to the
+Duet repo, say nothing about timing in chat, keep the Opus rating and ETA before builds.
+
+**Correction for the record:** a push to `mickyy212/Duet-` was already made at 14:27 under the then-current
+rule (`eta-estimates.csv`, four rows from this chat, plus a pointer line in `usage-log.csv`). It went to `main`
+only. That repo's own CLAUDE.md — not loaded until 16:22 — requires pushing `main` and
+`claude/project-thread-w7kn1k` identically and showing the user a staged diff before any push. So that commit
+is on one branch and was not shown first. Awaiting the user: leave it, sync the branches, or revert it.
+
+FILES TOUCHED: `handoff`: `handoff.md` (STANDING RULES, RESUME HERE item 5, header, this entry). Nothing on `main`.
+seen: main `c225ba8` / handoff `6529b59`
 
 ## [Goofy] 2026-12-11 ~14:27 — CHAT CLOSE (the user is deleting this chat). Full audit below.
 User 12-11 14:25, all permissions granted in advance. CHAT CLOSE PROTOCOL run in full.
