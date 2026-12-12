@@ -28,9 +28,9 @@
 5. **NEW RULES THIS CHAT, both workers — see STANDING RULES:**
    (a) **No routine file delivery.** Never send the site zip or a handoff file after a change; push and give the
    branch and commit. Files only on an explicit ask or if the repo is unreachable.
-   (b) **No estimate-vs-actual timing talk in chat.** Keep the Opus rating + ETA before a build and the ask above
-   ~4 min. Estimate logging is **OFF BY DEFAULT**: push nothing to the Duet repo unless the user turns on
-   **ETA mode**, and then only ONE minimal check-through and ONE silent push at chat close.
+   (b) **SUPERSEDED 12-12 16:35:** the Opus rating, ETA mode and its Duet logging are retired. **Coin mode** replaces
+   them (see STANDING RULES): `enable coin mode`; nothing about cost or time unless a task is big (5%+ of the
+   5-hour limit) or long (5+ min). Nothing is pushed to the logger repo (now `mickyy212/Claude-Logger`).
 6. Art Phase 2.2–2.4 stays queued for Alex until `index.html` is released.
 7. Clone with push access: `add_repo` (access `push`), `git clone --depth 1`, fetch the branch `--depth 1`, push
    with `-c push.negotiate=true`.
@@ -522,15 +522,7 @@ Whenever you give the user something to do, name which worker you are inside the
 or "let me know". The user runs two Claude accounts and a bare "me" is ambiguous at the moment they
 act on it. This applies to chat replies, handoffs, notes and the INBOX alike.
 
-Short replies. Number every question and option. One question at a time. Rate Opus need (1-5) + ETA before
-any build; ask before anything over ~4 min. **Do NOT report estimate-vs-actual timing in chat or correct
-yourself about it (user 12-11 14:22)** — estimate logging is **OFF BY DEFAULT (user 12-11 16:22)** —
-log NOTHING to the Duet repo unless the user turns on **ETA mode**. When ETA mode is on, at chat close /
-when switching chats do **ONE minimal check-through followed by ONE silent push** to `mickyy212/Duet-` (push
-`main` AND `claude/project-thread-w7kn1k` identically, per that repo's CLAUDE.md), as part of the CHAT CLOSE
-PROTOCOL, and **end the chat with a two-sentence summary of how accurate that chat's ETAs were** (user
-12-11 16:23) — that summary is the one exception to the no-timing-talk rule. **Minimal usage:** no per-action measuring during the chat, no extra reads,
-no second push, no announcement. Only measure or discuss timing in chat if the user raises Duet and assigns it. Show a recording whenever an animation changes. BEFORE first in
+Short replies. Number every question and option. One question at a time. **Coin mode** (`enable coin mode` / `disable coin mode`; off by default; replaces the Opus 1–5 rating, ETA mode and Opus-vs-Sonnet rules, user 12-12 16:35): say nothing about cost or time for normal work. Only when a task is expected to use 5%+ of the 5-hour limit (≈8.4 coins, 1 coin ≈ 0.59%) or take 5+ minutes, give `Estimate N coins (x% of 5-hour limit)` and/or `ETA ~N min (range a–b min)`, then `Continue? yes / no` as typed text and wait; range top over 10% of the 5-hour limit or 30+ min → add a plain warning. No tool calls, no logging, no pushes for it (the Claude Logger browser add-on measures everything). Detail: `github.com/mickyy212/Claude-Logger` STAR-SOVEREIGN-REF.md, only if needed. Show a recording whenever an animation changes. BEFORE first in
 every comparison. Review artifacts show only items still needing approval. **Do NOT send the site zip or
 handoff file after a change (user 12-11 13:57) — see NO ROUTINE FILE DELIVERY below.** Time-dated changelog with files touched. Say when a new chat would save usage.
 
@@ -659,6 +651,16 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Claude web session, user's logger chat] 2026-12-12 ~16:50 — Coin mode replaces the Opus rating, ETA mode and Opus-vs-Sonnet rules
+User 12-12 16:35 ("full permission granted"). Removed: the Opus need rating (1–5) before builds, ETA mode with its
+Duet logging (`eta-estimates.csv`, chat-close push, two-sentence accuracy summary), and the Opus-vs-Sonnet rules.
+Added: **coin mode** (`enable coin mode`), one switch for usage and time, zero overhead: silent for normal work; only a
+big (5%+ of the 5-hour limit) or long (5+ min) task gets an estimate line and a typed `Continue? yes / no`; 10% / 30 min
+→ warning. The Claude Logger browser add-on measures cost and time. Opus vs Sonnet is an open question to be tested in
+the logger repo. Same rule copied into `AI_TOOLKIT/START_HERE.md` and `AI_TOOLKIT/CLAUDE_TASKS.md` (Opus N/5 tags removed)
+on `main`, `art` and `story-writer`, and into `story-writer/quest-2026-12-08/NEW-CHAT-PROMPT.txt`. No game files touched.
+FILES TOUCHED: `handoff`: `handoff.md` (RESUME HERE 5b, STANDING RULES, this entry). `main`/`art`/`story-writer`: AI_TOOLKIT docs.
 
 ## [Goofy] 2026-12-11 ~16:25 — ETA mode: adds a two-sentence accuracy summary at chat end; Duet repo updated
 User 12-11 16:23. With **ETA mode ON**, the chat ends with a two-sentence summary of how accurate that chat's
