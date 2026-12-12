@@ -77,6 +77,6 @@ These rules apply to every new asset:
 
 1. Read this file and the user's latest handoff (`START-HERE.md` + `HISTORY.md` in their bundle, or the INBOX on the `handoff` branch).
 2. Clone the repo **read-only** into a reference folder (`chmod -R a-w`). Do new work in a separate folder.
-3. Pick the next unchecked card in `CLAUDE_TASKS.md`. Give the user the time estimate and the Opus-need rating (1–5), and get approval.
+3. Pick the next unchecked card in `CLAUDE_TASKS.md` and get approval. **Coin mode** (`enable coin mode` / `disable coin mode`; off by default; replaces the Opus 1–5 rating, ETA mode and Opus-vs-Sonnet rules, user 12-12 16:35): say nothing about cost or time for normal work. Only when a task is expected to use 5%+ of the 5-hour limit (≈8.4 coins, 1 coin ≈ 0.59%) or take 5+ minutes, give `Estimate N coins (x% of 5-hour limit)` and/or `ETA ~N min (range a–b min)`, then `Continue? yes / no` as typed text and wait; range top over 10% of the 5-hour limit or 30+ min → add a plain warning. No tool calls, no logging, no pushes for it (the Claude Logger browser add-on measures everything). Detail: `github.com/mickyy212/Claude-Logger` STAR-SOVEREIGN-REF.md, only if needed.
 4. Build in `lab/` or as a private preview artifact. Show before/after images. Ask with numbered options.
 5. Only after a clear "yes": back up, apply, update the changelog and handoff, and send the files. **Push only when the user says to push.**
