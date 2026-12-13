@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-13 ~13:06 · version `musicsys-2026-12-13-1306` · parent `musicsys-2026-12-13-0120` · pushed by Claude: music-system worker: menu = Edge of the Void (lab + full-game preview), CQ-40 answered, CQ-41 filed, CHAT CLOSE
+### 2026-12-13 ~13:08 · version `musicsys-2026-12-13-1308` · parent `musicsys-2026-12-13-1306` · by Claude: music-system worker: agent ownership REMOVED (CQ-42), CQ-41 reframed
 ### **Fast start: read `RESUME.md` on this branch first.** This file stays authoritative; if they disagree, this file wins.
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
@@ -31,7 +31,7 @@ Older (still open): ask CQ-35 (turn-event picture count, recommend 2), then buil
    its own mute · CQ-31 fix after the pick · CQ-29 commit only the picked track(s). Waiting on the user: CQ-06 (1 Goofy · 2 Alex ·
    3 drop), CQ-18 (fixes 1–6, explained), CQ-21/32 (listen first: audition https://claude.ai/artifact/TwqUyHvoWmKYQAEwqFNevt ,
    demo https://claude.ai/artifact/PQoP5nPMEgTKTaUQJr3nmj). Review page: https://claude.ai/artifact/JS2aUZaimpiEB9SnYXRozT .
-4. **Goofy's live task is unchanged: DOCKET 1.1** (re-apply the empire-bug fix on `main`), then 1.4 and 3.3. `index.html` stays claimed by Goofy.
+4. **DOCKET 1.1** (re-apply the empire-bug fix on `main`), then 1.4 and 3.3 — still not done. No owner (CQ-42): any Claude worker may do it.
 5. **Hosting:** Netlify builds are paused on purpose; GitHub Pages (`https://mickyy212.github.io/StarSoverign2/`) is the only host
    tracking `main`. Never re-enable Netlify builds without asking.
 6. **Rules in force:** coin mode on by default (STANDING RULES); no routine file delivery (push, give branch + commit); REVIEW FORMAT
@@ -110,7 +110,16 @@ for root files.
 
 ---
 
-## FILE OWNERSHIP (prevents the merge stop-and-ask)
+## FILE OWNERSHIP — REMOVED (user 12-13 13:08, CQ-42)
+
+**Ownership no longer exists as a concept for agents.** User: "Remove all ownership. All dev is currently running on you —
+remove ownership as a concept for agents." There are no claims, no owners, no "propose in the INBOX instead of editing".
+All development runs in Claude chats; any Claude worker may edit any file, `index.html` on `main` included. What still applies:
+SYNC CHECK before editing/pushing, merge (never force-push) on divergence, CHANGELOG every change, ART RULE (nothing enters
+the game without the user's approval naming the item), push only on the user's OK. Worker names ("Goofy", "Alex",
+"music-system worker") are now just labels in the history, not owners. Former table kept for the record only:
+
+<details><summary>History (obsolete)</summary>
 
 A worker claims a file before editing it and releases it in the changelog when the work lands or is dropped.
 If a file is claimed, the other worker does not touch it — propose the change in the INBOX instead.
@@ -123,6 +132,10 @@ If a file is claimed, the other worker does not touch it — propose the change 
 **Claimed 12-10 12:02 [Goofy].** Alex: do not touch `index.html` until the CHANGELOG records the release.
 **[Goofy 12-11 13:50] CLAIM BREACH, logged not disputed:** Alex edited claimed `index.html` at 12-10 13:05 (`b6ec664`,
 one `<script src="offline.js">` line). Harmless, kept. Claim STILL HELD by Goofy for Phase 1.1/1.4/3.3; re-base on `92440c0`. Propose changes in the INBOX.
+
+---
+
+</details>
 
 ---
 
@@ -418,15 +431,14 @@ Upload it with the root upload button (README lives at the repo root).
 
 **SYNC CHECK — PARAMOUNT (user 12-10 12:01). Both workers, every time. Cheap by design.**
 0. **Also read `CRITICAL_QUESTIONS.md`** (this branch) when the hashes change, and file every new user question there in the same turn.
-1. **When:** at the start of every chat, before starting any task, before claiming a file, and right before any push.
+1. **When:** at the start of every chat, before starting any task, and right before any push.
 2. **Check (two hashes, almost no usage):** `git ls-remote https://github.com/mickyy212/starsoverign2 refs/heads/main refs/heads/handoff`
 3. **Both hashes match what you last saw** → carry on, no re-read.
-   **Either changed** → `git fetch --depth 1 origin handoff` and read ONLY: the header, FILE OWNERSHIP, INBOX and the newest CHANGELOG
+   **Either changed** → `git fetch --depth 1 origin handoff` and read ONLY: the header, INBOX and the newest CHANGELOG
    entry. If `main` changed, pull it before editing any site file.
-4. **Never work on a file the other worker has claimed.** Propose the change in the INBOX instead.
+4. ~~Never work on a file the other worker has claimed.~~ **REMOVED 12-13 13:08 (CQ-42): no ownership; any worker may edit any file.**
 5. **Push rejected as divergent** → fetch, keep the other worker's edits, merge, then push again. Never force-push.
-6. **After every task or push:** add a CHANGELOG entry that ends with `seen: main <hash> / handoff <hash>`, release any claim, and
-   post in the INBOX if the other worker is affected.
+6. **After every task or push:** add a CHANGELOG entry that ends with `seen: main <hash> / handoff <hash>`.
 
 **CHAT CLOSE PROTOCOL — HARD RULE (user 12-10 12:19). Both workers. No exceptions.**
 Trigger: the user says in any words that they are ending, leaving, closing or deleting this chat, or moving to a new one
@@ -655,6 +667,14 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Claude: music-system worker] 2026-12-13 ~13:08 — Agent ownership removed (CQ-42) (`musicsys-2026-12-13-1308`)
+FILES TOUCHED: `handoff`: `handoff.md` (header, RESUME HERE item 4, FILE OWNERSHIP → removed with history kept, SYNC CHECK steps 1/3/4/6,
+this entry), `RESUME.md`, `CRITICAL_QUESTIONS.md` (CQ-42 answered, CQ-41 reframed, CQ-06 narrowed), `DOCKET.md` (owners line). No site file touched.
+WHAT: asked CQ-41; the user answered "Remove all ownership. All dev is currently running on you — remove ownership as a concept for agents."
+No claims or owners remain; any Claude worker may edit any file, `index.html` on `main` included. Kept: ART RULE, push on OK,
+CHANGELOG, never force-push. CQ-41 is now "wire the menu into `index.html` directly?" (1 Approve · 2 Change · 3 Not yet).
+seen: main e08e4fa / handoff e59924c
 
 ## [Claude: music-system worker] 2026-12-13 ~13:06 — Menu = Edge of the Void; full-game menu preview; CHAT CLOSE (`musicsys-2026-12-13-1306`)
 - Sync clean at start (all heads = RESUME.md). User asked for ideas closer to the game → 4 offered (1 Fleet at rest · 2 Halvane Frequency · 3 Long Cold War · 4 Edge of the Void);

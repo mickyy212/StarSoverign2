@@ -1,7 +1,7 @@
 # STAR SOVEREIGN II — DOCKET WORKFLOW (canonical copy; mirrors the user's private doc "Star Sovereign — Docket Workflow")
 ### 2026-12-10 12:46 (updated) · Claude:Goofy (3.2 annotated) · prior Claude:Alex · excludes the Mil-Mil rewrite (the user is still writing it)
 
-Order: Phase 1 → 2 → 3 (alongside 2) → 4 (one at a time). Owners: **You** = the user · **Alex** · **Goofy**.
+Order: Phase 1 → 2 → 3 (alongside 2) → 4 (one at a time). Owners: **REMOVED 12-13 13:08 (CQ-42)** — all dev runs on Claude; worker names below are history only. **You** = the user still marks user tasks.
 Every step: SYNC CHECK · REVIEW FORMAT for anything the user must see · Opus 1–5 + a heads-up if it takes over 4 min · before/afters before art · a GIF if an animation changes · no push without the
 user's OK · CHANGELOG + handoff after each step · SYNC CHECK first · new questions go in `CRITICAL_QUESTIONS.md`.
 

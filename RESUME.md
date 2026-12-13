@@ -2,7 +2,7 @@
 Refreshed 2026-12-13 13:06 · `musicsys-2026-12-13-1306` (Claude: music-system worker) · refresh at every CHAT CLOSE (protocol step 2). Read this, not the whole repo.
 
 **Heads:** `main` `e08e4fa` · `handoff` (this push) · `synth-study` `00aaf80` · `art` `6349414` · `story-writer` `a8896c3`. If `git ls-remote` shows other heads,
-read handoff.md header + FILE OWNERSHIP + INBOX + newest CHANGELOG entry before anything else.
+read handoff.md header + INBOX + newest CHANGELOG entry before anything else.
 **Game state:** `index.html` on `main` = `7ed39fb5c538` (1,453,207 B). Empire-bug fix (DOCKET 1.1) has NOT landed. Live host = GitHub Pages.
 
 ## Next action
@@ -10,14 +10,14 @@ read handoff.md header + FILE OWNERSHIP + INBOX + newest CHANGELOG entry before 
 1. Later: CQ-35, #3 CQ-13 banner, #4 CQ-10 viewer. Long chats: new chat at ~60 messages or a short reply ≥1% (Claude-Logger rule).
 
 ## Open / confirm questions (full text: `CRITICAL_QUESTIONS.md`)
-- CQ-06 Nightfall staged build owner: 1 Goofy · 2 Alex · 3 drop DOCKET 4.4. Waiting on user.
+- CQ-06 Nightfall staged build (DOCKET 4.4): owner question moot (CQ-42) → now 1 build it · 2 drop. Waiting on user.
 - CQ-10 Ending viewer: rebuild with bug-1 fix + show; halvaneB black frame at 3.6 s intended? Build #4.
 - CQ-13 "Fire Over the Hegemony" banner looks AI-made: 3-judge test, then redraw. Build #3.
 - CQ-36 DONE 12-13 00:50: synth lab built (`synth-study` `4a40399`). CQ-37 ANSWERED 00:56: 10 Pick (R01-06, R08, R11, R12, R14), 4 No.
 - CQ-38 ANSWERED 01:05: 1 live WebAudio → built 01:17 (`musicsys-2026-12-13-0110`).
 - CQ-39 Music system lab review: Approve/Reject/Change per placement (Menu now = void throb, R08 unplaced). Waiting on user.
 - CQ-40 ANSWERED 12-13 12:46: 4 Edge of the Void → built (lab + preview).
-- CQ-41 Full-game menu preview → INBOX proposal to Goofy? 1 Approve · 2 Change · 3 Not yet. Waiting on user.
+- CQ-41 REFRAMED 13:08 (CQ-42): wire Edge of the Void menu into `index.html` on `main`? 1 Approve · 2 Change · 3 Not yet. Waiting on user.
 - CQ-35 Turn events: 1 picture per event (~60) · 2 per group (~8–12, recommended) · 3 one shared. Blocks DOCKET 2.6.
 - CQ-18 (CONFIRM) Mil-Mil strike-first / "calm" fixes 1–6 (explained 12-12). Waiting on user.
 - CQ-21 (CONFIRM) Soundtrack pick; user listens first (audition TwqUyHvoWmKYQAEwqFNevt). Blocks CQ-29, CQ-32.
@@ -27,12 +27,12 @@ read handoff.md header + FILE OWNERSHIP + INBOX + newest CHANGELOG entry before 
 - CQ-34 Goofy's account publishes the CQ-24 writer (`story-writer/live/index.html` `25622d5b575c`) to artifact EodeQqiDu6iRuPHkYVZkgB.
 
 ## Hard rules (one line each; detail in handoff.md STANDING RULES)
-- SYNC CHECK (`git ls-remote` main + handoff) at chat start, before any task, claim or push; changed → read only header/OWNERSHIP/INBOX/newest CHANGELOG.
+- SYNC CHECK (`git ls-remote` main + handoff) at chat start, before any task or push; changed → read only header/INBOX/newest CHANGELOG.
 - Push only on the user's OK (CHAT CLOSE counts as OK for docs on `handoff`). Never force-push; merge a divergent remote.
-- `index.html` is CLAIMED by Goofy: nobody else edits it; propose in the INBOX. Main game stays as is; no DLC feature in the main game.
+- NO OWNERSHIP (CQ-42, 12-13 13:08): all dev runs on Claude; any worker edits any file, `index.html` included. Main game stays as is; no DLC feature in the main game.
 - ART RULE (covers audio): nothing enters the game without approval naming the item; experiment only; BEFORE first; GIF if it moves.
 - REVIEW FORMAT: anything the user must see = one artifact, Approve/Reject/Change + notes + Copy my answers; record answers in one update.
-- CRITICAL_QUESTIONS.md is the only question store: file every new question the same turn; never delete; next free CQ id (next = CQ-42).
+- CRITICAL_QUESTIONS.md is the only question store: file every new question the same turn; never delete; next free CQ id (next = CQ-43).
 - CHAT CLOSE PROTOCOL when the user ends a chat: push all, update handoff + RESUME.md, file CQs, resume audit, new-chat prompt.
 - No routine file delivery: push, then give branch + commit. Zip only on ask or if the repo is unreachable (SITE ZIP FORMAT).
 - Netlify builds paused on purpose: never re-enable; verify on Pages. Online features can't be live-tested now.
@@ -43,7 +43,7 @@ read handoff.md header + FILE OWNERSHIP + INBOX + newest CHANGELOG entry before 
 
 ## Before doing X, read handoff.md section Y
 - Art or UI visuals → STANDING RULES: REVIEW FORMAT + ART RULE; `AI_TOOLKIT/START_HERE.md` §3 (Sovereign Pixel identity).
-- Any push or file edit → FILE OWNERSHIP + HOW WORKERS SYNC (clone/push method; push with `-c push.negotiate=true`).
+- Any push or file edit → HOW WORKERS SYNC (clone/push method; push with `-c push.negotiate=true`).
 - Audio / soundtrack → ART RULE (audio clause, CQ-22) + `soundtrack/README.md` on `main`; CQ-21/29/30/32.
 - Empire-bug fix → URGENT QUESTIONS item 1 + INBOX "→Alex, from Goofy, 12-09 22:20".
 - Story writer → `story-writer/INDEX.md` (never rebuild from `build.py`); DOCKET 3.2.
