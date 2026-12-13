@@ -1,14 +1,13 @@
 # RESUME.md — fast start (index only). If this file and `handoff.md` disagree, **handoff.md wins.**
-Refreshed 2026-12-13 01:20 · `musicsys-2026-12-13-0120` (Claude: music-system worker) · refresh at every CHAT CLOSE (protocol step 2). Read this, not the whole repo.
+Refreshed 2026-12-13 13:06 · `musicsys-2026-12-13-1306` (Claude: music-system worker) · refresh at every CHAT CLOSE (protocol step 2). Read this, not the whole repo.
 
-**Heads:** `main` `e08e4fa` · `handoff` (this push) · `synth-study` `e9ec91b` · `art` `6349414` · `story-writer` `a8896c3`. If `git ls-remote` shows other heads,
+**Heads:** `main` `e08e4fa` · `handoff` (this push) · `synth-study` `00aaf80` · `art` `6349414` · `story-writer` `a8896c3`. If `git ls-remote` shows other heads,
 read handoff.md header + FILE OWNERSHIP + INBOX + newest CHANGELOG entry before anything else.
 **Game state:** `index.html` on `main` = `7ed39fb5c538` (1,453,207 B). Empire-bug fix (DOCKET 1.1) has NOT landed. Live host = GitHub Pages.
 
 ## Next action
-0. Build the **Outer Wilds-style animated Menu screen** in the music system lab (user 12-13 01:18): original pixel scene (tiny turning planet, campfire, wooden rocket,
-   stars + comet), Menu state only, BEFORE/after + GIF, republish the same artifact BKtMR4t8PbDJx35DD3FNmk. Full scope: handoff.md RESUME HERE. Coin warn first (6–9 coins).
-1. Waiting on CQ-39 (lab review). 2. Later: CQ-35, #3 CQ-13 banner, #4 CQ-10 viewer.
+0. Menu animation DONE (CQ-40 = 4 Edge of the Void): lab BKtMR4t8PbDJx35DD3FNmk + full-game preview 4akZHZTW5YeawwgnSxQYwz. Waiting on user: **CQ-41** (preview → Goofy?) and **CQ-39** (lab review).
+1. Later: CQ-35, #3 CQ-13 banner, #4 CQ-10 viewer. Long chats: new chat at ~60 messages or a short reply ≥1% (Claude-Logger rule).
 
 ## Open / confirm questions (full text: `CRITICAL_QUESTIONS.md`)
 - CQ-06 Nightfall staged build owner: 1 Goofy · 2 Alex · 3 drop DOCKET 4.4. Waiting on user.
@@ -16,7 +15,9 @@ read handoff.md header + FILE OWNERSHIP + INBOX + newest CHANGELOG entry before 
 - CQ-13 "Fire Over the Hegemony" banner looks AI-made: 3-judge test, then redraw. Build #3.
 - CQ-36 DONE 12-13 00:50: synth lab built (`synth-study` `4a40399`). CQ-37 ANSWERED 00:56: 10 Pick (R01-06, R08, R11, R12, R14), 4 No.
 - CQ-38 ANSWERED 01:05: 1 live WebAudio → built 01:17 (`musicsys-2026-12-13-0110`).
-- CQ-39 Music system lab review: Approve/Reject/Change per placement. Waiting on user.
+- CQ-39 Music system lab review: Approve/Reject/Change per placement (Menu now = void throb, R08 unplaced). Waiting on user.
+- CQ-40 ANSWERED 12-13 12:46: 4 Edge of the Void → built (lab + preview).
+- CQ-41 Full-game menu preview → INBOX proposal to Goofy? 1 Approve · 2 Change · 3 Not yet. Waiting on user.
 - CQ-35 Turn events: 1 picture per event (~60) · 2 per group (~8–12, recommended) · 3 one shared. Blocks DOCKET 2.6.
 - CQ-18 (CONFIRM) Mil-Mil strike-first / "calm" fixes 1–6 (explained 12-12). Waiting on user.
 - CQ-21 (CONFIRM) Soundtrack pick; user listens first (audition TwqUyHvoWmKYQAEwqFNevt). Blocks CQ-29, CQ-32.
@@ -31,7 +32,7 @@ read handoff.md header + FILE OWNERSHIP + INBOX + newest CHANGELOG entry before 
 - `index.html` is CLAIMED by Goofy: nobody else edits it; propose in the INBOX. Main game stays as is; no DLC feature in the main game.
 - ART RULE (covers audio): nothing enters the game without approval naming the item; experiment only; BEFORE first; GIF if it moves.
 - REVIEW FORMAT: anything the user must see = one artifact, Approve/Reject/Change + notes + Copy my answers; record answers in one update.
-- CRITICAL_QUESTIONS.md is the only question store: file every new question the same turn; never delete; next free CQ id (next = CQ-40).
+- CRITICAL_QUESTIONS.md is the only question store: file every new question the same turn; never delete; next free CQ id (next = CQ-42).
 - CHAT CLOSE PROTOCOL when the user ends a chat: push all, update handoff + RESUME.md, file CQs, resume audit, new-chat prompt.
 - No routine file delivery: push, then give branch + commit. Zip only on ask or if the repo is unreachable (SITE ZIP FORMAT).
 - Netlify builds paused on purpose: never re-enable; verify on Pages. Online features can't be live-tested now.

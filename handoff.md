@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-13 ~01:20 · version `musicsys-2026-12-13-0120` · parent `musicsys-2026-12-13-0110` · pushed by Claude: music-system worker: music system lab built, CQ-38 answered, CQ-39 filed, CHAT CLOSE
+### 2026-12-13 ~13:06 · version `musicsys-2026-12-13-1306` · parent `musicsys-2026-12-13-0120` · pushed by Claude: music-system worker: menu = Edge of the Void (lab + full-game preview), CQ-40 answered, CQ-41 filed, CHAT CLOSE
 ### **Fast start: read `RESUME.md` on this branch first.** This file stays authoritative; if they disagree, this file wins.
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
@@ -7,12 +7,10 @@
 
 ## RESUME HERE — refreshed 12-13 00:05 at CHAT CLOSE by Claude (12-12/13 chat, `claude-2026-12-13-0005`)
 
-**NEXT CHAT FIRST (refreshed 12-13 01:20, music-system worker):** user ask 12-13 01:18: **animate the Menu screen of the music system lab in an Outer Wilds-like style**
-(the menu plays R08 Outer Wilds pluck). Agreed scope (01:18, user moved it to a new chat before "yes"): ORIGINAL pixel scene, nothing copied from Outer Wilds — tiny planet slowly
-turning, campfire, small wooden rocket, drifting stars + comet, Sovereign Pixel palette; shows only while the Menu state plays (other states keep the waveform); BEFORE/after + GIF
-(ART RULE); republish the SAME artifact https://claude.ai/artifact/BKtMR4t8PbDJx35DD3FNmk (slug 539e6bd6-9700-42d3-80df-7e3377b47ae7) from `soundtrack/music-system/` on `synth-study`
-(edit `page.src.html`, run `build.py`, publish `index.html`). Lab only, not `index.html` (Goofy). Coin estimate given: 6–9 coins, 8–14 min → re-confirm `Continue? yes / no` first.
-Still waiting: CQ-39 (lab review, Copy my answers).
+**NEXT CHAT FIRST (refreshed 12-13 13:06, music-system worker):** menu animation DONE (CQ-40 = 4 Edge of the Void). Waiting on the user:
+**CQ-41** (play full-game preview https://claude.ai/artifact/4akZHZTW5YeawwgnSxQYwz → approve = INBOX proposal to Goofy) and **CQ-39** (lab review,
+https://claude.ai/artifact/BKtMR4t8PbDJx35DD3FNmk , Menu now = void throb, R08 unplaced). Source: `synth-study` `soundtrack/music-system/` (+ `menu-preview/README.md`).
+User coin note 12-13: ~85 coins this chat; Claude-Logger new-chat rule = ~60 messages or a short reply ≥1% of the 5-hour limit (context ~150k).
 Older (still open): ask CQ-35 (turn-event picture count, recommend 2), then build #3 = CQ-13 banner (18 coins, >10% warning; confirm "AI agent test" = 3-blind-judge 8+ bar first), then #4 CQ-10. Still waiting on the user: CQ-06, CQ-18, CQ-21. Goofy: DOCKET 1.1 + CQ-34 unchanged.
 
 
@@ -657,6 +655,18 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Claude: music-system worker] 2026-12-13 ~13:06 — Menu = Edge of the Void; full-game menu preview; CHAT CLOSE (`musicsys-2026-12-13-1306`)
+- Sync clean at start (all heads = RESUME.md). User asked for ideas closer to the game → 4 offered (1 Fleet at rest · 2 Halvane Frequency · 3 Long Cold War · 4 Edge of the Void);
+  concept page for 2 + 4 with stand-in sounds https://claude.ai/artifact/GPw4cYbT4xYMMBw2Mc9eWJ (source `soundtrack/music-system/review-menu/concepts.src.html`). User: **"edge of the void make it"** → CQ-40 ANSWERED.
+- Lab (artifact BKtMR4t8PbDJx35DD3FNmk, now version 1797184525-e961): Menu state shows the Edge of the Void pixel scene (other states keep the waveform); menu sound = **void throb only** (R11-style drone,
+  follows the void; user 12:54 "its the void one"), R08 now unplaced. Before/after + GIF in `soundtrack/music-system/review-menu/`.
+- Full-game preview (user 12:49, warned 10–14 coins, "yes"): copy of `main` e08e4fa game + engine + `menu-mod.js` → https://claude.ai/artifact/4akZHZTW5YeawwgnSxQYwz (version 1797184819-8405).
+  Void scene = whole menu background (user 12:55), planet higher (12:59), intro text box hidden (12:59: "they already have rules popup"), mute/volume chip. Tested headless: name → rules → menu → Play → Back, portrait + landscape, no errors. `index.html` on main untouched (Goofy's). NEW CQ-41.
+- Coin questions answered from Claude-Logger (`CLAUDE.md`, `coin/COIN-MODE.md`): chat ≈85 coins (70–100); length tax ≈0.8 coin/reply; new-chat cutoff ~60 messages or short reply ≥1%.
+- Resume audit: recoverable = all sources on `synth-study` 00aaf80 (`page.src.html`/`build.py` lab; `menu-preview/{menu-mod.js,build.py,README.md}` + images; concept page source), artifact slugs/versions above, CQ-40/41.
+  Not recoverable: headless test scripts (throwaway; README says how to rebuild + test by hand). Preview `site/` copies of main files are rebuilt by `build.py`.
+- FILES TOUCHED: synth-study: soundtrack/music-system/{page.src.html,index.html,review-menu/*,menu-preview/*}; handoff: handoff.md, CRITICAL_QUESTIONS.md, RESUME.md. seen: main e08e4fa / handoff ed115c8 / synth-study 00aaf80
 
 ## [Claude: music-system worker] 2026-12-13 ~01:20 — CHAT CLOSE (`musicsys-2026-12-13-0120`)
 - User 01:17 "push all including artifact": everything already pushed (artifact page = `synth-study` `soundtrack/music-system/index.html`, sha256 504b52a1f64f, byte-identical). Kept off `main` (ART RULE until CQ-39 approvals).
