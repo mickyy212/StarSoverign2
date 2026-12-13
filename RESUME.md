@@ -1,13 +1,15 @@
 # RESUME.md — fast start (index only). If this file and `handoff.md` disagree, **handoff.md wins.**
-Refreshed 2026-12-13 13:42 · `musicsys-2026-12-13-1342` (Claude: music-system worker) · refresh at every CHAT CLOSE (protocol step 2). Read this, not the whole repo.
+Refreshed 2026-12-13 13:43 · `musicsys-2026-12-13-1343` (Claude: music-system worker) · refresh at every CHAT CLOSE (protocol step 2). Read this, not the whole repo.
 
 **Heads:** `main` `697f124` (soundtrack in game) · `handoff` (this push) · `synth-study` `91d1818` · `art` `6349414` · `story-writer` `a8896c3`. If `git ls-remote` shows other heads,
 read the newest CHANGELOG entry in handoff.md before anything else.
 **Game state:** `index.html` on `main` = `ad83c916b897` (1,511,282 B, incl. music block). Empire-bug fix (DOCKET 1.1) has NOT landed. Live host = GitHub Pages.
 
 ## Next action
-0. Soundtrack IN THE GAME (CQ-39/41, 12-13 13:25): main + DLC + Nightfall + minigames, menu = Edge of the Void. User to listen live on Pages and report anything that sounds wrong. CQ-21/29/32 probably superseded (confirm).
-1. Later: CQ-35, #3 CQ-13 banner, #4 CQ-10 viewer. Long chats: new chat at ~60 messages or a short reply ≥1% (Claude-Logger rule).
+0. Soundtrack + Edge of the Void menu are LIVE on Pages (`main` 697f124). User listens and reports any track that sounds wrong (Claude cannot hear).
+1. Ask in this order: CQ-35 (turn-event pictures, recommend 2) · confirm CQ-21/29/32 closed (superseded by CQ-39) · then big tasks per BIG-TASK LIST:
+   1. CQ-10 ending viewer — 15 coins (~9%), ~25 min (15–40) · 2. CQ-13 banner — 18 coins (~11%, warn), ~30 min (20–45). Also open: CQ-06 (build it / drop), CQ-18, CQ-34.
+2. Rules were trimmed 12-13 13:42 (old text in handoff.md HISTORY). New chat at ~60 messages or a short reply ≥1%.
 
 ## Open / confirm questions (full text: `CRITICAL_QUESTIONS.md`)
 - CQ-06 Nightfall staged build (DOCKET 4.4): owner question moot (CQ-42) → now 1 build it · 2 drop. Waiting on user.

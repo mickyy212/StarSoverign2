@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-13 ~13:42 · version `musicsys-2026-12-13-1342` · parent `musicsys-2026-12-13-1337` · by Claude: music-system worker: rules trimmed, soundtrack in the game
+### 2026-12-13 ~13:43 · version `musicsys-2026-12-13-1343` · parent `musicsys-2026-12-13-1342` · by Claude: music-system worker: CHAT CLOSE (soundtrack in the game, rules trimmed)
 ### **Fast start: read `RESUME.md` on this branch first.** This file stays authoritative; if they disagree, this file wins.
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
@@ -400,6 +400,14 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Claude: music-system worker] 2026-12-13 ~13:43 — CHAT CLOSE (`musicsys-2026-12-13-1343`)
+FILES TOUCHED: `handoff`: `handoff.md` (header, this entry), `RESUME.md` (heads, next action, one-agent rule).
+THIS CHAT: CQ-42 ownership removed · CQ-41 menu into the game · CQ-39 soundtrack into main + DLC + Nightfall + minigames, autostart on first tap,
+music chip · BIG-TASK LIST rule · rules trimmed ~half (HISTORY kept) · one agent at a time (user will announce multi-agent).
+RESUME AUDIT: recoverable from the repo — all code (`main` 697f124, source `synth-study` 91d1818 `soundtrack/music-system/game/`), every decision (CQ file),
+rules, next action (RESUME.md). NOT in the repo — the "Star Sovereign II repo rules.txt" sent in chat (a derived copy of the rules; regenerate from
+handoff.md STANDING RULES + RESUME.md if wanted) and the headless test scripts (throwaway; the method is in the 13:25 entry). No open question lives only in chat.
 
 ## [Claude: music-system worker] 2026-12-13 ~13:42 — Rules trimmed (≈half), history kept (`musicsys-2026-12-13-1342`)
 FILES TOUCHED: `handoff`: `handoff.md` (RESUME HERE → pointer, HOW WORKERS SYNC → HOW TO SYNC 3 lines, INBOX retired, STANDING RULES trimmed,
