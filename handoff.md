@@ -649,6 +649,12 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 
 ## CHANGELOG (newest first, all workers)
 
+## [Claude, 12-12 late chat] 2026-12-12 ~23:47 — CHAT CLOSE (`claude-2026-12-12-2347`)
+User moved to a new chat to test RESUME.md as the only start-up read (this chat reached ~100k tokens, mostly the handoff read).
+Done: RESUME.md (`aed4d31`). Not done: build #2 (CQ-17); the user pre-approved its estimate (~9 coins, 10–25 min) in the new-chat prompt.
+No new questions. Resume audit: everything is in the repo; nothing exists only in chat. FILES TOUCHED: `handoff`: `handoff.md` (this entry).
+seen: main e08e4fa / handoff aed4d31
+
 ## [Claude, 12-12 late chat] 2026-12-12 ~23:45 — RESUME.md created (RESUME HERE 1a) (`claude-2026-12-12-2345`)
 User 12-12 23:40 ("Start with: create RESUME.md"). New ~45-line index: branch heads, next action, one line per OPEN/CONFIRM CQ, hard rules one
 line each, a "before X read section Y" list, and "handoff.md wins". CHAT CLOSE PROTOCOL step 2 now says to refresh RESUME.md. Nothing removed
