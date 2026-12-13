@@ -17,7 +17,7 @@ read handoff.md header + INBOX + newest CHANGELOG entry before anything else.
 - CQ-38 ANSWERED 01:05: 1 live WebAudio → built 01:17 (`musicsys-2026-12-13-0110`).
 - CQ-39 Music system lab review: Approve/Reject/Change per placement (Menu now = void throb, R08 unplaced). Waiting on user.
 - CQ-40 ANSWERED 12-13 12:46: 4 Edge of the Void → built (lab + preview).
-- CQ-41 REFRAMED 13:08 (CQ-42): wire Edge of the Void menu into `index.html` on `main`? 1 Approve · 2 Change · 3 Not yet. Waiting on user.
+- CQ-41 ANSWERED 13:10: 1 Approve → wire Edge of the Void menu into `index.html` on `main` (in progress, push on OK).
 - CQ-35 Turn events: 1 picture per event (~60) · 2 per group (~8–12, recommended) · 3 one shared. Blocks DOCKET 2.6.
 - CQ-18 (CONFIRM) Mil-Mil strike-first / "calm" fixes 1–6 (explained 12-12). Waiting on user.
 - CQ-21 (CONFIRM) Soundtrack pick; user listens first (audition TwqUyHvoWmKYQAEwqFNevt). Blocks CQ-29, CQ-32.
