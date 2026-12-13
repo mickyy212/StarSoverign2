@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-13 ~13:08 · version `musicsys-2026-12-13-1308` · parent `musicsys-2026-12-13-1306` · by Claude: music-system worker: agent ownership REMOVED (CQ-42), CQ-41 reframed
+### 2026-12-13 ~13:25 · version `musicsys-2026-12-13-1320` · parent `musicsys-2026-12-13-1308` · by Claude: music-system worker: soundtrack in the game (CQ-39), ownership removed (CQ-42)
 ### **Fast start: read `RESUME.md` on this branch first.** This file stays authoritative; if they disagree, this file wins.
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
@@ -667,6 +667,19 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Claude: music-system worker] 2026-12-13 ~13:25 — Soundtrack in the game: main + DLC + Nightfall + minigames (CQ-39 answered) (`musicsys-2026-12-13-1320`)
+FILES TOUCHED: `main`: `index.html` (MENU-VOID block replaced by `<!--SS-MUSIC-BEGIN…END-->`), `nightfall.html`, `ambush.html`, `thelist.html` (one SS-MUSIC block each
+before `</body>`; no game logic changed). `synth-study`: NEW `soundtrack/music-system/game/` (ssm-ctl.js controller, menu-void.js, hook-main.js, hook-nightfall.js,
+hook-mini.js, build.py = source of truth; rebuild with `python3 build.py <main-checkout>`). `handoff`: this entry, CQ file, RESUME.
+WHAT: user 13:15 "Incorporate the soundtrack into main game and DLC in recommended assignment order"; 13:16 music starts automatically; 13:17 keep the music menu.
+Placements per CQ-39 answer row. Music starts at load where the browser allows autoplay, else on the first tap/click/key anywhere. Music chip: open on the
+title menu, a small ♪ button elsewhere (opens mute + volume for 6 s); 30% default, settings shared across pages (localStorage `ss-music`).
+Hooks wrap the game's top-level screen functions (checked: no identity comparisons); DLC state from `dlc`, `RUNA.wt`, `RUNA.war`.
+TESTED headless: ~20 automated main-game runs over 3 empires (menu→R04→R03→R05→R01→menu), 4 DLC runs via the Arms Race tutorial (R02→R11→R12→R14,
+Summit R02, Olive Branch R01 reprise), Nightfall/Ambush/The List start their tracks; zero page errors. Claude cannot hear: the user judges the sound live.
+Not covered: DLC is admin-gated for players (dlcGate) — unchanged. Nightfall has no eras yet, so its key steps with the week number.
+seen: main 773cd86 / handoff 3f72a29
 
 ## [Claude: music-system worker] 2026-12-13 ~13:14 — Edge of the Void menu wired into the game (CQ-41 = 1 Approve) (`musicsys-2026-12-13-1310`)
 FILES TOUCHED: `main`: `index.html` only — one block `<!--MENU-VOID-BEGIN … END-->` before `</body>` = `synth-study`

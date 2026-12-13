@@ -1,12 +1,12 @@
 # RESUME.md — fast start (index only). If this file and `handoff.md` disagree, **handoff.md wins.**
 Refreshed 2026-12-13 13:06 · `musicsys-2026-12-13-1306` (Claude: music-system worker) · refresh at every CHAT CLOSE (protocol step 2). Read this, not the whole repo.
 
-**Heads:** `main` `e08e4fa` · `handoff` (this push) · `synth-study` `00aaf80` · `art` `6349414` · `story-writer` `a8896c3`. If `git ls-remote` shows other heads,
+**Heads:** `main` `697f124` (soundtrack in game) · `handoff` (this push) · `synth-study` `91d1818` · `art` `6349414` · `story-writer` `a8896c3`. If `git ls-remote` shows other heads,
 read handoff.md header + INBOX + newest CHANGELOG entry before anything else.
-**Game state:** `index.html` on `main` = `7ed39fb5c538` (1,453,207 B). Empire-bug fix (DOCKET 1.1) has NOT landed. Live host = GitHub Pages.
+**Game state:** `index.html` on `main` = `ad83c916b897` (1,511,282 B, incl. music block). Empire-bug fix (DOCKET 1.1) has NOT landed. Live host = GitHub Pages.
 
 ## Next action
-0. Menu animation DONE (CQ-40 = 4 Edge of the Void): lab BKtMR4t8PbDJx35DD3FNmk + full-game preview 4akZHZTW5YeawwgnSxQYwz. Waiting on user: **CQ-41** (preview → Goofy?) and **CQ-39** (lab review).
+0. Soundtrack IN THE GAME (CQ-39/41, 12-13 13:25): main + DLC + Nightfall + minigames, menu = Edge of the Void. User to listen live on Pages and report anything that sounds wrong. CQ-21/29/32 probably superseded (confirm).
 1. Later: CQ-35, #3 CQ-13 banner, #4 CQ-10 viewer. Long chats: new chat at ~60 messages or a short reply ≥1% (Claude-Logger rule).
 
 ## Open / confirm questions (full text: `CRITICAL_QUESTIONS.md`)
@@ -15,7 +15,7 @@ read handoff.md header + INBOX + newest CHANGELOG entry before anything else.
 - CQ-13 "Fire Over the Hegemony" banner looks AI-made: 3-judge test, then redraw. Build #3.
 - CQ-36 DONE 12-13 00:50: synth lab built (`synth-study` `4a40399`). CQ-37 ANSWERED 00:56: 10 Pick (R01-06, R08, R11, R12, R14), 4 No.
 - CQ-38 ANSWERED 01:05: 1 live WebAudio → built 01:17 (`musicsys-2026-12-13-0110`).
-- CQ-39 Music system lab review: Approve/Reject/Change per placement (Menu now = void throb, R08 unplaced). Waiting on user.
+- CQ-39 ANSWERED 13:15: all placements → soundtrack BUILT into index/nightfall/ambush/thelist (`musicsys-2026-12-13-1320`), autostart on first tap, music chip.
 - CQ-40 ANSWERED 12-13 12:46: 4 Edge of the Void → built (lab + preview).
 - CQ-41 ANSWERED 13:10: 1 Approve → wire Edge of the Void menu into `index.html` on `main` (built + tested, `index.html` b0b485b5ddc6; pushed only on the user's OK).
 - CQ-35 Turn events: 1 picture per event (~60) · 2 per group (~8–12, recommended) · 3 one shared. Blocks DOCKET 2.6.
