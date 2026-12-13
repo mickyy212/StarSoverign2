@@ -652,6 +652,11 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 
 ## CHANGELOG (newest first, all workers)
 
+## [Claude: synth-lab worker] 2026-12-13 ~00:50 — Synth lab built: all 14 recipes (CQ-36) (`synthlab-2026-12-13-0030`)
+- `synth-study` `4a40399`: `soundtrack/src/synths.py` (14 recipes, seeds 101–114), `synth-metrics.json` (17 flags, R01/R02/R06 clean), page builder + `soundtrack/synth-lab-audition.html`. Audio NOT in the repo (CQ-29); mp3s only in artifact https://claude.ai/artifact/QixJ9AiMAiT2UXjCQdrkUN .
+- Deviations listed in `soundtrack/CHANGELOG.md` (R05 accents 2+3+3+2 for copyright; master glue on 8 patches; R13 targets self-contradict). Nothing in the game. NEW CQ-37 (audition answers).
+- FILES TOUCHED: handoff.md, CRITICAL_QUESTIONS.md, RESUME.md. seen: main e08e4fa / handoff 6b02fb1 / synth-study 4a40399
+
 ## [Claude, 12-12/13 chat] 2026-12-13 ~00:05 — CHAT CLOSE (`claude-2026-12-13-0005`)
 - User OK'd the push and asked for chat close. Pushed `e471946` (CQ-17 recorded) + this close commit to `handoff`. Nothing on `main`.
 - Resume audit: recoverable = CQ-17 answer, review page URL + source/images (`review-2026-12-13/`), DOCKET 2.6, CQ-35, RESUME.md. Not recoverable: the throwaway Playwright capture scripts (not needed; screens can be re-captured from `main`). No question left only in chat (CQ-35 filed, unanswered).
