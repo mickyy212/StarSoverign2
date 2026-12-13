@@ -1,22 +1,21 @@
 # RESUME.md — fast start (index only). If this file and `handoff.md` disagree, **handoff.md wins.**
-Refreshed 2026-12-13 01:00 · `synthlab-2026-12-13-0100` (Claude: synth-lab worker) · refresh at every CHAT CLOSE (protocol step 2). Read this, not the whole repo.
+Refreshed 2026-12-13 01:17 · `musicsys-2026-12-13-0110` (Claude: music-system worker) · refresh at every CHAT CLOSE (protocol step 2). Read this, not the whole repo.
 
-**Heads:** `main` `e08e4fa` · `handoff` (this push) · `synth-study` `4a40399` · `art` `6349414` · `story-writer` `a8896c3`. If `git ls-remote` shows other heads,
+**Heads:** `main` `e08e4fa` · `handoff` (this push) · `synth-study` `e9ec91b` · `art` `6349414` · `story-writer` `a8896c3`. If `git ls-remote` shows other heads,
 read handoff.md header + FILE OWNERSHIP + INBOX + newest CHANGELOG entry before anything else.
 **Game state:** `index.html` on `main` = `7ed39fb5c538` (1,453,207 B). Empire-bug fix (DOCKET 1.1) has NOT landed. Live host = GitHub Pages.
 
 ## Next action
-0. Ask CQ-38 first (build approach for the music system; rec 1 = live WebAudio).
-1. Then build ONE experiment artifact of the music-system plan (user 12-13 00:59): the 10 synth picks placed across main game / Mil-Mil DLC / Nightfall / minigames,
-   music controls (low volume + own mute, volume, Mood auto/manual), and demo cheats ("skip to next turn", force state). Full plan: handoff.md RESUME HERE. Coin-mode warn first.
-2. Later: CQ-35 (turn-event pictures), #3 CQ-13 banner, #4 CQ-10 viewer.
+0. Waiting on CQ-39: user reviews the music system lab (https://claude.ai/artifact/BKtMR4t8PbDJx35DD3FNmk) and pastes "Copy my answers". Record in one update, then fix only Change/Reject items in `soundtrack/music-system/` (`synth-study`).
+1. Later: CQ-35 (turn-event pictures), #3 CQ-13 banner, #4 CQ-10 viewer.
 
 ## Open / confirm questions (full text: `CRITICAL_QUESTIONS.md`)
 - CQ-06 Nightfall staged build owner: 1 Goofy · 2 Alex · 3 drop DOCKET 4.4. Waiting on user.
 - CQ-10 Ending viewer: rebuild with bug-1 fix + show; halvaneB black frame at 3.6 s intended? Build #4.
 - CQ-13 "Fire Over the Hegemony" banner looks AI-made: 3-judge test, then redraw. Build #3.
 - CQ-36 DONE 12-13 00:50: synth lab built (`synth-study` `4a40399`). CQ-37 ANSWERED 00:56: 10 Pick (R01-06, R08, R11, R12, R14), 4 No.
-- CQ-38 Music system with the picks (main-game controls + Mil-Mil mood switches): approach 1 WebAudio (rec.) · 2 mp3 stems · 3 both.
+- CQ-38 ANSWERED 01:05: 1 live WebAudio → built 01:17 (`musicsys-2026-12-13-0110`).
+- CQ-39 Music system lab review: Approve/Reject/Change per placement. Waiting on user.
 - CQ-35 Turn events: 1 picture per event (~60) · 2 per group (~8–12, recommended) · 3 one shared. Blocks DOCKET 2.6.
 - CQ-18 (CONFIRM) Mil-Mil strike-first / "calm" fixes 1–6 (explained 12-12). Waiting on user.
 - CQ-21 (CONFIRM) Soundtrack pick; user listens first (audition TwqUyHvoWmKYQAEwqFNevt). Blocks CQ-29, CQ-32.
@@ -31,7 +30,7 @@ read handoff.md header + FILE OWNERSHIP + INBOX + newest CHANGELOG entry before 
 - `index.html` is CLAIMED by Goofy: nobody else edits it; propose in the INBOX. Main game stays as is; no DLC feature in the main game.
 - ART RULE (covers audio): nothing enters the game without approval naming the item; experiment only; BEFORE first; GIF if it moves.
 - REVIEW FORMAT: anything the user must see = one artifact, Approve/Reject/Change + notes + Copy my answers; record answers in one update.
-- CRITICAL_QUESTIONS.md is the only question store: file every new question the same turn; never delete; next free CQ id (next = CQ-39).
+- CRITICAL_QUESTIONS.md is the only question store: file every new question the same turn; never delete; next free CQ id (next = CQ-40).
 - CHAT CLOSE PROTOCOL when the user ends a chat: push all, update handoff + RESUME.md, file CQs, resume audit, new-chat prompt.
 - No routine file delivery: push, then give branch + commit. Zip only on ask or if the repo is unreachable (SITE ZIP FORMAT).
 - Netlify builds paused on purpose: never re-enable; verify on Pages. Online features can't be live-tested now.

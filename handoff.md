@@ -7,12 +7,7 @@
 
 ## RESUME HERE — refreshed 12-13 00:05 at CHAT CLOSE by Claude (12-12/13 chat, `claude-2026-12-13-0005`)
 
-**NEXT CHAT FIRST (refreshed 12-13 01:00, synth-lab worker):** user ask 12-13 00:59: **build ONE experiment artifact of the music-system plan**
-(placements below), with demo cheats (at least "skip to next turn", plus force-a-state / force-a-mode). First ask CQ-38 (build approach; rec 1) as the one question,
-then warn per coin mode, then build. Plan (from chat 12-13 00:58): main game menu/map R08 + R04 · run R03 · tension R05 · endings R01; Mil-Mil DLC (DLC-only)
-calm R02 · arms race R11 · strikes/war R12 · final battle roll R14 · peace ending R01 reprise; Nightfall R04 + R03 (key per era); minigames (Ambush, The List) R06;
-controls = on at low volume + own mute (CQ-30), volume slider, Mood auto/manual; ~1.5 s layer crossfades like `soundtrack/demo/music.js`. Patches: `soundtrack/src/synths.py`
-on `synth-study`. Demos are 20 s sketches; loops must be long and seam-free (RESEARCH-2026-12-11). Experiment only: nothing in `index.html` (claimed by Goofy).
+**NEXT CHAT FIRST (refreshed 12-13 01:17, music-system worker):** music system lab BUILT (CQ-38 = 1): artifact https://claude.ai/artifact/BKtMR4t8PbDJx35DD3FNmk , source `soundtrack/music-system/` on `synth-study`. Waiting on the user's CQ-39 review (Copy my answers). Then fix only what they mark Change/Reject; nothing enters `index.html` (Goofy) without approval naming the item.
 Older (still open): ask CQ-35 (turn-event picture count, recommend 2), then build #3 = CQ-13 banner (18 coins, >10% warning; confirm "AI agent test" = 3-blind-judge 8+ bar first), then #4 CQ-10. Still waiting on the user: CQ-06, CQ-18, CQ-21. Goofy: DOCKET 1.1 + CQ-34 unchanged.
 
 
@@ -657,6 +652,15 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Claude: music-system worker] 2026-12-13 ~01:17 — Music system lab built (CQ-38 = 1, live WebAudio) (`musicsys-2026-12-13-0110`)
+- Resumed from RESUME.md (user lost the new-chat prompt). Sync check clean. CQ-38 asked → **1 live WebAudio**. Coin warn given (9–14 coins), user "yes".
+- `synth-study`: NEW `soundtrack/music-system/` — `engine.js` (all 10 picks ported from synths.py to live WebAudio, generative/seeded so no loop seam, loudness-matched to ~-18 dB RMS by offline render), `page.src.html` + `build.py` → `index.html` (one self-contained page, font inlined).
+- Placements: main menu R08 · map R04 · run R03 · tension R05 · endings R01 | Mil-Mil calm R02 · arms R11 · strikes/war R12 · final roll R14 · peace R01 reprise (slower, ionian, softer) | Nightfall day R04 / night R03, key per era (0/+3/+5/-2 st) | Ambush R06 · The List R06 (110 bpm, -2 st). Crossfade 1.5 s.
+- Controls: mute, volume (30% default, remembered), Mood auto/manual. Cheats: skip to next turn, pause turns (auto turn every 20 s), force mode, force state, Nightfall era.
+- Simplified vs synths.py: R02 reverse-reverb swells, R06 bar-7 ring-mod, R14 stutter fills left out; KS plucks pre-rendered per pitch; phaser has no feedback. Tested headless: 10/10 render, no NaN/errors, no overflow at 390 px.
+- Artifact https://claude.ai/artifact/BKtMR4t8PbDJx35DD3FNmk (REVIEW FORMAT panel). NEW CQ-39 (review). Nothing in `index.html` / `main`.
+- FILES TOUCHED: synth-study: soundtrack/music-system/{engine.js,page.src.html,build.py,index.html}; handoff: handoff.md, CRITICAL_QUESTIONS.md, RESUME.md. seen: main e08e4fa / handoff 0261a4e / synth-study 4a40399
 
 ## [Claude: synth-lab worker] 2026-12-13 ~01:00 — CHAT CLOSE (`synthlab-2026-12-13-0100`)
 - User asked for the music-system artifact in a NEW chat → CHAT CLOSE. Pushes of `synth-study` `4a40399` and this `handoff` commit were blocked by the session's safety check; they need the user's explicit OK (see the new-chat prompt). Nothing on `main`.
