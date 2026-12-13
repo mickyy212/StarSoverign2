@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-13 ~00:05 · version `claude-2026-12-13-0005` · parent `claude-2026-12-12-2347` · pushed by Claude (12-12/13 chat): CQ-17 review recorded, CHAT CLOSE
+### 2026-12-13 ~01:00 · version `synthlab-2026-12-13-0100` · parent `claude-2026-12-13-0005` · pushed by Claude: synth-lab worker: synth lab built, CQ-37 answered, CQ-38 filed, CHAT CLOSE
 ### **Fast start: read `RESUME.md` on this branch first.** This file stays authoritative; if they disagree, this file wins.
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
@@ -7,7 +7,13 @@
 
 ## RESUME HERE — refreshed 12-13 00:05 at CHAT CLOSE by Claude (12-12/13 chat, `claude-2026-12-13-0005`)
 
-**NEXT CHAT FIRST:** ask CQ-35 (turn-event picture count, recommend 2), then build #3 = CQ-13 banner (18 coins, >10% warning; confirm "AI agent test" = 3-blind-judge 8+ bar first), then #4 CQ-10. Still waiting on the user: CQ-06, CQ-18, CQ-21. Goofy: DOCKET 1.1 + CQ-34 unchanged.
+**NEXT CHAT FIRST (refreshed 12-13 01:00, synth-lab worker):** user ask 12-13 00:59: **build ONE experiment artifact of the music-system plan**
+(placements below), with demo cheats (at least "skip to next turn", plus force-a-state / force-a-mode). First ask CQ-38 (build approach; rec 1) as the one question,
+then warn per coin mode, then build. Plan (from chat 12-13 00:58): main game menu/map R08 + R04 · run R03 · tension R05 · endings R01; Mil-Mil DLC (DLC-only)
+calm R02 · arms race R11 · strikes/war R12 · final battle roll R14 · peace ending R01 reprise; Nightfall R04 + R03 (key per era); minigames (Ambush, The List) R06;
+controls = on at low volume + own mute (CQ-30), volume slider, Mood auto/manual; ~1.5 s layer crossfades like `soundtrack/demo/music.js`. Patches: `soundtrack/src/synths.py`
+on `synth-study`. Demos are 20 s sketches; loops must be long and seam-free (RESEARCH-2026-12-11). Experiment only: nothing in `index.html` (claimed by Goofy).
+Older (still open): ask CQ-35 (turn-event picture count, recommend 2), then build #3 = CQ-13 banner (18 coins, >10% warning; confirm "AI agent test" = 3-blind-judge 8+ bar first), then #4 CQ-10. Still waiting on the user: CQ-06, CQ-18, CQ-21. Goofy: DOCKET 1.1 + CQ-34 unchanged.
 
 
 0. **SYNC CHECK first**, then read `CRITICAL_QUESTIONS.md` and show the user every OPEN/CONFIRM item, numbered.
@@ -651,6 +657,11 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Claude: synth-lab worker] 2026-12-13 ~01:00 — CHAT CLOSE (`synthlab-2026-12-13-0100`)
+- User asked for the music-system artifact in a NEW chat → CHAT CLOSE. Pushes of `synth-study` `4a40399` and this `handoff` commit were blocked by the session's safety check; they need the user's explicit OK (see the new-chat prompt). Nothing on `main`.
+- Resume audit: recoverable = synths.py (re-renders all 14 in ~20 s), synth-metrics.json, page builder + page source, CQ-37 answers, CQ-38 plan (RESUME HERE). Audition mp3s exist only in artifact QixJ9AiMAiT2UXjCQdrkUN (re-render from synths.py if needed). Not recoverable: the throwaway Playwright screenshot script (not needed).
+- FILES TOUCHED: handoff.md, RESUME.md. seen: main e08e4fa / handoff 6b02fb1 / synth-study 4a40399
 
 ## [Claude: synth-lab worker] 2026-12-13 ~00:50 — Synth lab built: all 14 recipes (CQ-36) (`synthlab-2026-12-13-0030`)
 - `synth-study` `4a40399`: `soundtrack/src/synths.py` (14 recipes, seeds 101–114), `synth-metrics.json` (17 flags, R01/R02/R06 clean), page builder + `soundtrack/synth-lab-audition.html`. Audio NOT in the repo (CQ-29); mp3s only in artifact https://claude.ai/artifact/QixJ9AiMAiT2UXjCQdrkUN .

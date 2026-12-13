@@ -1,14 +1,15 @@
 # RESUME.md — fast start (index only). If this file and `handoff.md` disagree, **handoff.md wins.**
-Refreshed 2026-12-13 00:05 · `claude-2026-12-13-0005` · refresh at every CHAT CLOSE (protocol step 2). Read this, not the whole repo.
+Refreshed 2026-12-13 01:00 · `synthlab-2026-12-13-0100` (Claude: synth-lab worker) · refresh at every CHAT CLOSE (protocol step 2). Read this, not the whole repo.
 
-**Heads:** `main` `e08e4fa` · `handoff` (this push; review commit `e471946`) · `art` `6349414` · `story-writer` `a8896c3`. If `git ls-remote` shows other heads,
+**Heads:** `main` `e08e4fa` · `handoff` (this push) · `synth-study` `4a40399` · `art` `6349414` · `story-writer` `a8896c3`. If `git ls-remote` shows other heads,
 read handoff.md header + FILE OWNERSHIP + INBOX + newest CHANGELOG entry before anything else.
 **Game state:** `index.html` on `main` = `7ed39fb5c538` (1,453,207 B). Empire-bug fix (DOCKET 1.1) has NOT landed. Live host = GitHub Pages.
 
 ## Next action
-0. Ask CQ-35 first (one question).
-1. ~~Build #2 (CQ-17)~~ DONE 12-13: all 14 screens approved for one large illustration each → DOCKET 2.6; CQ-35 (turn-event count) open.
-2. Next: #3 CQ-13 banner (18 coins, >10% warning; confirm "AI agent test" = 3-blind-judge 8+ bar first), #4 CQ-10 viewer rebuild (15 coins).
+0. Ask CQ-38 first (build approach for the music system; rec 1 = live WebAudio).
+1. Then build ONE experiment artifact of the music-system plan (user 12-13 00:59): the 10 synth picks placed across main game / Mil-Mil DLC / Nightfall / minigames,
+   music controls (low volume + own mute, volume, Mood auto/manual), and demo cheats ("skip to next turn", force state). Full plan: handoff.md RESUME HERE. Coin-mode warn first.
+2. Later: CQ-35 (turn-event pictures), #3 CQ-13 banner, #4 CQ-10 viewer.
 
 ## Open / confirm questions (full text: `CRITICAL_QUESTIONS.md`)
 - CQ-06 Nightfall staged build owner: 1 Goofy · 2 Alex · 3 drop DOCKET 4.4. Waiting on user.
