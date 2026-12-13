@@ -401,6 +401,13 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 
 ## CHANGELOG (newest first, all workers)
 
+## [Claude:Alex] 2026-12-13 ~15:18 — CHAT CLOSE (`alex-2026-12-13-1518`)
+FILES TOUCHED: `main`: `AI_TOOLKIT/START_HERE.md`, `AI_TOOLKIT/CLAUDE_TASKS.md`, `AI_TOOLKIT/ASSET_ROADMAP.md` (`518c656`, user OK 14:47). `handoff`: this entry.
+THIS CHAT: user asked to build #5/#6/#8. Stopped before building: AI_TOOLKIT still said "approved, not built", but #5/#6 were BUILT 12-10 and #8 sound effects REJECTED 12-10.
+Fixed those stale notes, and AI_TOOLKIT now points to `CRITICAL_QUESTIONS.md` here as the record. Review page of all 10 OPEN + CONFIRM CQs (REVIEW FORMAT):
+https://claude.ai/artifact/7uTKC9F5xMVjUH6yRC1SC6 → user 14:57 "skip all questions for now" → **no answers; all CQs unchanged.** CQ-33 note: option #2 is already done (CQ-17), so only #4 and #3 are left.
+No game file changed. seen: main 518c656 / handoff 1d85810
+
 ## [Claude: music-system worker] 2026-12-13 ~13:43 — CHAT CLOSE (`musicsys-2026-12-13-1343`)
 FILES TOUCHED: `handoff`: `handoff.md` (header, this entry), `RESUME.md` (heads, next action, one-agent rule).
 THIS CHAT: CQ-42 ownership removed · CQ-41 menu into the game · CQ-39 soundtrack into main + DLC + Nightfall + minigames, autostart on first tap,
