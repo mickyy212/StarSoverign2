@@ -64,7 +64,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
     <canvas id="viz"></canvas>
     <div class="hud">
       <div class="top"><span>MODE <b id="hMode">Main game</b></span><span>TURN <b id="hTurn">1</b></span><span>MOOD <b id="hMood">auto</b></span></div>
-      <div class="now"><div class="st" id="hState">Menu</div><div class="tr" id="hTrack">R08 Outer Wilds pluck</div><div class="why" id="hWhy"></div></div>
+      <div class="now"><div class="st" id="hState">Menu</div><div class="tr" id="hTrack">VOID Void throb (R11-style)</div><div class="why" id="hWhy"></div></div>
     </div>
     <div class="go" id="go"><div><button id="goBtn">▶ Start music</button><small>Browsers need one tap before sound can play.<br>Starts at low volume (30%).</small></div></div>
   </div>
@@ -813,7 +813,7 @@ const $ = id => document.getElementById(id);
 const ERAS = [['Era I', 0], ['Era II', 3], ['Era III', 5], ['Era IV', -2]];
 const MODES = {
   main: {name: 'Main game', states: {
-    menu: ['Menu', 'R08', {}, 'Title screen: Edge of the Void scene + void throb'],
+    menu: ['Menu', 'VOID', {}, 'Title screen: Edge of the Void scene, void throb only'],
     map: ['Galaxy map', 'R04', {}, 'Between runs, on the map'],
     run: ['In a run', 'R03', {}, 'Normal turns'],
     tension: ['Tension', 'R05', {}, 'War, disasters, hard events'],
@@ -835,9 +835,9 @@ const MODES = {
     list: ['The List', 'R06', {bpm: 110, seed: 206, transpose: -2}, 'SID chip, slower, lower']},
     script: ['ambush', 'ambush', 'list', 'list']}
 };
-const NAMES = {R01: 'Vangelis brass', R02: 'Tape oscillators', R03: 'Step sequence', R04: 'Phased strings', R05: '5/4 pulse', R06: 'SID chip', R08: 'Outer Wilds pluck', R11: 'Distorted throb', R12: 'Sidechain drive', R14: 'Supersaw'};
+const NAMES = {R01: 'Vangelis brass', R02: 'Tape oscillators', R03: 'Step sequence', R04: 'Phased strings', R05: '5/4 pulse', R06: 'SID chip', R08: 'Outer Wilds pluck', R11: 'Distorted throb', R12: 'Sidechain drive', R14: 'Supersaw', VOID: 'Void throb (R11-style)'};
 const REVIEW = [
-  ['R08', 'Main game menu', 'main', 'menu'], ['R04', 'Main game galaxy map', 'main', 'map'], ['R03', 'Main game run (normal turns)', 'main', 'run'],
+  ['VOID', 'Main game menu', 'main', 'menu'], ['R04', 'Main game galaxy map', 'main', 'map'], ['R03', 'Main game run (normal turns)', 'main', 'run'],
   ['R05', 'Main game tension', 'main', 'tension'], ['R01', 'Main game endings', 'main', 'ending'],
   ['R02', 'Mil-Mil calm', 'mil', 'calm'], ['R11', 'Mil-Mil arms race', 'mil', 'arms'], ['R12', 'Mil-Mil strikes / war', 'mil', 'strikes'],
   ['R14', 'Mil-Mil final battle roll', 'mil', 'final'], ['R01', 'Mil-Mil peace ending (reprise)', 'mil', 'peace'],
@@ -863,7 +863,7 @@ function apply() {
   renderStates(k);
   $('eraBox').hidden = S.mode !== 'nf';
   document.querySelectorAll('#eras button').forEach(b => b.classList.toggle('on', +b.dataset.e === S.era));
-  if (S.eng) S.eng.play(st[1], op);
+  if (S.eng) S.eng.play(st[1] === 'VOID' ? null : st[1], op);
 }
 function renderStates(cur) {
   const m = MODES[S.mode];
@@ -979,7 +979,7 @@ function voidScene() {
   VS.x.putImageData(VS.img, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(VS.c, 0, 0, W, H);
   if (S.eng) { if (!VS.drone) VS.drone = vDrone(S.eng.ctx, S.eng.bus);
     const k = Math.max(0, Math.min(1, (ow + 12 - e) / (ow * .44))), n = S.eng.ctx.currentTime;
-    VS.drone.out.gain.setTargetAtTime(.05 + k * .2, n, .3); VS.drone.lp.frequency.setTargetAtTime(120 + k * k * 1400, n, .3); VS.drone.lfo.frequency.setTargetAtTime(1 + k * 3, n, .5); }
+    VS.drone.out.gain.setTargetAtTime(.14 + k * .22, n, .3); VS.drone.lp.frequency.setTargetAtTime(120 + k * k * 1400, n, .3); VS.drone.lfo.frequency.setTargetAtTime(1 + k * 3, n, .5); }
 }
 window.__voidAt = sec => { VS.t0 = performance.now() - sec * 1000; };
 let buf = null;

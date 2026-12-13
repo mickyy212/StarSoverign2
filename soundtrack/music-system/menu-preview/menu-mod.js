@@ -1,7 +1,7 @@
 /* Star Sovereign II: Menu preview mod (CQ-40 concept 4 "Edge of the Void" + menu music). Claude: music-system worker, musicsys-2026-12-13-1250.
    PREVIEW ONLY: injected into a copy of main's index.html for an artifact. Not part of the game.
    - Swaps the home screen's static splash image for an animated pixel scene (a world turning while Void-rot creeps in and pulls back).
-   - Menu music: R08 Outer Wilds pluck + a low void throb that follows the void. Only while the home screen shows. Starts on first tap (browser rule).
+   - Menu music: the void throb only (user 12-13 12:54: "its the void one"), following the void. Only while the home screen shows. Starts on first tap (browser rule).
    - Own mute button, volume 30% default (CQ-30), remembered per browser. */
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -43,7 +43,7 @@
   function loop() {
     if (!onHome || !cv || !cv.isConnected) { raf = 0; return; }
     var t = reduce ? 12 : (performance.now() - t0) / 1000, k = draw(t);
-    if (M.drone && !M.muted) { var n = M.ctx.currentTime; M.drone.out.gain.setTargetAtTime(.05 + k * .2, n, .3); M.drone.lp.frequency.setTargetAtTime(120 + k * k * 1400, n, .3); M.drone.lfo.frequency.setTargetAtTime(1 + k * 3, n, .5); }
+    if (M.drone && !M.muted) { var n = M.ctx.currentTime; M.drone.out.gain.setTargetAtTime(.14 + k * .22, n, .3); M.drone.lp.frequency.setTargetAtTime(120 + k * k * 1400, n, .3); M.drone.lfo.frequency.setTargetAtTime(1 + k * 3, n, .5); }
     raf = reduce ? 0 : requestAnimationFrame(loop);
   }
   window.__ssMenuAt = function (s) { t0 = performance.now() - s * 1000; if (cv) draw(s); };
@@ -66,14 +66,11 @@
     if (!M.ctx) { try { M.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
       M.eng = new SSMusic.Engine(M.ctx, {volume: volOf()}); M.eng.setMuted(M.muted); M.drone = makeDrone(M.ctx, M.eng.bus); }
     if (M.ctx.state === 'suspended') M.ctx.resume().catch(function () {});
-    M.eng.play('R08', {}, 1.5);
-    if (!M.pump) M.pump = setInterval(function () { M.eng.pump(document.hidden ? 1.5 : 0.3); }, 25);
     paintBtn();
   }
   function musicOff() {
     if (!M.eng) return;
-    M.eng.play(null, {}, 1.2); M.drone.out.gain.setTargetAtTime(0, M.ctx.currentTime, .4);
-    setTimeout(function () { if (!onHome && M.pump) { clearInterval(M.pump); M.pump = 0; } }, 1500);
+    M.drone.out.gain.setTargetAtTime(0, M.ctx.currentTime, .4);
   }
   addEventListener('pointerdown', function (ev) { if (onHome && !(ev.target.closest && ev.target.closest('#ssmm'))) musicOn(); }, true);
   addEventListener('keydown', function () { if (onHome) musicOn(); }, true);
