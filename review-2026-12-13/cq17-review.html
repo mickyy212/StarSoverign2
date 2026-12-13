@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CQ-17 text-heavy screens review</title>
+<meta name="claude:search" content="A review page showing fourteen screenshots of the text-heavy screens of a pixel-art space strategy game. For each screen the reviewer picks Approve, Reject or Change, adds a note, and copies all answers as one message. Dark starfield look with a pixel font, like a game menu.">
+<style>
+@font-face{font-family:SP;src:url(SovereignPixel.ttf)}
+:root{color-scheme:dark;--bg:#070b16;--pan:#111a2e;--line:#24324f;--ink:#dbe4f5;--dim:#8494b3;--acc:#7cc4ff;--good:#6ee7a8;--bad:#ff7b8a;--warn:#ffc46b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at top,#16224a 0%,var(--bg) 55%) fixed;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,.px{font-family:SP,ui-monospace,monospace;font-weight:400;letter-spacing:.03em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1240px;margin:0 auto;padding:28px 16px 8px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 10px;color:var(--warn)}
+.q{font-size:18px;max-width:68ch;margin:0 0 12px}
+.how{color:var(--dim);max-width:68ch;margin:0 0 6px}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:16px 0 4px;max-width:860px}
+.ans div{background:var(--pan);border:1px solid var(--line);padding:10px 12px;font-size:15px}
+.ans b{font-family:SP,monospace;font-weight:400}
+.a{color:var(--good)}.r{color:var(--bad)}.c{color:var(--warn)}
+</style>
+<header>
+<h1>Text-heavy screens</h1>
+<p class="q"><b>CQ-17:</b> should each of these screens get <b>one large illustration</b>? Here are the 14 screens that are mostly text today, captured from the live game (<code>main e08e4fa</code>, phone width).</p>
+<div class="ans">
+<div><b class="a">Approve</b>: yes, give this screen one large illustration</div>
+<div><b class="r">Reject</b>: no, leave this screen as text</div>
+<div><b class="c">Change</b>: something else (write it in the note)</div>
+</div>
+<p class="how">Nothing changes in the game from this page. Answer what you like, then press <b>Copy my answers</b> at the bottom and paste it into the chat. Shots by Claude.</p>
+</header>
+
+<style>
+.bulk{max-width:1240px;margin:0 auto;padding:6px 16px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bulk span{color:var(--dim);font-size:15px}
+button{font:16px SP,monospace;letter-spacing:.03em;min-height:44px;padding:8px 14px;background:#1c2a4a;color:var(--ink);border:2px solid var(--line);cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true].ba{background:#16402f;border-color:var(--good);color:var(--good)}
+button[aria-pressed=true].br{background:#4a1c25;border-color:var(--bad);color:var(--bad)}
+button[aria-pressed=true].bc{background:#4a3a16;border-color:var(--warn);color:var(--warn)}
+</style>
+<div class="bulk"><span>Set all to:</span><button class="ba" data-all="Approve">Approve</button><button class="br" data-all="Reject">Reject</button><button data-all="">Clear</button></div>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:18px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+article{background:var(--pan);border:2px solid var(--line);display:flex;flex-direction:column}
+article.done{border-color:#3a4f7a}
+.top{padding:12px 14px 8px}
+.id{font:14px SP,monospace;color:var(--acc)}
+h2{font-size:21px;line-height:1.15;margin:2px 0 4px;color:var(--warn)}
+.ctx{font-size:15px;color:var(--dim);margin:0}
+.shot{display:block;height:420px;overflow:auto;border-block:2px solid var(--line);background:#000}
+.shot img{display:block;width:100%;height:auto}
+.ctl{padding:10px 14px 14px;display:grid;gap:8px}
+.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.btns button{padding:8px 4px}
+textarea{width:100%;min-height:60px;font:16px system-ui,sans-serif;background:#0b1222;color:var(--ink);border:1px solid var(--line);padding:8px;resize:vertical}
+</style>
+<main id="list"></main>
+
+<style>
+footer{max-width:1240px;margin:0 auto;padding:8px 16px 48px}
+.out{background:var(--pan);border:2px solid var(--acc);padding:16px}
+.out h2{color:var(--acc);margin:0 0 8px}
+#count{color:var(--dim);margin:0 0 10px}
+#gen{width:100%;min-height:44px;font:16px SP,monospace;background:#1d3566;border-color:var(--acc)}
+#txt{margin-top:10px;min-height:150px;font:14px ui-monospace,monospace}
+#msg{color:var(--good);min-height:1.5em;margin:6px 0 0}
+</style>
+<footer>
+<div class="out">
+<h2>Copy my answers</h2>
+<p id="count"></p>
+<label for="txt0" class="px" style="display:block;margin-bottom:6px">Overall note (optional)</label>
+<textarea id="txt0" placeholder="e.g. only the story screens, keep menus plain"></textarea>
+<p></p>
+<button id="gen">Copy my answers</button>
+<textarea id="txt" readonly aria-label="Your answers"></textarea>
+<p id="msg" role="status"></p>
+</div>
+</footer>
+
+<script>
+{
+const S=[
+['01_rules','Rules popup','Opens the first time you press Start, and from the Rules button. Two bullet lists, no picture.'],
+['02_empire','Choose your empire','Three empire cards with difficulty, blurb, perk and credits. Text only.'],
+['03_leader','Leader type','Pick Veteran, Survivor or Daring. Three text buttons.'],
+['04_event','Turn event (all ~60 events)','The core screen every turn: title, 1–3 lines of story, an envoy box, 3–4 choices. This one layout is used by every event, so one answer covers all of them.'],
+['05_before','Before the battle','The Thal reply before the final battle. One paragraph and Continue.'],
+['06_where','Final battle: where will you fight?','Rear, front or a special gamble. Risk text in coloured boxes.'],
+['07_final','Final battle: the enemy','Enemy story paragraph plus three power bars. The bars are the visual today.'],
+['08_ending','Ending screen','Win or lose banner, one ending paragraph, credits, Play again, the turn log below.'],
+['09_story','Story scene: Xenith Glass','A DLC story scene. Text box with Next/Skip; still a placeholder scene.'],
+['10_tutorial','Tutorial intro','Explains the 8-turn guided run before it starts.'],
+['11_arms','Arms Race tutorial intro','Explains the Thal Reckoning DLC guided run.'],
+['12_ach','Achievements','Long list of 42 achievements in rarity groups (shown cropped; scroll inside).'],
+['13_shop','Shop','Item list with prices and daily limits.'],
+['14_board','Scoreboard','Win rates over your latest 20 runs.']
+];
+const K='cq17-review-v1';let A={};try{A=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(A))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=document.getElementById('list');
+list.innerHTML=S.map(([k,t,c],i)=>`<article id="it-${k}">
+<div class="top"><div class="id">CQ-17 · ${i+1} of ${S.length}</div><h2>${t}</h2><p class="ctx">${c}</p></div>
+<div class="shot" tabindex="0" aria-label="Screenshot: ${t} (scrolls)"><img src="img/${k}.jpg" alt="Screenshot of the ${t} screen" loading="lazy"></div>
+<div class="ctl"><div class="btns">
+<button class="ba" data-k="${k}" data-v="Approve" aria-pressed="false">Approve</button>
+<button class="br" data-k="${k}" data-v="Reject" aria-pressed="false">Reject</button>
+<button class="bc" data-k="${k}" data-v="Change" aria-pressed="false">Change</button></div>
+<textarea data-n="${k}" aria-label="Note for ${t}" placeholder="Note (what to draw, or why not)"></textarea></div></article>`).join('');
+const paint=()=>{let n=0;for(const [k] of S){const a=A[k]||{};if(a.v)n++;
+document.querySelectorAll(`[data-k="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===a.v));
+document.getElementById('it-'+k).classList.toggle('done',!!a.v);
+const t=document.querySelector(`[data-n="${k}"]`);if(document.activeElement!==t)t.value=a.n||''}
+document.getElementById('count').textContent=`${n} of ${S.length} answered.`;
+document.getElementById('txt0').value=A._o||''};
+list.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const a=A[b.dataset.k]||(A[b.dataset.k]={});a.v=a.v===b.dataset.v?'':b.dataset.v;save();paint()});
+list.addEventListener('input',e=>{const t=e.target.closest('[data-n]');if(!t)return;(A[t.dataset.n]||(A[t.dataset.n]={})).n=t.value;save()});
+document.getElementById('txt0').addEventListener('input',e=>{A._o=e.target.value;save()});
+document.querySelectorAll('[data-all]').forEach(b=>b.addEventListener('click',()=>{for(const [k] of S)(A[k]||(A[k]={})).v=b.dataset.all;save();paint()}));
+document.getElementById('gen').addEventListener('click',async()=>{
+const lines=S.map(([k,t],i)=>{const a=A[k]||{};return `${i+1}. ${t}: ${a.v||'no answer'}${a.n&&a.n.trim()?' (note: '+a.n.trim()+')':''}`});
+const txt=`CQ-17 review (text-heavy screens, one large illustration each?)\n${lines.join('\n')}${A._o&&A._o.trim()?'\nOverall: '+A._o.trim():''}`;
+const ta=document.getElementById('txt');ta.value=txt;const m=document.getElementById('msg');
+try{await navigator.clipboard.writeText(txt);m.textContent='Copied. Paste it into the chat.'}catch(e){ta.focus();ta.select();m.textContent='Copy blocked here: the text is selected below, copy it by hand.'}});
+paint();
+}
+</script>
+</body>
+</html>

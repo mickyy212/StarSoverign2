@@ -17,6 +17,7 @@ user's OK · CHANGELOG + handoff after each step · SYNC CHECK first · new ques
 - [ ] 2.2 Build #1 ships, #2 planets, #10 background (+ Void-rot palette). **Alex**, once `index.html` is released.
 - [ ] 2.3 Port the DLC pictures (approved 12-08) + a racer before/after. **Alex**: before/afters only until release.
 - [ ] 2.4 Olive native 720x400, **option 1** (CQ-02, picked 12-10) + redraw its outdated ships (CQ-23). **Alex**, before/after first.
+- [ ] 2.6 One large illustration for each of the 14 text-heavy screens (CQ-17 approved 12-13 00:01; list in CQ-17). Turn-event count waits on CQ-35. **Alex** (art), BEFORE/after per screen first; nothing enters `index.html` (Goofy's) without per-item approval.
 - [x] 2.5 `art` branch for Goofy: published 12-10 (ysk toolchain + 12-10 main-game art).
 
 ## Phase 3 — Fixes

@@ -1,7 +1,7 @@
 # STAR SOVEREIGN II — CRITICAL QUESTIONS (canonical, persistent)
 ### Lives on the `handoff` branch. Started 2026-12-10 12:20 by Claude:Alex at the user's request ("some critical questions were definitely lost").
 
-### Last updated 2026-12-12 ~23:40 by **Claude (12-12 chat, build `claude-2026-12-12-2340`)** at CHAT CLOSE — review of all OPEN/CONFIRM items: CQ-15, 24, 25, 30, 31 answered; CQ-29 partly; NEW CQ-33 (which build next), CQ-34 (publish CQ-24).
+### Last updated 2026-12-13 ~00:05 by **Claude (12-12/13 chat, build `claude-2026-12-13-0005`)** — CQ-17 review recorded (Approve on all 14); NEW CQ-35
 
 **This file is the only place open questions for the user are stored.** Chat, handoff zips and docs are copies, never the record.
 
@@ -25,6 +25,7 @@
 | CQ-10 | **Ending viewer: rebuild with the bug-1 fix and show the endings.** *12-12 user: "Fix with recommended, show me new."* `ending-viewer.html` is in no surviving bundle, so this is a rebuild (fix = re-run setup() and replay to the seek time instead of scrubbing absolute time). Estimate given 12-12: 15 coins, ~25 min (15–40). Also unresolved: halvaneB fully black frame at t=3.6 s — intended? | 12-10 12:06 | build #4 (CQ-33) | Rebuild as a private artifact, show, then ask |
 | CQ-13 | **Fleet DLC result banner "Fire Over the Hegemony" looks AI-made.** *12-12 user: "It looks AI. Recall AI agent test to remove AI look."* Needs: (a) confirm "AI agent test" = the 3-blind-judge 8+ art bar (DOCKET 4.3 / CDICB) — asked 12-12, not answered; (b) redraw + before/after. Banner text lives in index.html ~line 4187 (Goofy holds the claim → preview only). Estimate: 18 coins, ~30 min (20–45). | 11-2x (memory) | build #3 (CQ-33), DLC art | Run the 3-judge test on today's banner first, then redraw |
 | CQ-29 | **Commit the round-2 audio?** *12-12 user: "Commit only the track(s) I pick" — answered in principle; "show me the soundtrack again" → links re-sent (audition https://claude.ai/artifact/TwqUyHvoWmKYQAEwqFNevt, demo https://claude.ai/artifact/PQoP5nPMEgTKTaUQJr3nmj).* Still open until the pick (CQ-21). | 12-11 14:16 | Pages playback of round 2 | Commit only the picked track(s) |
+| CQ-35 | **Turn events: how many pictures?** CQ-17 approved one large illustration for the turn-event screen, but ~60 events share that layout. 1 one picture per event (~60, most work) · 2 one per event group/theme (~8–12) · 3 one shared picture for all events. Also: who draws (Alex owns art per DOCKET 2.x; `index.html` stays Goofy's). | 12-13 00:05 | DOCKET 2.6 | 2: one per group, with event-specific pictures later for rare events |
 | CQ-33 | **Which build next, in what order?** Offered 12-12 (user did #1 = CQ-24): **#2** CQ-17 text-heavy screens review page (8 coins, ~12 min) · **#3** CQ-13 banner AI-look test + redraw (18 coins, ~30 min, >10% warning) · **#4** CQ-10 ending-viewer rebuild (15 coins, ~25 min). User planned to start #2 in a new chat. | 12-12 23:25 | next chat | #2 first (cheapest, unblocks CQ-17) |
 | CQ-34 | **Publish the CQ-24 writer to the live artifact.** `story-writer/live/index.html` (`25622d5b575c`) is pushed but the artifact `EodeQqiDu6iRuPHkYVZkgB` is owned by Goofy's account. Goofy (or the user on that account) publishes it, keeping db/downloads/user/sample. | 12-12 23:40 | user seeing the fix live | Goofy publishes next chat on that account |
 | CQ-32 | **Approve the adaptive music demo for the actual game?** *12-12 user: "Show me music first" — links re-sent; waiting for the user to listen.* Demo: `https://claude.ai/artifact/PQoP5nPMEgTKTaUQJr3nmj`. Needs CQ-21 pick first (CQ-29 and CQ-30 are settled in principle). Source: `soundtrack/demo/` on `main`. | 12-11 14:27 | any audio reaching the game | Pick (CQ-21), then decide |
@@ -39,7 +40,6 @@
 
 | id | question | why it might be settled |
 |---|---|---|
-| CQ-17 | **Text-heavy UI screens: one large illustration each?** *12-12 user: "Show me them, I forgot."* → build #2: screenshot the text-heavy screens into one review page (est. 8 coins, ~12 min). | DLC art rounds may have decided it. |
 | CQ-18 | **Mil-Mil strike-first abuse + dominant "calm" pattern.** *12-12 user: "No idea what this means, explain."* Explained: striking early earned a big bonus (gameable) and "calm" was almost always the best move. Pick any: 1 bonus caps · 2 ~70% odds cap · 3 Hawks push back after 3 calm moves · 4 mix up rewards · 5 Mor adapts · 6 leave as is. No answer yet. | Later Mil-Mil balance work may have picked some. |
 | CQ-21 | **Which soundtrack track, if any (16 candidates).** *12-12 user: "Refer to previous answer" = listen first via the re-sent links, then pick.* Recommendation: the adaptive bed; #6 long-form aeolian as fallback. | Audition: `https://claude.ai/artifact/TwqUyHvoWmKYQAEwqFNevt`. Claude cannot hear; a human ear picks. |
 
@@ -49,6 +49,7 @@
 
 | id | question | answered | answer → result |
 |---|---|---|---|
+| CQ-17 | Text-heavy UI screens: one large illustration each? | 12-13 00:01 | **Approve on all 14** (Rules popup, Choose empire, Leader type, Turn event layout, Before the battle, Final battle where/enemy, Ending, Xenith Glass story scene, Tutorial intro, Arms Race tutorial intro, Achievements, Shop, Scoreboard) → DOCKET 2.6 (plan only; each picture still needs its own BEFORE/after approval per ART RULE). Scope question filed as CQ-35. Review 12-13 00:01 (artifact https://claude.ai/artifact/3SDM8Wvq1wogqhUwSvsW8c, source `review-2026-12-13/cq17-review.html`) |
 | CQ-24 | Story writer "Original" label shows Round 3 text | 12-12 23:24 | option 1 ("Rename it AND add a Your first version box") → **BUILT** on `story-writer` `b275fb4`/`a8896c3`, live/index.html `25622d5b575c`; not yet published (CQ-34). Review 12-12 23:24 (artifact https://claude.ai/artifact/JS2aUZaimpiEB9SnYXRozT, source `review-2026-12-12/cq-review.html`) |
 | CQ-25 | Do the Word Forge tools work on the published page? | 12-12 23:24 | "All three work" → closed. Review 12-12 23:24 (artifact https://claude.ai/artifact/JS2aUZaimpiEB9SnYXRozT, source `review-2026-12-12/cq-review.html`) |
 | CQ-15 | "Failed Mil-Dip: the collapse": what did you mean? | 12-12 23:24 | "Drop it" → dropped. Review 12-12 23:24 (artifact https://claude.ai/artifact/JS2aUZaimpiEB9SnYXRozT, source `review-2026-12-12/cq-review.html`) |

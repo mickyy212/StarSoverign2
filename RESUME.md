@@ -6,20 +6,19 @@ read handoff.md header + FILE OWNERSHIP + INBOX + newest CHANGELOG entry before 
 **Game state:** `index.html` on `main` = `7ed39fb5c538` (1,453,207 B). Empire-bug fix (DOCKET 1.1) has NOT landed. Live host = GitHub Pages.
 
 ## Next action
-1. **Build #2 (CQ-33 → CQ-17):** one REVIEW FORMAT artifact with a screenshot of every text-heavy UI screen, so the user can answer
-   "one large illustration each?". Est. 8 coins, ~12 min → coin-mode ETA + `Continue? yes / no` first.
-2. Then #3 CQ-13 banner (18 coins, >10% warning; confirm "AI agent test" = 3-blind-judge 8+ bar first), #4 CQ-10 viewer rebuild (15 coins).
+1. ~~Build #2 (CQ-17)~~ DONE 12-13: all 14 screens approved for one large illustration each → DOCKET 2.6; CQ-35 (turn-event count) open.
+2. Next: #3 CQ-13 banner (18 coins, >10% warning; confirm "AI agent test" = 3-blind-judge 8+ bar first), #4 CQ-10 viewer rebuild (15 coins).
 
 ## Open / confirm questions (full text: `CRITICAL_QUESTIONS.md`)
 - CQ-06 Nightfall staged build owner: 1 Goofy · 2 Alex · 3 drop DOCKET 4.4. Waiting on user.
 - CQ-10 Ending viewer: rebuild with bug-1 fix + show; halvaneB black frame at 3.6 s intended? Build #4.
 - CQ-13 "Fire Over the Hegemony" banner looks AI-made: 3-judge test, then redraw. Build #3.
-- CQ-17 (CONFIRM) Text-heavy screens: one large illustration each? User wants to see them → build #2.
+- CQ-35 Turn events: 1 picture per event (~60) · 2 per group (~8–12, recommended) · 3 one shared. Blocks DOCKET 2.6.
 - CQ-18 (CONFIRM) Mil-Mil strike-first / "calm" fixes 1–6 (explained 12-12). Waiting on user.
 - CQ-21 (CONFIRM) Soundtrack pick; user listens first (audition TwqUyHvoWmKYQAEwqFNevt). Blocks CQ-29, CQ-32.
 - CQ-29 Commit only the picked track(s) — waits on CQ-21.
 - CQ-32 Adaptive music demo into the game? (demo PQoP5nPMEgTKTaUQJr3nmj) — waits on CQ-21.
-- CQ-33 Build order #2 → #3 → #4 (this file's Next action).
+- CQ-33 Build order: #2 done 12-13 → #3 → #4 (this file's Next action).
 - CQ-34 Goofy's account publishes the CQ-24 writer (`story-writer/live/index.html` `25622d5b575c`) to artifact EodeQqiDu6iRuPHkYVZkgB.
 
 ## Hard rules (one line each; detail in handoff.md STANDING RULES)
@@ -28,7 +27,7 @@ read handoff.md header + FILE OWNERSHIP + INBOX + newest CHANGELOG entry before 
 - `index.html` is CLAIMED by Goofy: nobody else edits it; propose in the INBOX. Main game stays as is; no DLC feature in the main game.
 - ART RULE (covers audio): nothing enters the game without approval naming the item; experiment only; BEFORE first; GIF if it moves.
 - REVIEW FORMAT: anything the user must see = one artifact, Approve/Reject/Change + notes + Copy my answers; record answers in one update.
-- CRITICAL_QUESTIONS.md is the only question store: file every new question the same turn; never delete; next free CQ id (next = CQ-35).
+- CRITICAL_QUESTIONS.md is the only question store: file every new question the same turn; never delete; next free CQ id (next = CQ-36).
 - CHAT CLOSE PROTOCOL when the user ends a chat: push all, update handoff + RESUME.md, file CQs, resume audit, new-chat prompt.
 - No routine file delivery: push, then give branch + commit. Zip only on ask or if the repo is unreachable (SITE ZIP FORMAT).
 - Netlify builds paused on purpose: never re-enable; verify on Pages. Online features can't be live-tested now.

@@ -15,7 +15,7 @@
    list (art → REVIEW FORMAT/ART RULE, push → FILE OWNERSHIP, audio → AUDIO RULE), and "if RESUME.md and handoff.md disagree,
    handoff.md wins". Add "refresh RESUME.md" to CHAT CLOSE PROTOCOL step 2. Nothing is removed from handoff.md. Options 2–4
    (move old history to HISTORY.md, fetch only the docs, optional CQ list at start) were offered and NOT chosen. Est. ~2.5 coins.
-1. **The user's next ask: build #2 (CQ-33)** = CQ-17: screenshot every text-heavy UI screen into ONE review artifact
+1. **DONE 12-13 00:01 (`claude-2026-12-13-0005`): build #2 / CQ-17 review — user approved all 14 screens for one large illustration each → DOCKET 2.6; scope question CQ-35 (turn-event count) OPEN.** Original: **The user's next ask: build #2 (CQ-33)** = CQ-17: screenshot every text-heavy UI screen into ONE review artifact
    (REVIEW FORMAT), so the user can decide "one large illustration each?". Est. 8 coins, ~12 min. Then #3 (CQ-13 banner
    AI-look, confirm "AI agent test" = 3-blind-judge 8+ bar first) and #4 (CQ-10 ending-viewer rebuild) — warn per coin mode.
 2. **CQ-24 is BUILT** on `story-writer` (`live/index.html` `25622d5b575c`, details `story-writer/cq24-2026-12-12/README.md`)
@@ -648,6 +648,11 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Claude, 12-12/13 chat] 2026-12-13 ~00:05 — Build #2: CQ-17 text-heavy screens review, answered (`claude-2026-12-13-0005`)
+- Captured 14 text-heavy screens from `main` `e08e4fa` (`index.html` `7ed39fb5c538`, unchanged) with Playwright at 420 px, published one REVIEW FORMAT artifact: https://claude.ai/artifact/3SDM8Wvq1wogqhUwSvsW8c (source + images in `review-2026-12-13/`).
+- User answer 12-13 00:01: **Approve on all 14** → CQ-17 ANSWERED, DOCKET 2.6 added (Alex, BEFORE/after per screen). NEW CQ-35 (turn events: per event / per group / one shared). No game file touched.
+- FILES TOUCHED: CRITICAL_QUESTIONS.md, DOCKET.md, handoff.md, RESUME.md, review-2026-12-13/* (new). seen: main e08e4fa / handoff a69f6b8
 
 ## [Claude, 12-12 late chat] 2026-12-12 ~23:47 — CHAT CLOSE (`claude-2026-12-12-2347`)
 User moved to a new chat to test RESUME.md as the only start-up read (this chat reached ~100k tokens, mostly the handoff read).
