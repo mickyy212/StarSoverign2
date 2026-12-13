@@ -29,6 +29,7 @@ read the newest CHANGELOG entry in handoff.md before anything else.
 ## Hard rules (one line each; detail in handoff.md STANDING RULES)
 - SYNC CHECK: `git ls-remote` at chat start and before any push; a moved head → pull it, read newest CHANGELOG + CQ file.
 - Push only on the user's OK (CHAT CLOSE counts as OK for docs on `handoff`). Never force-push; merge a divergent remote.
+- ONE AGENT AT A TIME (user 12-13 13:41); the user will say ahead of time before running several again → then agree a split.
 - NO OWNERSHIP (CQ-42, 12-13 13:08): all dev runs on Claude; any worker edits any file, `index.html` included. Main game stays as is; no DLC feature in the main game.
 - ART RULE (covers audio): nothing enters the game without approval naming the item; experiment only; BEFORE first; GIF if it moves.
 - REVIEW FORMAT: anything the user must see = one artifact, Approve/Reject/Change + notes + Copy my answers; record answers in one update.
