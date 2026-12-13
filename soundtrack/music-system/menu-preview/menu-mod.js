@@ -28,7 +28,7 @@
     stars.slice(0, ns).forEach(function (s0) { var s = {x: s0.x * OW | 0, y: s0.y * OH | 0, p: s0.p, b: s0.b}; if (vd(s.x, s.y) > -2) return; var tw = .5 + .5 * Math.sin(t * 1.3 + s.p), v = s.b > .85 ? (tw > .5 ? 255 : 170) : (120 + tw * 90) | 0; px(s.x, s.y, [v, v, Math.min(255, v + 20)]); });
     var ck = (t % 17) / 17; if (ck < .35) { var u = ck / .35, mx = -10 + u * (OW + 30), my = 4 + u * OH * .3;
       for (i = 0; i < 12; i++) { var f = 1 - i / 12; px(mx - i, my - i * .4, [200 * f + 40 | 0, 220 * f + 30 | 0, 255 * f | 0]); } px(mx, my, [255, 253, 246]); }
-    var land = OW > OH, r = Math.round(Math.min(OW, OH) * (land ? .2 : .26)), pcx = Math.round(OW * (land ? .17 : .3)), pcy = Math.round(OH * (land ? .62 : 1.02));
+    var land = OW > OH, r = Math.round(Math.min(OW, OH) * (land ? .2 : .2)), pcx = Math.round(OW * (land ? .17 : .2)), pcy = Math.round(OH * (land ? .4 : .1));
     for (y = -r; y <= r; y++) for (x = -r; x <= r; x++) { var d = x * x + y * y; if (d > r * r) continue;
       var nx = x / r, ny = y / r, nz = Math.sqrt(r * r - d) / r, lon = Math.atan2(nx, nz) + t * .1, lat = Math.asin(ny);
       var light = -.55 * nx - .45 * ny + .7 * nz, bay = ((x + y * 2) & 3) / 4 * .18, lvl = light + bay > .62 ? 2 : light + bay > .18 ? 1 : 0;
@@ -84,7 +84,7 @@
   st.textContent = '#ssmm{position:fixed;left:10px;bottom:10px;z-index:50;display:none;gap:8px;align-items:center;background:#0b1024ee;border:2px solid #2a3157;border-radius:6px;padding:6px 10px;font:14px SovereignPixel,monospace;color:#e6eaf5}' +
     '#ssmm.on{display:flex}#ssmm button{font:inherit;color:inherit;background:#121a38;border:2px solid #2a3157;border-radius:4px;min-height:40px;padding:4px 10px;cursor:pointer}' +
     '#ssmm input{width:110px;accent-color:#e8c468}#ssvoid{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;image-rendering:pixelated;display:none}' +
-    'body.ssvoidon #ssvoid{display:block}body.ssvoidon .sky{visibility:hidden}body.ssvoidon .home p,body.ssvoidon .home .logo{text-shadow:0 2px 0 #050816,0 0 6px #050816,0 0 2px #050816}';
+    '.home .introbox{display:none}body.ssvoidon #ssvoid{display:block}body.ssvoidon .sky{visibility:hidden}body.ssvoidon .home p,body.ssvoidon .home .logo{text-shadow:0 2px 0 #050816,0 0 6px #050816,0 0 2px #050816}';
   document.head.appendChild(st);
   function paintBtn() { var b = document.getElementById('ssmmB'); if (!b) return; b.textContent = !M.ctx ? '♪ Tap to play music' : M.muted ? '♪ Music off' : '♪ Music on'; document.getElementById('ssmmV').value = M.vol; }
   function wireChip() {
