@@ -5,6 +5,8 @@ Build: `alex-2026-12-09-2135` · Worker: Claude:Alex
 **How to use these cards:** take the first card whose status is ☐. Follow coin mode if it is on (see START_HERE §4); the times on the cards are rough guides. Work only in `AI_TOOLKIT/` or `lab/`. Show before/after images (a GIF for animation). Ask with numbered options. Never push without the user's direct permission.
 
 
+> **⚠ STATUS 12-13 (`alex-2026-12-13-1446`): the table below is history.** #5 and #6 were BUILT on 12-10, #8 sound effects were REJECTED on 12-10, and file ownership was removed on 12-13 (CQ-42). For live status, read `CRITICAL_QUESTIONS.md` on the `handoff` branch before picking any card.
+
 ## USER DECISIONS: 12-09 22:43 (main-game previews, `previews/maingame-alex-2026-12-09-2145/`)
 
 | # | Preview | Decision |
@@ -43,11 +45,11 @@ A standalone page, not linked from the game. It copies (does not import) `sprite
 
 ## P1: Quick wins (Nightfall only)
 
-### T04 ✅ APPROVED 12-09 (main game, preview #5) · Resource icons · about 15 min
+### T04 ✔ BUILT 12-10 (Systems screens, `nightfall.html` `ICON`) · was APPROVED 12-09 (main game, preview #5) · Resource icons · about 15 min
 9 icons at 7×7 (Food, Water, Ore, Fuel, Crystal, Plasma, Spice, Alloy, Relics), in `ICONS`-style rows, plus 12×12 detail versions. Shown in the lab next to the text labels they would replace.
 **Done when:** the checker passes and the user picks from numbered options. *Applying them to `nightfall.html` is a separate yes.*
 
-### T05 ✅ APPROVED 12-09 (main game, preview #6) · Tech icons · about 20 min
+### T05 ✔ BUILT 12-10 (general's upgrades, Systems screens) · was APPROVED 12-09 (main game, preview #6) · Tech icons · about 20 min
 12×12 icons per branch with a tier-notch frame (ASSET_ROADMAP §6). First read Nightfall's actual tech list (`nightfall.html` + `_shared/nightfall-core.mjs`).
 **Done when:** there's one icon per real tech and the checker passes.
 
@@ -74,7 +76,7 @@ Only if the user asks. Make one small-style ship per empire (see ASSET_ROADMAP �
 
 ## P3: Sound (new, opt-in)
 
-### T09 ✅ APPROVED 12-09 (main game, preview #8) · Code-only sound synth + 12-sound bank · about 30 min (ask first)
+### T09 ✖ REJECTED 12-10 00:32 (sound effects; do not build unless the user reopens it. Music is separate, CQ-20/CQ-39) · was APPROVED 12-09 (main game, preview #8) · Code-only sound synth + 12-sound bank · about 30 min (ask first)
 `lab/sound.html`: a WebAudio synth with no files and no library, the 12 sounds from ASSET_ROADMAP §8, a mute toggle saved under the new key `ss_sound`, and **off by default**.
 **Done when:** the user listens on their phone and picks keepers. Going into the game is a separate yes, per page.
 
@@ -111,3 +113,4 @@ State on 12-10: previews #3, #4, #5, #6, #7 and #9 are BUILT on `main`; #8 sound
 - [Alex] alex-2026-12-09-2145: `previews/maingame-alex-2026-12-09-2145/`: 10 main-game before/after previews (ships, planets, emblems, buildings, resources, tech, explosions, sound page, UI buttons, background) plus the source scripts. Previews only; no game file changed.
 - [Alex] alex-2026-12-09-2245: recorded the user's decisions (approved #5, #6, #8; the rest are critical open questions); pushed AI_TOOLKIT to `main` (user OK 22:43).
 - [Alex] alex-2026-12-09-2250: critical questions now show their preview images; marked as resolve later (user 22:45).
+- [Alex] alex-2026-12-13-1446 — CLAUDE_TASKS.md, START_HERE.md, ASSET_ROADMAP.md — fixed stale status: #5/#6 BUILT 12-10, #8 REJECTED 12-10, ownership removed (CQ-42); pointed readers to `CRITICAL_QUESTIONS.md` on `handoff` (user 12-13 14:46).

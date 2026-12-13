@@ -1,6 +1,6 @@
 # ASSET_ROADMAP: one Sovereign Pixel look across the whole game
 
-Build: `alex-2026-12-09-2245` · Worker: Claude:Alex · Previews made 12-09; #5, #6 and #8 approved for the main game (not built yet).
+Build: `alex-2026-12-13-1446` · Worker: Claude:Alex · Previews made 12-09. **12-13 status:** #5 and #6 BUILT 12-10; #8 sound effects REJECTED 12-10. The other "CRITICAL OPEN" labels below are also old; check `CRITICAL_QUESTIONS.md` on the `handoff` branch.
 
 **Scope guard:** the user's rule is that the **main game stays exactly as it is.** So every item below is aimed at **(a)** the Mil-Mil DLC, Nightfall and the minigames, where art work is already approved, or **(b)** a *proposal* for the main game that needs its own yes. No DLC feature may appear in the main game. Every swap needs a before/after image first.
 
@@ -81,14 +81,14 @@ Visuals only, no balance change. This would need a before/after, and the user's 
 - **First target:** Nightfall colony panel.
 
 ## §5. Resource icons  
-**Status: ✅ APPROVED for the main game 12-09 (preview #5)**
+**Status: ✔ BUILT 12-10 (Systems screens) · approved 12-09 (preview #5)**
 
 - **Today:** `icon()` 7×7 SVG for stats. Nightfall resources are words (Food, Water, Ore, Fuel; rare: Crystal, Plasma, Spice, Alloy, Relics).
 - **Plan:** a **9-icon 7×7 set** in the same format (`ICONS`-style rows + one colour each, plus an optional second colour). It's tiny, phone-readable, and adds nothing to file size. Add a 12×12 detail version for tooltips.
 - **First target:** Nightfall (quick win, low risk).
 
 ## §6. Technology and research icons  
-**Status: ✅ APPROVED for the main game 12-09 (preview #6)**
+**Status: ✔ BUILT 12-10 (Systems screens) · approved 12-09 (preview #6)**
 
 - **Today:** Nightfall has a tech tree (it carries over). Its icons are text.
 - **Plan:** 12×12 icons by branch: weapons (ember), hull/defence (ice), economy (gold), diplomacy (lavender), exotic/parallel-universe (void-rot). A shared frame shows the tier (1–5 notches) so the Type 4/5 civilization eras read at a glance.
@@ -106,7 +106,7 @@ Visuals only, no balance change. This would need a before/after, and the user's 
 - **First target:** Mil-Mil DLC final battle (the 3-phase Arsenal).
 
 ## §8. Audio and sound effects  
-**Status: ✅ APPROVED for the main game 12-09 (preview #8)**
+**Status: ✖ REJECTED 12-10 00:32 (sound effects) · was approved 12-09 (preview #8). Background music is separate and is in the game (CQ-39).**
 
 - **Today:** **no audio at all.**
 - **Plan (the one area that's fully new):**

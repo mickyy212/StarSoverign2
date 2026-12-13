@@ -1,6 +1,6 @@
 # AI_TOOLKIT — START HERE
 
-Build: `alex-2026-12-09-2245` · Worker: **Claude:Alex** · Status: research + previews. **Approved for the main game (not built yet): #5 resource icons, #6 tech icons, #8 sound.** Everything else is a CRITICAL OPEN QUESTION: see CLAUDE_TASKS.md. No game file has been changed.
+Build: `alex-2026-12-13-1446` · Worker: **Claude:Alex** · Status (updated 12-13): **#5 resource icons and #6 tech icons are BUILT** (12-10, Systems screens in `nightfall.html`). **#8 sound effects are REJECTED** (12-10 00:32). Background music is separate and is in the game (CQ-39, 12-13). **For current status and open questions, always read `CRITICAL_QUESTIONS.md` on the `handoff` branch first. It is the only record, and this folder can be out of date.**
 
 This folder is for any future Claude session that works on Star Sovereign II art, animation, sound or UI. Read the files in this order:
 
