@@ -9,6 +9,11 @@
 0. **SYNC CHECK first**, then read `CRITICAL_QUESTIONS.md` and show the user every OPEN/CONFIRM item, numbered.
    Heads at this write: `main` `e08e4fa` · `handoff` (this push) · `art` `6349414` · `story-writer` `a8896c3`.
    `index.html` on `main` is still `7ed39fb5c538` (1,453,207 B): **the empire-bug fix (DOCKET 1.1) has NOT landed.**
+1a. **FIRST, before build #2 — user decision 12-12 23:39 ("1"): create `RESUME.md` on this branch** (~40 lines): branch heads,
+   the next action, one line per OPEN/CONFIRM CQ, every hard rule in one line each, a "before doing X read handoff section Y"
+   list (art → REVIEW FORMAT/ART RULE, push → FILE OWNERSHIP, audio → AUDIO RULE), and "if RESUME.md and handoff.md disagree,
+   handoff.md wins". Add "refresh RESUME.md" to CHAT CLOSE PROTOCOL step 2. Nothing is removed from handoff.md. Options 2–4
+   (move old history to HISTORY.md, fetch only the docs, optional CQ list at start) were offered and NOT chosen. Est. ~2.5 coins.
 1. **The user's next ask: build #2 (CQ-33)** = CQ-17: screenshot every text-heavy UI screen into ONE review artifact
    (REVIEW FORMAT), so the user can decide "one large illustration each?". Est. 8 coins, ~12 min. Then #3 (CQ-13 banner
    AI-look, confirm "AI agent test" = 3-blind-judge 8+ bar first) and #4 (CQ-10 ending-viewer rebuild) — warn per coin mode.
@@ -641,6 +646,10 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Claude, 12-12 chat] 2026-12-12 ~23:40 — decision: add RESUME.md next chat (`claude-2026-12-12-2341`)
+User 12-12 23:39 chose option 1 (a short RESUME.md index; full handoff stays authoritative). Recorded in RESUME HERE 1a. FILES TOUCHED: `handoff`: `handoff.md` (RESUME HERE 1a, this entry).
+seen: main e08e4fa / handoff eda93fd
 
 ## [Claude, 12-12 chat] 2026-12-12 ~23:40 — CHAT CLOSE: CQ review recorded; CQ-24 built; CQ-33/34 filed (`claude-2026-12-12-2340`)
 User 12-12 23:19–23:35. Synced (no game change since 12-11; empire fix still not on `main`). Showed all OPEN/CONFIRM items; built a
