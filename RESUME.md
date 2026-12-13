@@ -1,8 +1,8 @@
 # RESUME.md — fast start (index only). If this file and `handoff.md` disagree, **handoff.md wins.**
-Refreshed 2026-12-13 13:06 · `musicsys-2026-12-13-1306` (Claude: music-system worker) · refresh at every CHAT CLOSE (protocol step 2). Read this, not the whole repo.
+Refreshed 2026-12-13 13:42 · `musicsys-2026-12-13-1342` (Claude: music-system worker) · refresh at every CHAT CLOSE (protocol step 2). Read this, not the whole repo.
 
 **Heads:** `main` `697f124` (soundtrack in game) · `handoff` (this push) · `synth-study` `91d1818` · `art` `6349414` · `story-writer` `a8896c3`. If `git ls-remote` shows other heads,
-read handoff.md header + INBOX + newest CHANGELOG entry before anything else.
+read the newest CHANGELOG entry in handoff.md before anything else.
 **Game state:** `index.html` on `main` = `ad83c916b897` (1,511,282 B, incl. music block). Empire-bug fix (DOCKET 1.1) has NOT landed. Live host = GitHub Pages.
 
 ## Next action
@@ -27,7 +27,7 @@ read handoff.md header + INBOX + newest CHANGELOG entry before anything else.
 - CQ-34 Goofy's account publishes the CQ-24 writer (`story-writer/live/index.html` `25622d5b575c`) to artifact EodeQqiDu6iRuPHkYVZkgB.
 
 ## Hard rules (one line each; detail in handoff.md STANDING RULES)
-- SYNC CHECK (`git ls-remote` main + handoff) at chat start, before any task or push; changed → read only header/INBOX/newest CHANGELOG.
+- SYNC CHECK: `git ls-remote` at chat start and before any push; a moved head → pull it, read newest CHANGELOG + CQ file.
 - Push only on the user's OK (CHAT CLOSE counts as OK for docs on `handoff`). Never force-push; merge a divergent remote.
 - NO OWNERSHIP (CQ-42, 12-13 13:08): all dev runs on Claude; any worker edits any file, `index.html` included. Main game stays as is; no DLC feature in the main game.
 - ART RULE (covers audio): nothing enters the game without approval naming the item; experiment only; BEFORE first; GIF if it moves.
@@ -39,14 +39,14 @@ read handoff.md header + INBOX + newest CHANGELOG entry before anything else.
 - Site files on `handoff` are a frozen snapshot: never build, diff or deploy from them.
 - Coin mode on: silent unless ≥5% of 5-hour limit (≈8.4 coins) or ≥5 min → estimate/ETA + typed `Continue? yes / no`.
 - BIG-TASK LIST (12-13): several tasks each ≥5% → number them 1. cheapest → last most expensive, each with coins, % of limit, ETA range.
-- Short replies; number every question and option; one question at a time; name yourself (worker) in any step for the user.
-- Every change: CHANGELOG entry (worker, build id, FILES TOUCHED, `seen: main <h> / handoff <h>`). No paid tools, keys or `.env`.
+- Short replies; number every question and option; one question at a time.
+- Every change: CHANGELOG entry (worker, build id, FILES TOUCHED). No paid tools, keys or `.env`.
 
 ## Before doing X, read handoff.md section Y
 - Art or UI visuals → STANDING RULES: REVIEW FORMAT + ART RULE; `AI_TOOLKIT/START_HERE.md` §3 (Sovereign Pixel identity).
-- Any push or file edit → HOW WORKERS SYNC (clone/push method; push with `-c push.negotiate=true`).
+- Any push → HOW TO SYNC (3 lines).
 - Audio / soundtrack → ART RULE (audio clause, CQ-22) + `soundtrack/README.md` on `main`; CQ-21/29/30/32.
-- Empire-bug fix → URGENT QUESTIONS item 1 + INBOX "→Alex, from Goofy, 12-09 22:20".
+- Empire-bug fix → URGENT QUESTIONS item 1 + HISTORY (old INBOX "→Alex, from Goofy, 12-09 22:20").
 - Story writer → `story-writer/INDEX.md` (never rebuild from `build.py`); DOCKET 3.2.
 - Moving an artifact file into the repo → MOVING AN ARTIFACT FILE (use `read_file` with `paths` plural).
 - Ending a chat → CHAT CLOSE PROTOCOL (includes the new-chat prompt template).
