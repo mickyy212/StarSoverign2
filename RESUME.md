@@ -38,6 +38,7 @@ read handoff.md header + INBOX + newest CHANGELOG entry before anything else.
 - Netlify builds paused on purpose: never re-enable; verify on Pages. Online features can't be live-tested now.
 - Site files on `handoff` are a frozen snapshot: never build, diff or deploy from them.
 - Coin mode on: silent unless ≥5% of 5-hour limit (≈8.4 coins) or ≥5 min → estimate/ETA + typed `Continue? yes / no`.
+- BIG-TASK LIST (12-13): several tasks each ≥5% → number them 1. cheapest → last most expensive, each with coins, % of limit, ETA range.
 - Short replies; number every question and option; one question at a time; name yourself (worker) in any step for the user.
 - Every change: CHANGELOG entry (worker, build id, FILES TOUCHED, `seen: main <h> / handoff <h>`). No paid tools, keys or `.env`.
 
