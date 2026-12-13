@@ -1,5 +1,6 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-12 ~23:40 · version `claude-2026-12-12-2340` · parent `goofy-2026-12-11-1358` (+ two coin-mode docs commits 12-12) · pushed by Claude (12-12 chat) at CHAT CLOSE
+### 2026-12-12 ~23:45 · version `claude-2026-12-12-2345` · parent `claude-2026-12-12-2341` · pushed by Claude (12-12 late chat): RESUME.md added
+### **Fast start: read `RESUME.md` on this branch first.** This file stays authoritative; if they disagree, this file wins.
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
@@ -9,7 +10,7 @@
 0. **SYNC CHECK first**, then read `CRITICAL_QUESTIONS.md` and show the user every OPEN/CONFIRM item, numbered.
    Heads at this write: `main` `e08e4fa` · `handoff` (this push) · `art` `6349414` · `story-writer` `a8896c3`.
    `index.html` on `main` is still `7ed39fb5c538` (1,453,207 B): **the empire-bug fix (DOCKET 1.1) has NOT landed.**
-1a. **FIRST, before build #2 — user decision 12-12 23:39 ("1"): create `RESUME.md` on this branch** (~40 lines): branch heads,
+1a. **DONE 12-12 23:45 (`claude-2026-12-12-2345`): `RESUME.md` created on this branch.** Original instruction, kept for the record: user decision 12-12 23:39 ("1"): create `RESUME.md` on this branch (~40 lines): branch heads,
    the next action, one line per OPEN/CONFIRM CQ, every hard rule in one line each, a "before doing X read handoff section Y"
    list (art → REVIEW FORMAT/ART RULE, push → FILE OWNERSHIP, audio → AUDIO RULE), and "if RESUME.md and handoff.md disagree,
    handoff.md wins". Add "refresh RESUME.md" to CHAT CLOSE PROTOCOL step 2. Nothing is removed from handoff.md. Options 2–4
@@ -427,7 +428,8 @@ Run these five steps BEFORE replying with anything else. Do not ask whether they
 1. **PUSH EVERYTHING.** No work-in-progress may exist only in the chat. Files, decisions, links, artifact URLs, source URLs,
    numbers the user would otherwise have to re-derive — all into the repo. If something cannot be pushed, say so plainly.
 2. **UPDATE THE HANDOFF.** New CHANGELOG entry (dated, worker-attributed, FILES TOUCHED listed), bump the header version,
-   and refresh RESUME HERE so it points at what the next chat should actually do first.
+   and refresh RESUME HERE so it points at what the next chat should actually do first. **Also refresh `RESUME.md`** (heads, next
+   action, one line per OPEN/CONFIRM CQ, rules; user 12-12 23:39).
 3. **FILE THE QUESTIONS.** Every unanswered question from the chat goes into `CRITICAL_QUESTIONS.md` with the next free CQ id —
    including questions the user did not answer, and conflicts with earlier decisions. A question only in chat is a lost question.
 4. **RESUME AUDIT.** State explicitly what IS recoverable from the repo and what IS NOT. Never claim a clean handoff without
@@ -646,6 +648,12 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Claude, 12-12 late chat] 2026-12-12 ~23:45 — RESUME.md created (RESUME HERE 1a) (`claude-2026-12-12-2345`)
+User 12-12 23:40 ("Start with: create RESUME.md"). New ~45-line index: branch heads, next action, one line per OPEN/CONFIRM CQ, hard rules one
+line each, a "before X read section Y" list, and "handoff.md wins". CHAT CLOSE PROTOCOL step 2 now says to refresh RESUME.md. Nothing removed
+from handoff.md. FILES TOUCHED: `handoff`: NEW `RESUME.md`, `handoff.md` (header, RESUME HERE 1a, CHAT CLOSE step 2, this entry). Nothing on `main`.
+seen: main e08e4fa / handoff 706e968
 
 ## [Claude, 12-12 chat] 2026-12-12 ~23:40 — decision: add RESUME.md next chat (`claude-2026-12-12-2341`)
 User 12-12 23:39 chose option 1 (a short RESUME.md index; full handoff stays authoritative). Recorded in RESUME HERE 1a. FILES TOUCHED: `handoff`: `handoff.md` (RESUME HERE 1a, this entry).
