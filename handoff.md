@@ -652,6 +652,12 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 
 ## CHANGELOG (newest first, all workers)
 
+## [Claude web session, user's logger chat] 2026-12-12 23:16 — Coin mode on by default + rough coin sizes
+User 12-12 23:15. Coin mode is now **on by default** (no need to type `enable coin mode`; `disable coin mode` turns it off).
+Added one line of rough coin sizes and times (from Claude Logger data) to the rule, so estimates need no lookup in the logger
+repo. The logger chat refreshes that line (with the user's OK) when its data shifts a size by 20%+. Same change on `main`,
+`art`, `story-writer` (`AI_TOOLKIT/START_HERE.md`). No game files touched.
+
 ## [Claude web session, user's logger chat] 2026-12-12 ~16:50 — Coin mode replaces the Opus rating, ETA mode and Opus-vs-Sonnet rules
 User 12-12 16:35 ("full permission granted"). Removed: the Opus need rating (1–5) before builds, ETA mode with its
 Duet logging (`eta-estimates.csv`, chat-close push, two-sentence accuracy summary), and the Opus-vs-Sonnet rules.
