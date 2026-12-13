@@ -1,6 +1,8 @@
 """Builds the menu preview: a copy of main's index.html + the music engine + menu-mod.js. Preview only (CQ-40)."""
 import os, shutil, re
-here=os.path.dirname(os.path.abspath(__file__)); main='/home/claude/starsoverign2'; eng='/home/claude/sov-synth/soundtrack/music-system/engine.js'
+here=os.path.dirname(os.path.abspath(__file__)); import sys
+main=sys.argv[1] if len(sys.argv)>1 else '/home/claude/starsoverign2'  # a checkout of main (game files)
+eng=os.path.join(here,'..','engine.js')
 out=os.path.join(here,'site'); os.makedirs(out,exist_ok=True)
 for f in ['ambush.html','thelist.html','nightfall.html','offline.js','manifest.json','icon-192.png','icon-512.png','SovereignPixel.ttf']:
     shutil.copy(os.path.join(main,f),out)
