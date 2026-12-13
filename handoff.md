@@ -29,7 +29,7 @@
    (a) **No routine file delivery.** Never send the site zip or a handoff file after a change; push and give the
    branch and commit. Files only on an explicit ask or if the repo is unreachable.
    (b) **SUPERSEDED 12-12 16:35:** the Opus rating, ETA mode and its Duet logging are retired. **Coin mode** replaces
-   them (see STANDING RULES): `enable coin mode`; nothing about cost or time unless a task is big (5%+ of the
+   them (see STANDING RULES): on by default since 12-12 23:15; nothing about cost or time unless a task is big (5%+ of the
    5-hour limit) or long (5+ min). Nothing is pushed to the logger repo (now `mickyy212/Claude-Logger`).
 6. Art Phase 2.2–2.4 stays queued for Alex until `index.html` is released.
 7. Clone with push access: `add_repo` (access `push`), `git clone --depth 1`, fetch the branch `--depth 1`, push
@@ -522,7 +522,7 @@ Whenever you give the user something to do, name which worker you are inside the
 or "let me know". The user runs two Claude accounts and a bare "me" is ambiguous at the moment they
 act on it. This applies to chat replies, handoffs, notes and the INBOX alike.
 
-Short replies. Number every question and option. One question at a time. **Coin mode** (`enable coin mode` / `disable coin mode`; off by default; replaces the Opus 1–5 rating, ETA mode and Opus-vs-Sonnet rules, user 12-12 16:35): say nothing about cost or time for normal work. Only when a task is expected to use 5%+ of the 5-hour limit (≈8.4 coins, 1 coin ≈ 0.59%) or take 5+ minutes, give `Estimate N coins (x% of 5-hour limit)` and/or `ETA ~N min (range a–b min)`, then `Continue? yes / no` as typed text and wait; range top over 10% of the 5-hour limit or 30+ min → add a plain warning. No tool calls, no logging, no pushes for it (the Claude Logger browser add-on measures everything). Detail: `github.com/mickyy212/Claude-Logger` STAR-SOVEREIGN-REF.md, only if needed. Show a recording whenever an animation changes. BEFORE first in
+Short replies. Number every question and option. One question at a time. **Coin mode** (`enable coin mode` / `disable coin mode`; **on by default** since user 12-12 23:15, no need to type it; replaces the Opus 1–5 rating, ETA mode and Opus-vs-Sonnet rules, user 12-12 16:35): say nothing about cost or time for normal work. Only when a task is expected to use 5%+ of the 5-hour limit (≈8.4 coins, 1 coin ≈ 0.59%) or take 5+ minutes, give `Estimate N coins (x% of 5-hour limit)` and/or `ETA ~N min (range a–b min)`, then `Continue? yes / no` as typed text and wait; range top over 10% of the 5-hour limit or 30+ min → add a plain warning. Rough sizes (Claude Logger data, 12-12): chat reply 0.5 coin · web search 1 · reading repo files 1.5 · page, doc or artifact 2 · 4+ tool steps 2.5 · 8+ tool steps 4 · animation or video 6; long chats +0.7 coin per 100k tokens of chat above 40k. Time: 8+ tool steps ~1.5 min (up to 4–5); builds, renders and pushes add more. Most error is the unknown step count, so give a range. No tool calls, no logging, no pushes for it (the Claude Logger browser add-on measures everything). Detail: `github.com/mickyy212/Claude-Logger` STAR-SOVEREIGN-REF.md, only if needed. Show a recording whenever an animation changes. BEFORE first in
 every comparison. Review artifacts show only items still needing approval. **Do NOT send the site zip or
 handoff file after a change (user 12-11 13:57) — see NO ROUTINE FILE DELIVERY below.** Time-dated changelog with files touched. Say when a new chat would save usage.
 
