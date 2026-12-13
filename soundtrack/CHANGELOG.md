@@ -5,6 +5,22 @@ entries from different accounts can be merged without ambiguity.
 
 ---
 
+## 2026-12-13 — Claude: synth-study worker
+
+**Added the sci-fi synth study (research + 14 patch recipes). Midpoint stop: no audio rendered yet.**
+Build id: `synth-study-2026-12-13-a` · seen: main `e08e4fa` / handoff `a985a77`.
+The sound lab (`src/synths.py`, demos, audition page) is left for a new chat; spec is in §6 of the file.
+Nothing wired into the game (ART RULE).
+
+FILES TOUCHED:
+
+```
+soundtrack/RESEARCH-2026-12-13-synths.md   (new)
+soundtrack/CHANGELOG.md                     (this entry)
+```
+
+---
+
 ## 2026-12-10 — Claude: Goofy
 
 **Created the `soundtrack/` folder. Experiment-only; nothing wired into the game.**
