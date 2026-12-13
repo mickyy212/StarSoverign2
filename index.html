@@ -7464,13 +7464,13 @@ SCENES.fleet={W:720,H:400,dur:40,native:'alex-2026-12-09',
 })();
 /*FLEET-NATIVE-END*/
 if(window.R3){for(const k in R3)if(R3[k]&&R3[k].setup&&AN.SCENES[k])AN.SCENES[k]=R3[k];if(R3.boot)R3.boot()}
-</script><!--MENU-VOID-BEGIN (CQ-41, musicsys-2026-12-13-1310)-->
+</script><!--SS-MUSIC-BEGIN (in-game music, synth-study soundtrack/music-system/game/build.py)-->
 <script>
 /* Star Sovereign II — live WebAudio music engine (EXPERIMENT, CQ-38 option 1).
    Claude: music-system worker, build musicsys-2026-12-13-0110.
    Ports the 10 CQ-37 picks from soundtrack/src/synths.py (synth-study) to live synthesis.
    Generative: every track is played note by note from a seeded RNG, so there is no loop seam.
-   In index.html since 12-13 for the menu only (CQ-41 Approve); other tracks stay unplaced until CQ-39. */
+   In the game since 12-13 (user 13:15, CQ-39 plan). Source of truth: synth-study soundtrack/music-system/engine.js. */
 (function (G) {
   'use strict';
   var MODES = {
@@ -8144,12 +8144,84 @@ if(window.R3){for(const k in R3)if(R3[k]&&R3[k].setup&&AN.SCENES[k])AN.SCENES[k]
 
 </script>
 <script>
-/* Star Sovereign II: Menu preview mod (CQ-40 concept 4 "Edge of the Void" + menu music). Claude: music-system worker, musicsys-2026-12-13-1250.
-   In the game since 12-13 (CQ-41 Approve, user 12-13 13:10). Source of truth: synth-study soundtrack/music-system/menu-preview/menu-mod.js.
-   - While the home screen shows, an animated pixel scene replaces the page background (a world turning while Void-rot creeps in and pulls back).
-     User 12-13 12:55: "replace background". The splash banner stays the game's own picture.
-   - Menu music: the void throb only (user 12-13 12:54: "its the void one"), following the void. Only while the home screen shows. Starts on first tap (browser rule).
-   - Own mute button, volume 30% default (CQ-30), remembered per browser. */
+/* Star Sovereign II: in-game music controller. Claude: music-system worker, musicsys-2026-12-13-1320.
+   In the game since 12-13 (user 13:15 "incorporate the soundtrack into main game and DLC in recommended assignment order"; CQ-39 plan).
+   Source of truth: synth-study soundtrack/music-system/game/ (build.py splices it into main's pages).
+   - Needs SSMusic (engine.js) loaded first. Each page's hook calls SSM.set(trackId|null, opts).
+   - Starts by itself: tries at load (browsers that allow autoplay play at once), otherwise on the first tap, click or key anywhere.
+   - Music chip (user 13:17 "keep the music menu"): mute + volume, open on the title menu, a small ♪ button elsewhere that opens it.
+   - Volume 30% default, on (CQ-30). Settings shared by all pages (localStorage ss-music). */
+(function () {
+  if (!window.SSMusic) return;
+  var M = {ctx: null, eng: null, muted: false, vol: 30, id: null, opts: {}, wide: false, pump: 0, listeners: []};
+  try { var sv = JSON.parse(localStorage.getItem('ss-music') || localStorage.getItem('ss-menu-music') || '{}');
+    if (sv.vol !== undefined) M.vol = sv.vol; if (sv.muted) M.muted = true; } catch (e) {}
+  function save() { try { localStorage.setItem('ss-music', JSON.stringify({vol: M.vol, muted: M.muted})); } catch (e) {} }
+  function volOf() { return Math.pow(M.vol / 100, 1.5) * 1.2; }
+  function running() { return M.ctx && M.ctx.state === 'running'; }
+
+  function make() {
+    if (M.ctx) return true;
+    try { M.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return false; }
+    M.eng = new SSMusic.Engine(M.ctx, {volume: volOf()}); M.eng.setMuted(M.muted);
+    M.pump = setInterval(function () { if (running()) M.eng.pump(document.hidden ? 1.5 : 0.3); }, 25);
+    M.ctx.onstatechange = function () { if (running()) { M.eng.key = null; M.eng.play(M.id, M.opts); fire(); } paint(); };
+    return true;
+  }
+  function kick() {
+    if (!make()) return;
+    if (M.ctx.state !== 'running') M.ctx.resume().then(function () { paint(); }).catch(function () {});
+    else { M.eng.play(M.id, M.opts); paint(); }
+  }
+  ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (ev) {
+    addEventListener(ev, function () { if (!running()) kick(); }, true);
+  });
+  function fire() { M.listeners.forEach(function (f) { try { f(M); } catch (e) {} }); }
+
+  // ---- chip
+  var chip = document.createElement('div'); chip.id = 'ssmm';
+  chip.innerHTML = '<button id="ssmmT" type="button" aria-label="Music settings" aria-expanded="false">♪</button>' +
+    '<span id="ssmmP"><button id="ssmmB" type="button"></button><input id="ssmmV" type="range" min="0" max="100" aria-label="Music volume"></span>';
+  var st = document.createElement('style');
+  st.textContent = '#ssmm{position:fixed;left:10px;bottom:10px;z-index:9000;display:flex;gap:8px;align-items:center;background:#0b1024ee;border:2px solid #2a3157;border-radius:6px;padding:4px;font:14px SovereignPixel,SP,monospace;color:#e6eaf5}' +
+    '#ssmm button{font:inherit;color:inherit;background:#121a38;border:2px solid #2a3157;border-radius:4px;min-height:40px;min-width:40px;padding:4px 10px;cursor:pointer}' +
+    '#ssmmP{display:none;gap:8px;align-items:center;padding-right:6px}#ssmm.wide #ssmmP{display:flex}#ssmm.wide #ssmmT{display:none}' +
+    '#ssmm input{width:110px;accent-color:#e8c468}#ssmm.off #ssmmT{color:#6d7090;text-decoration:line-through}';
+  function paint() {
+    var b = document.getElementById('ssmmB'); if (!b) return;
+    b.textContent = M.muted ? '♪ Music off' : running() ? '♪ Music on' : '♪ Music on (starts on tap)';
+    document.getElementById('ssmmV').value = M.vol;
+    chip.classList.toggle('off', M.muted);
+  }
+  function wire() {
+    document.head.appendChild(st); document.body.appendChild(chip);
+    document.getElementById('ssmmT').addEventListener('click', function (ev) { ev.stopPropagation(); kick(); SSM.wide(true, true); });
+    document.getElementById('ssmmB').addEventListener('click', function (ev) {
+      ev.stopPropagation(); if (!running() && !M.muted) { kick(); return; }
+      M.muted = !M.muted; if (M.eng) M.eng.setMuted(M.muted); save(); paint(); fire(); });
+    document.getElementById('ssmmV').addEventListener('input', function (ev) { M.vol = +ev.target.value; if (M.eng) M.eng.setVolume(volOf()); save(); paint(); });
+    paint();
+  }
+  var closeT = 0;
+  window.SSM = {
+    M: M,
+    set: function (id, opts) { M.id = id || null; M.opts = opts || {}; if (running()) M.eng.play(M.id, M.opts); },
+    wide: function (on, temp) { M.wide = on; chip.classList.toggle('wide', on); var t = document.getElementById('ssmmT'); if (t) t.setAttribute('aria-expanded', on);
+      clearTimeout(closeT); if (temp) closeT = setTimeout(function () { if (!M.home) SSM.wide(false); }, 6000); },
+    home: function (on) { M.home = on; SSM.wide(on); },
+    onChange: function (f) { M.listeners.push(f); },
+    running: running
+  };
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', wire); else wire();
+  kick(); // autoplay where the browser allows it
+})();
+
+</script>
+<script>
+/* Star Sovereign II: title menu "Edge of the Void" (CQ-40 = 4, CQ-41 Approve). Claude: music-system worker, musicsys-2026-12-13-1320.
+   In the game since 12-13. Source of truth: synth-study soundtrack/music-system/game/menu-void.js.
+   While the home screen shows: animated pixel void scene replaces the page background, intro box hidden, menu sound = void throb
+   (follows the void). Audio, mute and volume come from ssm-ctl.js (SSM). */
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var OW = 160, OH = 90, PX = 6;
@@ -8191,16 +8263,14 @@ if(window.R3){for(const k in R3)if(R3[k]&&R3[k].setup&&AN.SCENES[k])AN.SCENES[k]
   function loop() {
     if (!onHome) { raf = 0; return; }
     var t = reduce ? 12 : (performance.now() - t0) / 1000, k = draw(t);
-    if (M.drone && !M.muted) { var n = M.ctx.currentTime; M.drone.out.gain.setTargetAtTime(.14 + k * .22, n, .3); M.drone.lp.frequency.setTargetAtTime(120 + k * k * 1400, n, .3); M.drone.lfo.frequency.setTargetAtTime(1 + k * 3, n, .5); }
+    var M = window.SSM ? SSM.M : {}; if (D && !M.muted && M.ctx) { var n = M.ctx.currentTime; D.out.gain.setTargetAtTime(.14 + k * .22, n, .3); D.lp.frequency.setTargetAtTime(120 + k * k * 1400, n, .3); D.lfo.frequency.setTargetAtTime(1 + k * 3, n, .5); }
     raf = reduce ? 0 : requestAnimationFrame(loop);
   }
   window.__ssMenuAt = function (s) { t0 = performance.now() - s * 1000; if (cv) draw(s); };
 
-  // ---- music
-  var M = {ctx: null, eng: null, drone: null, pump: 0, muted: false, vol: 30};
-  try { var sv = JSON.parse(localStorage.getItem('ss-menu-music') || '{}'); if (sv.vol !== undefined) M.vol = sv.vol; if (sv.muted) M.muted = true; } catch (e) {}
-  function save() { try { localStorage.setItem('ss-menu-music', JSON.stringify({vol: M.vol, muted: M.muted})); } catch (e) {} }
-  function volOf() { return Math.pow(M.vol / 100, 1.5) * 1.2; }
+
+  // ---- void throb (menu sound), on SSM's audio graph
+  var D = null;
   function makeDrone(ctx, dest) {
     var out = ctx.createGain(); out.gain.value = 0; var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 200; lp.Q.value = 6;
     var sh = ctx.createWaveShaper(), cu = new Float32Array(256); for (var j = 0; j < 256; j++) cu[j] = Math.tanh((j / 128 - 1) * 3); sh.curve = cu;
@@ -8209,57 +8279,93 @@ if(window.R3){for(const k in R3)if(R3[k]&&R3[k].setup&&AN.SCENES[k])AN.SCENES[k]
       var gg = ctx.createGain(); gg.gain.value = j === 3 ? .5 : .22; o.connect(gg); gg.connect(sh); o.start(); });
     sh.connect(lp); lp.connect(am); am.connect(out); out.connect(dest); return {out: out, lp: lp, lfo: lfo};
   }
-  function musicOn() {
-    if (!onHome) return;
-    if (!M.ctx) { try { M.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
-      M.eng = new SSMusic.Engine(M.ctx, {volume: volOf()}); M.eng.setMuted(M.muted); M.drone = makeDrone(M.ctx, M.eng.bus); }
-    if (M.ctx.state === 'suspended') M.ctx.resume().catch(function () {});
-    paintBtn();
-  }
-  function musicOff() {
-    if (!M.eng) return;
-    M.drone.out.gain.setTargetAtTime(0, M.ctx.currentTime, .4);
-  }
-  addEventListener('pointerdown', function (ev) { if (onHome && !(ev.target.closest && ev.target.closest('#ssmm'))) musicOn(); }, true);
-  addEventListener('keydown', function () { if (onHome) musicOn(); }, true);
+  function droneUp() { var M = window.SSM && SSM.M; if (!M || !M.ctx) return; if (!D) D = makeDrone(M.ctx, M.eng.bus); D.out.gain.setTargetAtTime(.2, M.ctx.currentTime, .4); }
+  function droneDown() { if (D) D.out.gain.setTargetAtTime(0, D.out.context.currentTime, .4); }
+  if (window.SSM) SSM.onChange(function () { if (onHome) droneUp(); });
 
-  // ---- mute / volume chip (home screen only)
-  var chip = document.createElement('div'); chip.id = 'ssmm';
-  chip.innerHTML = '<button id="ssmmB" type="button"></button><input id="ssmmV" type="range" min="0" max="100" aria-label="Menu music volume">';
   var st = document.createElement('style');
-  st.textContent = '#ssmm{position:fixed;left:10px;bottom:10px;z-index:50;display:none;gap:8px;align-items:center;background:#0b1024ee;border:2px solid #2a3157;border-radius:6px;padding:6px 10px;font:14px SovereignPixel,monospace;color:#e6eaf5}' +
-    '#ssmm.on{display:flex}#ssmm button{font:inherit;color:inherit;background:#121a38;border:2px solid #2a3157;border-radius:4px;min-height:40px;padding:4px 10px;cursor:pointer}' +
-    '#ssmm input{width:110px;accent-color:#e8c468}#ssvoid{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;image-rendering:pixelated;display:none}' +
+  st.textContent = '#ssvoid{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;image-rendering:pixelated;display:none}' +
     '.home .introbox{display:none}body.ssvoidon #ssvoid{display:block}body.ssvoidon .sky{visibility:hidden}body.ssvoidon .home p,body.ssvoidon .home .logo{text-shadow:0 2px 0 #050816,0 0 6px #050816,0 0 2px #050816}';
   document.head.appendChild(st);
-  function paintBtn() { var b = document.getElementById('ssmmB'); if (!b) return; b.textContent = !M.ctx ? '♪ Tap to play music' : M.muted ? '♪ Music off' : '♪ Music on'; document.getElementById('ssmmV').value = M.vol; }
-  function wireChip() {
-    document.body.appendChild(chip);
-    document.getElementById('ssmmB').addEventListener('click', function (ev) { ev.stopPropagation(); if (!M.ctx) { musicOn(); return; } M.muted = !M.muted; M.eng.setMuted(M.muted); if (M.muted) M.drone.out.gain.setTargetAtTime(0, M.ctx.currentTime, .1); save(); paintBtn(); });
-    document.getElementById('ssmmV').addEventListener('input', function (ev) { M.vol = +ev.target.value; if (M.eng) M.eng.setVolume(volOf()); save(); paintBtn(); });
-    paintBtn();
-  }
 
   // ---- watch the app for the home screen
   function scan() {
     var home = document.querySelector('#app .home');
     if (home) {
-      if (!onHome) { onHome = true; chip.classList.add('on'); document.body.classList.add('ssvoidon'); fit(); if (M.ctx) musicOn(); }
+      if (!onHome) { onHome = true; document.body.classList.add('ssvoidon'); fit(); droneUp(); if (window.SSM) { SSM.set(null); SSM.home(true); } }
       if (!raf && cv) raf = requestAnimationFrame(loop);
-    } else if (onHome) { onHome = false; chip.classList.remove('on'); document.body.classList.remove('ssvoidon'); musicOff(); }
+    } else if (onHome) { onHome = false; document.body.classList.remove('ssvoidon'); droneDown(); if (window.SSM) SSM.home(false); }
   }
   function fit() {
     var w = Math.ceil(innerWidth / PX), h = Math.ceil(innerHeight / PX);
     if (w === OW && h === OH && img) return; OW = cv.width = w; OH = cv.height = h; img = cx.createImageData(OW, OH);
     if (onHome) draw(reduce ? 12 : (performance.now() - t0) / 1000);
   }
-  function go() { var app = document.getElementById('app'); if (!app) return; wireChip();
+  function go() { var app = document.getElementById('app'); if (!app) return;
     cv = document.createElement('canvas'); cv.id = 'ssvoid'; cv.setAttribute('aria-hidden', 'true'); cx = cv.getContext('2d'); document.body.appendChild(cv);
     addEventListener('resize', fit); fit(); new MutationObserver(scan).observe(app, {childList: true, subtree: true}); scan(); }
+  window.__ssMenuOn = function () { return onHome; };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', go); else go();
 })();
 
 </script>
-<!--MENU-VOID-END-->
+<script>
+/* Star Sovereign II: music placements for index.html (main game + The Thal Reckoning DLC). Claude: music-system worker, musicsys-2026-12-13-1320.
+   Plan = the CQ-38/CQ-39 lab placements, user 12-13 13:15 "in recommended assignment order".
+   Main: menu VOID (menu-void.js) · between runs / map R04 · turns R03 · tension R05 · endings R01.
+   DLC:  calm R02 (quiet turns, the Summit talks) · arms race R11 (War Tension ≥ 40, Hawks, arms phases) · strikes / war R12 · final battle R14 · peace ending R01 reprise.
+   Works by wrapping the game's screen functions (no game logic changed). */
+(function () {
+  if (!window.SSM) return;
+  var T = {menu: [null], map: ['R04'], run: ['R03'], tension: ['R05'], ending: ['R01'],
+    calm: ['R02'], arms: ['R11'], strikes: ['R12'], final: ['R14'], peace: ['R01', {reprise: 1, gain: 0.75}]};
+  var FN = {
+    showName: 'map', nameScreen: 'map', showEmpires: 'map', pickEmp: 'map', showShop: 'map', showAch: 'map', showCreator: 'map',
+    showMyLeader: 'map', leaderScreen: 'map', genScreen: 'map', renderSystems: 'map', dlcGate: 'map', tutIntro: 'map',
+    showTutorial: 'map', showArmsTutorial: 'map', showBoard: 'map', showAdmin: 'map', showAccounts: 'map', mpGate: 'map', serverScreen: 'map',
+    showEvent: 'run', cqShow: 'run', showPromise: 'run', halIntro: 'run', showXenith: 'run', startDLC: 'calm',
+    summitShow: 'calm', summitVael: 'calm', summitEnd: 'calm', showKeepers: 'run', galaCard: 'run', showTavBye: 'run',
+    showDisaster: 'tension', showWar: 'tension', thalCall: 'tension', showFinal: 'tension', pickRoute: 'tension', finale: 'tension',
+    showHawks: 'arms', yskInterlude: 'arms', arsShow: 'final',
+    soShow: 'strikes', soWar: 'strikes', showMadness: 'strikes', showLastDays: 'strikes',
+    showDLCFinal: 'final', showPeaceFail: 'final',
+    showDetente: 'peace', oliveScene: 'peace',
+    end: 'ending'
+  };
+  function g(name) { try { return (0, eval)(name); } catch (e) { return undefined; } }
+  function inDlc() { return !!g('dlc'); }
+  function runa() { return g('RUNA') || {}; }
+  function resolve(k, args, name) {
+    if (!inDlc()) return k;
+    var R = runa();
+    if (k === 'run') return R.war ? 'strikes' : (R.wt || 0) >= 40 ? 'arms' : 'calm';
+    if (k === 'tension') return name === 'showFinal' || name === 'pickRoute' || name === 'finale' ? 'final' : 'strikes';
+    if (k === 'ending') return args && args[0] ? 'peace' : 'ending';
+    return k;
+  }
+  window.__ssmResolve = function (name, args) { return resolve(FN[name], args || [], name); }; // for tests
+  var cur = null;
+  function set(k) { if (k === cur) return; cur = k; var t = T[k] || [null]; SSM.set(t[0], t[1]); }
+  Object.keys(FN).forEach(function (name) {
+    var f = window[name]; if (typeof f !== 'function' || f.__ssm) return;
+    var w = function () {
+      if (name !== 'start') set(resolve(FN[name], arguments, name));
+      return f.apply(this, arguments);
+    };
+    w.__ssm = 1;
+    try { window[name] = w; } catch (e) {}
+  });
+  // home screen is handled by menu-void.js (SSM.set(null)); when leaving it without a wrapped call, fall back to the map music
+  var app = document.getElementById('app');
+  if (app) new MutationObserver(function () {
+    var home = !!document.querySelector('#app .home');
+    if (home) cur = 'menu';
+    else if (cur === 'menu' || cur === null) set('map');
+  }).observe(app, {childList: true});
+  if (!document.querySelector('#app .home')) set('map');
+})();
+
+</script>
+<!--SS-MUSIC-END-->
 </body>
 </html>
