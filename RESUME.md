@@ -14,7 +14,7 @@ read handoff.md header + FILE OWNERSHIP + INBOX + newest CHANGELOG entry before 
 - CQ-06 Nightfall staged build owner: 1 Goofy · 2 Alex · 3 drop DOCKET 4.4. Waiting on user.
 - CQ-10 Ending viewer: rebuild with bug-1 fix + show; halvaneB black frame at 3.6 s intended? Build #4.
 - CQ-13 "Fire Over the Hegemony" banner looks AI-made: 3-judge test, then redraw. Build #3.
-- CQ-36 Synth sound lab scope (all 14 recommended): research + recipes on `synth-study` (`soundtrack/RESEARCH-2026-12-13-synths.md` §6 = lab spec). New chat starts the lab.
+- CQ-36 ANSWERED 12-13 00:25: synth lab = all 14 recipes (`synth-study`, RESEARCH-2026-12-13-synths.md §6). New chat runs the lab.
 - CQ-35 Turn events: 1 picture per event (~60) · 2 per group (~8–12, recommended) · 3 one shared. Blocks DOCKET 2.6.
 - CQ-18 (CONFIRM) Mil-Mil strike-first / "calm" fixes 1–6 (explained 12-12). Waiting on user.
 - CQ-21 (CONFIRM) Soundtrack pick; user listens first (audition TwqUyHvoWmKYQAEwqFNevt). Blocks CQ-29, CQ-32.
