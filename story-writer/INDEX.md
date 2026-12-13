@@ -19,6 +19,8 @@ Netlify deploys `main` only, so nothing on this branch can reach the live site. 
    and never write one back into a db unless the user says so in that turn. The artifact's db stays the source of truth.
 6. Artifact capabilities are **db, downloads, user, sample** — keep all four on any republish.
 
+> **[12-12 23:40] `live/index.html` now carries the CQ-24 fix (`25622d5b575c`, 3,268,884 B), committed but NOT yet published to the artifact.** See `cq24-2026-12-12/README.md`. Goofy publishes.
+
 ## WHERE IT LIVES
 - Artifact: https://claude.ai/artifact/EodeQqiDu6iRuPHkYVZkgB
 - Slug: `6fc9996b-5ca6-4c66-95a6-20af55c1b9cc` · title "MIL-MIL story writer: Quest" · contract `0.2.109`
