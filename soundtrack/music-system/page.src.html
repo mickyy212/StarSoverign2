@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Sovereign music system lab</title>
+<meta name="claude:search" content="An experimental music player for a pixel-art space strategy game. Ten synthesizer pieces play live in the browser, switching by game mode and mood, with volume, mute, an auto or manual mood switch and demo cheats like skipping to the next turn. Dark navy and gold retro game styling, with a review panel to approve, reject or change each track placement.">
+<style>
+@font-face{font-family:SP;src:url(data:font/ttf;base64,@@FONT@@) format('truetype')}
+:root{color-scheme:dark;--bg:#0b1024;--panel:#121a38;--line:#2a3157;--ink:#e9e6f2;--mut:#8d89a8;--gold:#e8c468;--cy:#7fd4e8;--red:#d9544f;--grn:#7fe0a0}
+:root[data-theme=light]{--bg:#f1eee4;--panel:#fffdf6;--line:#cfc8b4;--ink:#141a33;--mut:#5d5a72;--gold:#9a6f00;--cy:#11708a;--red:#b2302b;--grn:#1d7a45;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+h1,h2,.px{font-family:SP,monospace;letter-spacing:.02em}
+button{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);min-height:44px;padding:6px 12px;cursor:pointer;border-radius:4px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+button.on{border-color:var(--gold);color:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:18px 0 8px}
+header h1{font-size:clamp(26px,5vw,44px);line-height:1.05;margin:0;color:var(--gold)}
+header p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+.exp{color:var(--red);font-size:14px}
+</style>
+<header class="wrap">
+  <h1>Music system lab</h1>
+  <p>Your 10 synth picks play live in the browser, set out across the main game, the Mil-Mil DLC, Nightfall and the minigames. Pick a mode, let the turns roll, or use the cheats. <span class="exp">Experiment only: none of this is in the game.</span></p>
+</header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:10px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.screen{position:relative;background:#050816;border:3px solid var(--gold);border-radius:6px;overflow:hidden;aspect-ratio:16/10}
+@media(max-width:600px){.screen{aspect-ratio:4/3}}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px;pointer-events:none;color:#e9e6f2}
+.hud .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-family:SP,monospace;font-size:14px;color:#8d89a8}
+.hud .top b{color:#e8c468;font-weight:normal}
+.now{font-family:SP,monospace}
+.now .st{font-size:clamp(22px,4vw,38px);color:#e8c468;line-height:1.05}
+.now .tr{font-size:15px;color:#7fd4e8;margin-top:6px}
+.now .why{font-size:13px;color:#8d89a8;margin-top:2px;font-family:system-ui,sans-serif}
+.go{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,8,22,.72)}
+.go button{font-family:SP,monospace;font-size:22px;color:#0b1024;background:#e8c468;border-color:#e8c468;padding:14px 28px;pointer-events:auto}
+.go small{display:block;color:#8d89a8;margin-top:10px;text-align:center;font-size:13px}
+.go[hidden]{display:none}
+.side{display:flex;flex-direction:column;gap:12px}
+.box{background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:12px}
+.box h2{font-size:16px;margin:0 0 8px;color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lbl{color:var(--mut);font-size:14px}
+input[type=range]{width:100%;accent-color:var(--gold);height:44px}
+.turn{font-family:SP,monospace;font-size:14px;color:var(--mut)}
+.turn b{color:var(--cy);font-weight:normal}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--cy);width:0}
+</style>
+<section class="wrap stage">
+  <div class="screen" id="screen">
+    <canvas id="viz"></canvas>
+    <div class="hud">
+      <div class="top"><span>MODE <b id="hMode">Main game</b></span><span>TURN <b id="hTurn">1</b></span><span>MOOD <b id="hMood">auto</b></span></div>
+      <div class="now"><div class="st" id="hState">Menu</div><div class="tr" id="hTrack">R08 Outer Wilds pluck</div><div class="why" id="hWhy"></div></div>
+    </div>
+    <div class="go" id="go"><div><button id="goBtn">▶ Start music</button><small>Browsers need one tap before sound can play.<br>Starts at low volume (30%).</small></div></div>
+  </div>
+  <div class="side">
+    <div class="box">
+      <h2>Music</h2>
+      <div class="row"><button id="mute" aria-pressed="false">Mute music</button><span class="lbl" id="volTxt">Volume 30%</span></div>
+      <input type="range" id="vol" min="0" max="100" value="30" aria-label="Music volume">
+      <div class="lbl" style="margin:4px 0 6px">Mood</div>
+      <div class="row"><button id="mAuto" class="on">Auto (follows the game)</button><button id="mMan">Manual</button></div>
+    </div>
+    <div class="box">
+      <h2>Demo cheats</h2>
+      <div class="row"><button id="skip">⏭ Skip to next turn</button><button id="pause" aria-pressed="false">Pause turns</button></div>
+      <div class="turn" style="margin-top:8px">Next turn in <b id="cd">20</b>s</div>
+      <div class="bar"><i id="cdBar"></i></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ctl{margin-top:16px}
+.ctl h2{font-size:18px;color:var(--gold);margin:0 0 8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.states button{text-align:left;display:flex;flex-direction:column;gap:2px;padding:8px 12px}
+.states button small{color:var(--mut);font-size:13px}
+.states button.on small{color:var(--cy)}
+.era{margin-top:10px}
+.era[hidden]{display:none}
+</style>
+<section class="wrap ctl">
+  <h2>Force a mode</h2>
+  <div class="tabs" id="tabs"></div>
+  <h2>Force a state <span class="lbl" style="font-family:system-ui">(switches Mood to manual)</span></h2>
+  <div class="states" id="states"></div>
+  <div class="era" id="eraBox"><div class="lbl" style="margin-bottom:6px">Nightfall era (each era changes the key)</div><div class="tabs" id="eras"></div></div>
+</section>
+
+<style>
+.rev{margin:24px auto 40px}
+.rev h2{font-size:18px;color:var(--gold);margin:0 0 4px}
+.rev>p{color:var(--mut);margin:0 0 12px;max-width:70ch}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start}
+@media(max-width:700px){.card{grid-template-columns:minmax(0,1fr)}}
+.card h3{margin:0;font-size:16px}
+.card h3 span{color:var(--cy);font-family:SP,monospace;margin-right:6px}
+.card p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.card .acts{display:flex;gap:6px;flex-wrap:wrap}
+.card .acts button.a.on{border-color:var(--grn);color:var(--grn)}
+.card .acts button.r.on{border-color:var(--red);color:var(--red)}
+.card textarea{grid-column:1/-1;font:16px system-ui;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:4px;padding:8px;min-height:44px;resize:vertical;width:100%}
+.copy{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.copy button{background:var(--gold);color:#0b1024;border-color:var(--gold);font-family:SP,monospace}
+.note{color:var(--mut);font-size:14px;max-width:80ch;margin-top:18px}
+</style>
+<section class="wrap rev">
+  <h2>Your review</h2>
+  <p>Listen to each one in its spot, then mark it. Notes are optional. When you're done, press Copy my answers and paste them into the chat.</p>
+  <div id="cards"></div>
+  <div class="copy"><button id="copy">Copy my answers</button><span class="lbl" id="copied"></span></div>
+  <p class="note">Build musicsys-2026-12-13-0110 · Claude: music-system worker · CQ-38 option 1 (live WebAudio). Every track is played live from a seeded pattern, so it never loops on a seam. These are live versions of the synth-lab demos: close to them, but not the same. Left out to keep it light: R02's reverse-reverb swells, R06's one-bar ring-mod and R14's stutter fills.</p>
+</section>
+
+<script>
+@@ENGINE@@
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const ERAS = [['Era I', 0], ['Era II', 3], ['Era III', 5], ['Era IV', -2]];
+const MODES = {
+  main: {name: 'Main game', states: {
+    menu: ['Menu', 'R08', {}, 'Title screen and menus'],
+    map: ['Galaxy map', 'R04', {}, 'Between runs, on the map'],
+    run: ['In a run', 'R03', {}, 'Normal turns'],
+    tension: ['Tension', 'R05', {}, 'War, disasters, hard events'],
+    ending: ['Ending', 'R01', {}, 'Endings and epilogues']},
+    script: ['menu', 'map', 'run', 'run', 'tension', 'run', 'tension', 'ending']},
+  mil: {name: 'Mil-Mil DLC', states: {
+    calm: ['Calm', 'R02', {}, 'Talks, quiet turns'],
+    arms: ['Arms race', 'R11', {}, 'Build-up turns'],
+    strikes: ['Strikes / war', 'R12', {}, 'Strikes and open war'],
+    final: ['Final battle roll', 'R14', {}, 'The last battle'],
+    peace: ['Peace ending', 'R01', {reprise: 1, gain: 0.75}, 'R01 reprise: slower, brighter']},
+    script: ['calm', 'calm', 'arms', 'arms', 'strikes', 'arms', 'final', 'peace']},
+  nf: {name: 'Nightfall', states: {
+    day: ['Day', 'R04', {}, 'Planning phase'],
+    night: ['Night', 'R03', {}, 'Raids and action']},
+    script: ['day', 'night']},
+  mini: {name: 'Minigames', states: {
+    ambush: ['Ambush', 'R06', {}, 'SID chip at 125 bpm'],
+    list: ['The List', 'R06', {bpm: 110, seed: 206, transpose: -2}, 'SID chip, slower, lower']},
+    script: ['ambush', 'ambush', 'list', 'list']}
+};
+const NAMES = {R01: 'Vangelis brass', R02: 'Tape oscillators', R03: 'Step sequence', R04: 'Phased strings', R05: '5/4 pulse', R06: 'SID chip', R08: 'Outer Wilds pluck', R11: 'Distorted throb', R12: 'Sidechain drive', R14: 'Supersaw'};
+const REVIEW = [
+  ['R08', 'Main game menu', 'main', 'menu'], ['R04', 'Main game galaxy map', 'main', 'map'], ['R03', 'Main game run (normal turns)', 'main', 'run'],
+  ['R05', 'Main game tension', 'main', 'tension'], ['R01', 'Main game endings', 'main', 'ending'],
+  ['R02', 'Mil-Mil calm', 'mil', 'calm'], ['R11', 'Mil-Mil arms race', 'mil', 'arms'], ['R12', 'Mil-Mil strikes / war', 'mil', 'strikes'],
+  ['R14', 'Mil-Mil final battle roll', 'mil', 'final'], ['R01', 'Mil-Mil peace ending (reprise)', 'mil', 'peace'],
+  ['R04', 'Nightfall day (key changes per era)', 'nf', 'day'], ['R03', 'Nightfall night (key changes per era)', 'nf', 'night'],
+  ['R06', 'Minigame: Ambush', 'mini', 'ambush'], ['R06', 'Minigame: The List', 'mini', 'list'],
+  ['—', 'Music controls (mute, volume, Mood auto/manual)', null, null], ['—', 'Demo cheats (skip turn, force mode/state)', null, null]
+];
+const TURN_S = 20;
+const S = {mode: 'main', turn: 0, manual: null, era: 0, vol: 30, muted: false, paused: false, left: TURN_S, eng: null};
+try { const sv = JSON.parse(localStorage.getItem('ssm-lab') || '{}'); if (sv.vol !== undefined) S.vol = sv.vol; if (sv.muted) S.muted = true; } catch (e) {}
+function save() { try { localStorage.setItem('ssm-lab', JSON.stringify({vol: S.vol, muted: S.muted})); } catch (e) {} }
+
+function stateKey() { const m = MODES[S.mode]; return S.manual || m.script[S.turn % m.script.length]; }
+function apply() {
+  const m = MODES[S.mode], k = stateKey(), st = m.states[k];
+  let op = Object.assign({}, st[2]);
+  if (S.mode === 'nf') { op.transpose = ERAS[S.era][1]; }
+  $('hMode').textContent = m.name; $('hTurn').textContent = S.turn + 1; $('hMood').textContent = S.manual ? 'manual' : 'auto';
+  $('hState').textContent = st[0] + (S.mode === 'nf' ? ' · ' + ERAS[S.era][0] : '');
+  $('hTrack').textContent = st[1] + ' ' + NAMES[st[1]]; $('hWhy').textContent = st[3];
+  $('mAuto').classList.toggle('on', !S.manual); $('mMan').classList.toggle('on', !!S.manual);
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.m === S.mode));
+  renderStates(k);
+  $('eraBox').hidden = S.mode !== 'nf';
+  document.querySelectorAll('#eras button').forEach(b => b.classList.toggle('on', +b.dataset.e === S.era));
+  if (S.eng) S.eng.play(st[1], op);
+}
+function renderStates(cur) {
+  const m = MODES[S.mode];
+  $('states').innerHTML = Object.entries(m.states).map(([k, s]) =>
+    `<button data-s="${k}" class="${k === cur ? 'on' : ''}">${s[0]}<small>${s[1]} ${NAMES[s[1]]}</small></button>`).join('');
+}
+$('tabs').innerHTML = Object.entries(MODES).map(([k, m]) => `<button data-m="${k}">${m.name}</button>`).join('');
+$('eras').innerHTML = ERAS.map((e, i) => `<button data-e="${i}">${e[0]}</button>`).join('');
+
+function nextTurn() {
+  S.turn++; S.left = TURN_S;
+  if (S.mode === 'nf' && S.turn % 2 === 0 && !S.manual) S.era = (S.era + 1) % 4;
+  apply();
+}
+function start() {
+  if (S.eng) return;
+  let ctx;
+  try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { $('hWhy').textContent = 'This browser cannot play WebAudio.'; return; }
+  S.eng = new SSMusic.Engine(ctx, {volume: (S.vol / 100) ** 1.5 * 1.2});
+  S.eng.setMuted(S.muted);
+  ctx.resume().catch(() => {});
+  $('go').hidden = true; apply();
+  setInterval(() => S.eng.pump(document.hidden ? 1.5 : 0.3), 25);
+  drawLoop();
+}
+$('goBtn').addEventListener('click', start);
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.mode = b.dataset.m; S.manual = null; S.turn = 0; S.left = TURN_S; S.era = 0; start(); apply(); });
+$('states').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.manual = b.dataset.s; start(); apply(); });
+$('eras').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.era = +b.dataset.e; start(); apply(); });
+$('mAuto').addEventListener('click', () => { S.manual = null; start(); apply(); });
+$('mMan').addEventListener('click', () => { S.manual = stateKey(); start(); apply(); });
+$('skip').addEventListener('click', () => { start(); nextTurn(); });
+$('pause').addEventListener('click', e => { S.paused = !S.paused; e.target.textContent = S.paused ? 'Resume turns' : 'Pause turns'; e.target.setAttribute('aria-pressed', S.paused); e.target.classList.toggle('on', S.paused); });
+function paintVol() { $('vol').value = S.vol; $('volTxt').textContent = 'Volume ' + S.vol + '%'; $('mute').textContent = S.muted ? 'Unmute music' : 'Mute music'; $('mute').classList.toggle('on', S.muted); $('mute').setAttribute('aria-pressed', S.muted); }
+$('vol').addEventListener('input', e => { S.vol = +e.target.value; paintVol(); save(); if (S.eng) S.eng.setVolume((S.vol / 100) ** 1.5 * 1.2); });
+$('mute').addEventListener('click', () => { S.muted = !S.muted; paintVol(); save(); if (S.eng) S.eng.setMuted(S.muted); });
+paintVol();
+
+setInterval(() => {
+  if (!S.eng || S.paused) return;
+  S.left -= 0.25; if (S.left <= 0) nextTurn();
+  $('cd').textContent = Math.ceil(S.left); $('cdBar').style.width = ((TURN_S - S.left) / TURN_S * 100) + '%';
+}, 250);
+
+// screen: starfield + live waveform from the music
+const cv = $('viz'), g = cv.getContext('2d'); let W = 0, H = 0, stars = [];
+function size() { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = cv.width = Math.round(r.width * d); H = cv.height = Math.round(r.height * d);
+  stars = Array.from({length: 140}, (_, i) => [(i * 9301 + 49297) % 233280 / 233280 * W, (i * 4447 + 1213) % 9973 / 9973 * H, 1 + (i % 3)]); paint(null); }
+new ResizeObserver(size).observe(cv);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function paint(data) {
+  g.fillStyle = '#050816'; g.fillRect(0, 0, W, H);
+  const t = performance.now() / 1000;
+  for (const s of stars) { g.fillStyle = s[2] === 3 ? '#e8c468' : '#7fd4e8'; g.globalAlpha = 0.35 + 0.3 * Math.sin(t * s[2] + s[0]); g.fillRect(Math.round(s[0]), Math.round(s[1]), s[2], s[2]); }
+  g.globalAlpha = 1;
+  const px = Math.max(3, Math.round(W / 160)), cy = H * 0.52;
+  g.fillStyle = 'rgba(232,196,104,.12)'; g.fillRect(0, cy, W, 2);
+  if (!data) return;
+  g.fillStyle = '#e8c468';
+  for (let x = 0; x < W; x += px) {
+    const v = (data[Math.floor(x / W * data.length)] - 128) / 128, y = cy - Math.max(-1, Math.min(1, v * 4)) * H * 0.4;
+    g.fillRect(x, Math.round(y / px) * px, px - 1, px - 1);
+  }
+}
+let buf = null;
+function drawLoop() {
+  const an = S.eng.analyser; buf = buf || new Uint8Array(an.fftSize);
+  (function f() { an.getByteTimeDomainData(buf); paint(buf); if (!reduce) requestAnimationFrame(f); else setTimeout(f, 500); })();
+}
+
+// review
+const ans = REVIEW.map(() => ({v: '', n: ''}));
+$('cards').innerHTML = REVIEW.map((r, i) => `<div class="card" data-i="${i}">
+  <div><h3><span>${r[0]}</span>${r[1]}</h3><p>${r[0] !== '—' ? NAMES[r[0]] : 'Panels above'}</p></div>
+  <div class="acts">${r[2] ? `<button class="play" data-i="${i}">▶ Listen</button>` : ''}<button class="a" data-v="Approve">Approve</button><button class="r" data-v="Reject">Reject</button><button class="c" data-v="Change">Change</button></div>
+  <textarea aria-label="Notes for ${r[1]}" placeholder="Notes (optional)"></textarea></div>`).join('');
+$('cards').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const card = b.closest('.card'), i = +card.dataset.i;
+  if (b.classList.contains('play')) { const r = REVIEW[i]; S.mode = r[2]; S.manual = r[3]; start(); apply(); $('screen').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); return; }
+  ans[i].v = ans[i].v === b.dataset.v ? '' : b.dataset.v;
+  card.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x.dataset.v === ans[i].v));
+});
+$('cards').addEventListener('input', e => { const card = e.target.closest('.card'); if (card) ans[+card.dataset.i].n = e.target.value; });
+$('copy').addEventListener('click', async () => {
+  const lines = ['Music system lab review (musicsys-2026-12-13-0110, CQ-38):'].concat(REVIEW.map((r, i) =>
+    `${i + 1}. ${r[0]} ${r[1]}: ${ans[i].v || '(no answer)'}${ans[i].n ? ' — ' + ans[i].n.trim() : ''}`));
+  const txt = lines.join('\n');
+  try { await navigator.clipboard.writeText(txt); $('copied').textContent = 'Copied. Paste it into the chat.'; }
+  catch (e) { $('copied').textContent = 'Copy was blocked. Select the text below and copy it.'; let ta = $('fallback'); if (!ta) { ta = document.createElement('textarea'); ta.id = 'fallback'; ta.style.cssText = 'width:100%;min-height:200px;margin-top:8px;font:14px monospace'; $('copied').after(ta); } ta.value = txt; ta.select(); }
+});
+apply();
+}
+</script>
+</body>
+</html>
