@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Sovereign II open questions</title>
+<meta name="claude:search" content="A review form for the open critical questions on the Star Sovereign II game project. Each question card offers quick answer buttons, a notes box and a skip option, then a Copy my answers button builds one message to paste back. Dark navy pixel-game styling with gold accents. Also a decision log or questionnaire.">
+<style>
+@font-face{font-family:SP;src:url(data:font/ttf;base64,__FONT__) format("truetype")}
+:root{color-scheme:dark;--bg:#05070f;--card:#0a1020;--line:#2c355c;--ink:#e9ecf7;--dim:#9aa3c7;--gold:#ffd166;--lav:#c9b6ff;--grn:#7fe0a8;--red:#ff4d4d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,.px{font-family:SP,monospace;font-weight:400;letter-spacing:.02em}
+a{color:var(--lav)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:28px 16px 18px;border-bottom:3px solid var(--line);background:linear-gradient(#0a1020,#05070f)}
+.w{max-width:760px;margin:0 auto}
+header h1{font-size:clamp(30px,7vw,46px);line-height:1.05;margin:0 0 10px;color:var(--gold)}
+header p{margin:0;color:var(--dim)}
+.bar{display:flex;gap:6px;margin-top:16px;align-items:center}
+.bar i{flex:1;height:10px;background:var(--line);display:flex}
+.bar i b{background:var(--gold);width:0%;transition:width .2s}
+.bar span{font-family:SP,monospace;color:var(--gold);font-size:14px}
+</style>
+<header><div class="w">
+<h1>Open questions</h1>
+<p>Tap an answer, type a note, or skip each one. Then press <b>Copy my answers</b> and paste the result in chat. Gold outline = my recommendation.</p>
+<div class="bar"><i><b id="pb"></b></i><span id="pt">0 / 0</span></div>
+</div></header>
+
+<style>
+main{padding:8px 16px 140px}
+h2{font-size:20px;color:var(--lav);margin:28px 0 10px}
+.q{background:var(--card);border:2px solid var(--line);padding:16px;margin:0 0 14px}
+.q.done{border-color:var(--grn)}.q.skip{opacity:.6}
+.id{font-family:SP,monospace;color:var(--gold);font-size:15px}
+.q h3{margin:4px 0 6px;font-size:18px;line-height:1.3}
+.ctx{color:var(--dim);font-size:15px;margin:0 0 12px}
+.ctx b{color:var(--ink);font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;font-size:15px;min-height:44px;padding:8px 12px;background:#111a33;color:var(--ink);border:2px solid var(--line);cursor:pointer;text-align:left}
+.opts button.rec{border-color:#8a7330}
+.opts button[aria-pressed=true]{background:var(--gold);color:#05070f;border-color:var(--gold)}
+.opts button.sk[aria-pressed=true]{background:#3a4166;color:var(--ink);border-color:#3a4166}
+.opts button:focus-visible,textarea:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+textarea{width:100%;margin-top:10px;font:inherit;font-size:16px;background:#05070f;color:var(--ink);border:2px solid var(--line);padding:10px;min-height:48px;resize:vertical}
+.note{font-size:13px;color:var(--dim);margin-top:8px}
+</style>
+<main class="w" id="list"></main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:#0a1020ee;border-top:3px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.dock .w{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.dock button{font-family:SP,monospace;font-size:16px;min-height:48px;padding:10px 18px;border:0;cursor:pointer}
+#cp{background:var(--gold);color:#05070f;flex:1}
+#rs{background:transparent;color:var(--dim);border:2px solid var(--line)}
+#msg{width:100%;font-size:14px;color:var(--grn);min-height:1em}
+#out{width:100%;display:none;min-height:120px;font-size:14px}
+</style>
+<div class="dock"><div class="w">
+<button id="cp" type="button">Copy my answers</button>
+<button id="rs" type="button">Clear</button>
+<div id="msg" role="status"></div>
+<textarea id="out" readonly aria-label="Your answers"></textarea>
+</div></div>
+
+<script>
+{
+const AUD='https://claude.ai/artifact/TwqUyHvoWmKYQAEwqFNevt', DEMO='https://claude.ai/artifact/PQoP5nPMEgTKTaUQJr3nmj';
+const Q=[
+{g:'Open'},
+{id:'CQ-06',t:'Who owns the Nightfall staged build?',c:'Decided once Goofy releases <b>index.html</b>. You said earlier you wanted one owner only.',o:['Goofy','Alex','Decide when index.html is released']},
+{id:'CQ-10',t:'Ending-viewer bug list: is it complete?',c:'Only <b>bug 1</b> is known (the old viewer drifted when you scrubbed through stateful scenes). Fixed in the render rig, not in ending-viewer.html. Also: halvaneB has a fully black frame at 3.6 s.',o:['Only bug 1, the list is complete','There are more bugs (note them)','The black frame in halvaneB is a bug','The black frame is intended']},
+{id:'CQ-13',t:'"Fire Over the Hegemony" Fleet DLC result banner',c:'You left it open for more tweaks (serious, pixelated, smouldering).',o:['No change, it is final','Change it (describe below)']},
+{id:'CQ-15',t:'"Failed Mil-Dip: the collapse": what did you mean?',c:'Only the title was saved. Type what you had in mind below, or skip.',o:['It is a new DLC ending idea (describe)','Drop it']},
+{id:'CQ-24',t:'Story writer: the "Original" label shows Round 3 text',c:'You deferred this on 12-11. It stays open until you answer.',o:[['Rename it AND add a "Your first version" box',1],'Rename the label only','Keep deferring']},
+{id:'CQ-25',t:'Do the Word Forge tools work on the live writer?',c:'Find a word, Suggest and Deep check have never been tried live. Only you can test this.',o:['All three work','Some are broken (note which)','Not tested yet']},
+{id:'CQ-29',t:'Commit the round-2 audio (40 MB) to the repo?',c:'The generator rebuilds every track exactly, so the repo can stay lean. But GitHub Pages can only play files that are committed.',o:[['Commit only the track(s) I pick',1],'Commit all 15 files','Commit nothing']},
+{id:'CQ-30',t:'Music: on or off by default?',c:'Browsers block autoplay, so music starts on your first click. Sound effects were rejected on 12-10, so music would get its own control.',o:[['On at low volume, with its own mute',1],'Off by default','Follow one shared sound setting']},
+{id:'CQ-31',t:'Fix the three flagged tracks before or after you pick?',c:'#9 choir is too dynamic, #11 march is bright and thin, #13 Unmade has too much sub-bass.',o:[['After: I pick, then you fix only what I keep',1],'Before: fix all three first']},
+{id:'CQ-32',t:'Approve the adaptive music demo for the real game?',c:`Playable demo: <a href="${DEMO}">main game + music</a>. This is the last gate, after CQ-21, 29 and 30.`,o:['Approve for index.html','Reject','Not yet']},
+{g:'Confirm (probably settled, never closed)'},
+{id:'CQ-17',t:'Text-heavy UI screens: one large illustration each?',c:'Raised at the end of the 12-07 DLC chat. Later art rounds may have decided it.',o:['Yes, one illustration each','No','Still undecided']},
+{id:'CQ-18',t:'Strike-first abuse and the dominant "calm" play pattern',c:'Pick every fix you want. Later Mil-Mil balance work may already have chosen some.',m:1,o:['Bonus caps','~70% odds cap','Hawks push back after 3 calm moves','Mix up the rewards','Mor adapts','Already settled']},
+{id:'CQ-21',t:'Which soundtrack, if any?',c:`16 candidates. Listen: <a href="${AUD}">round-2 audition page</a> (every track + the working bed + round 1).`,o:[['Adaptive five-stem bed',1],'#6 long-form aeolian','Another track (number below)','No music']}
+];
+const KEY='ss-cq-review-1212';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const items=Q.filter(x=>x.id);
+const list=document.getElementById('list');
+list.innerHTML=Q.map(x=>x.g?`<h2>${x.g}</h2>`:`<section class="q" id="${x.id}">
+<div class="id">${x.id}</div><h3>${x.t}</h3><p class="ctx">${x.c}</p>
+<div class="opts" role="group" aria-label="${esc(x.t)}">${x.o.map((o,i)=>{const[l,r]=Array.isArray(o)?o:[o,0];return`<button type="button" data-q="${x.id}" data-i="${i}" class="${r?'rec':''}" aria-pressed="false">${l}${r?' ★':''}</button>`}).join('')}<button type="button" class="sk" data-q="${x.id}" data-i="skip" aria-pressed="false">Skip</button></div>
+<textarea data-n="${x.id}" placeholder="Note or your own answer (optional)" rows="1"></textarea>
+${x.m?'<div class="note">You can pick several.</div>':''}</section>`).join('');
+const lab=(x,i)=>{const o=x.o[i];return Array.isArray(o)?o[0]:o};
+function paint(){
+ let n=0;
+ for(const x of items){
+  const s=S[x.id]||{},sel=s.sel||[],el=document.getElementById(x.id);
+  el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==='skip'?String(!!s.skip):String(sel.includes(+b.dataset.i))));
+  const ta=el.querySelector('textarea');if(document.activeElement!==ta)ta.value=s.note||'';
+  const done=sel.length||(s.note||'').trim();
+  el.classList.toggle('done',!!done&&!s.skip);el.classList.toggle('skip',!!s.skip);
+  if(done||s.skip)n++;
+ }
+ document.getElementById('pt').textContent=n+' / '+items.length;
+ document.getElementById('pb').style.width=(100*n/items.length)+'%';
+}
+list.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-q]');if(!b)return;
+ const x=items.find(q=>q.id===b.dataset.q),s=S[x.id]||(S[x.id]={sel:[]});
+ if(b.dataset.i==='skip'){s.skip=!s.skip;if(s.skip)s.sel=[]}
+ else{const i=+b.dataset.i;s.skip=false;
+  if(x.m)s.sel=s.sel.includes(i)?s.sel.filter(v=>v!==i):[...s.sel,i];
+  else s.sel=s.sel[0]===i?[]:[i];}
+ save();paint();
+});
+list.addEventListener('input',e=>{const t=e.target.dataset.n;if(!t)return;(S[t]||(S[t]={sel:[]})).note=e.target.value;save();paint()});
+function text(){
+ const L=['Answers to open questions (review 12-12):'];
+ for(const x of items){
+  const s=S[x.id]||{},sel=s.sel||[],note=(s.note||'').trim();
+  let a=s.skip?'SKIP':sel.length?sel.map(i=>lab(x,i)).join(' + '):note?'':'no answer (skip)';
+  if(note)a+=(a?' | note: ':'')+note;
+  L.push(x.id+': '+a);
+ }
+ return L.join('\n');
+}
+const msg=document.getElementById('msg'),out=document.getElementById('out');
+document.getElementById('cp').addEventListener('click',async()=>{
+ const t=text();
+ try{await navigator.clipboard.writeText(t);msg.textContent='Copied. Paste it in the chat.';out.style.display='none'}
+ catch(e){out.value=t;out.style.display='block';out.focus();out.select();msg.textContent='Copy was blocked. Select the text below and copy it.'}
+});
+document.getElementById('rs').addEventListener('click',()=>{S={};save();paint();msg.textContent='Cleared.';out.style.display='none'});
+paint();
+}
+</script>
+</body>
+</html>

@@ -1,39 +1,29 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-11 ~13:58 · version `goofy-2026-12-11-1358` · parent `goofy-2026-12-11-1356` · pushed by Claude:Goofy (git, user ask 12-11 13:46 "reconcile the handoff with Alex's three commits")
+### 2026-12-12 ~23:40 · version `claude-2026-12-12-2340` · parent `goofy-2026-12-11-1358` (+ two coin-mode docs commits 12-12) · pushed by Claude (12-12 chat) at CHAT CLOSE
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
 
-## RESUME HERE — refreshed 12-11 14:27 at CHAT CLOSE by Claude:Goofy (`goofy-2026-12-11-1427`)
+## RESUME HERE — refreshed 12-12 23:40 at CHAT CLOSE by Claude (12-12 chat, `claude-2026-12-12-2340`)
 
 0. **SYNC CHECK first**, then read `CRITICAL_QUESTIONS.md` and show the user every OPEN/CONFIRM item, numbered.
-   Heads at this write: `main` `c225ba8` · `handoff` (this push) · `art` `2c277ec` · `story-writer` `6b2ce5f`.
-1. **HOSTING IS SETTLED (12-11).** Netlify is up but its BUILDS ARE PAUSED on purpose, to save credits while the
-   game is under construction — so Netlify serves a frozen deploy and **GitHub Pages
-   (`https://mickyy212.github.io/StarSoverign2/`) is the only host that tracks `main`.** Verify pushes there.
-   **Never re-enable Netlify builds without asking.** Online features are untestable on either host meanwhile.
-2. **Goofy's live task is still DOCKET 1.1:** re-apply the empire-bug fix on top of **`main` `c225ba8`**
-   (`index.html` is 1,453,207 B / sha256-12 `7ed39fb5c538` as of `1cc2482`; the gated build 1,439,895 B /
-   `116ca983c927` is in the user's zip only and is NOT on `main`). Push hold lifted 12-10 (CQ-01). Then 1.4
-   (`emp` into `header()`) and 3.3 (dead `R3.detente`). `index.html` stays claimed by Goofy.
-3. **Alex: DOCKET 3.2 Story Writer Quest** on the `story-writer` branch — read `story-writer/INDEX.md`, start
-   from `story-writer/live/index.html`, do not run `build.py`. Line order = option 1. **CQ-24 is deferred by the
-   user ("skip for now, keep as critical question") — do not re-ask it**; CQ-25 needs the user to test live.
-4. **Soundtrack round 2 is built and waiting on the user.** Research: `soundtrack/RESEARCH-2026-12-11.md`.
-   Generator: `soundtrack/src/variants2.py` (regenerates bit-identically). Audition page:
-   `https://claude.ai/artifact/TwqUyHvoWmKYQAEwqFNevt`. Main game + the mix, playable:
-   `https://claude.ai/artifact/PQoP5nPMEgTKTaUQJr3nmj`, source in `soundtrack/demo/`.
-   Open: CQ-21 (which bed/track), CQ-29 (commit 40 MB of audio?), CQ-30 (default on/off), CQ-31 (fix the three
-   flagged measurements), CQ-32 (approve it for the game).
-5. **NEW RULES THIS CHAT, both workers — see STANDING RULES:**
-   (a) **No routine file delivery.** Never send the site zip or a handoff file after a change; push and give the
-   branch and commit. Files only on an explicit ask or if the repo is unreachable.
-   (b) **SUPERSEDED 12-12 16:35:** the Opus rating, ETA mode and its Duet logging are retired. **Coin mode** replaces
-   them (see STANDING RULES): on by default since 12-12 23:15; nothing about cost or time unless a task is big (5%+ of the
-   5-hour limit) or long (5+ min). Nothing is pushed to the logger repo (now `mickyy212/Claude-Logger`).
-6. Art Phase 2.2–2.4 stays queued for Alex until `index.html` is released.
-7. Clone with push access: `add_repo` (access `push`), `git clone --depth 1`, fetch the branch `--depth 1`, push
-   with `-c push.negotiate=true`.
+   Heads at this write: `main` `e08e4fa` · `handoff` (this push) · `art` `6349414` · `story-writer` `a8896c3`.
+   `index.html` on `main` is still `7ed39fb5c538` (1,453,207 B): **the empire-bug fix (DOCKET 1.1) has NOT landed.**
+1. **The user's next ask: build #2 (CQ-33)** = CQ-17: screenshot every text-heavy UI screen into ONE review artifact
+   (REVIEW FORMAT), so the user can decide "one large illustration each?". Est. 8 coins, ~12 min. Then #3 (CQ-13 banner
+   AI-look, confirm "AI agent test" = 3-blind-judge 8+ bar first) and #4 (CQ-10 ending-viewer rebuild) — warn per coin mode.
+2. **CQ-24 is BUILT** on `story-writer` (`live/index.html` `25622d5b575c`, details `story-writer/cq24-2026-12-12/README.md`)
+   but **NOT PUBLISHED**: the writer artifact belongs to Goofy's account (CQ-34). Goofy: publish it, keep db/downloads/user/sample.
+3. **12-12 review answered:** CQ-15 dropped · CQ-24 option 1 (built) · CQ-25 Word Forge works · CQ-30 music on at low volume with
+   its own mute · CQ-31 fix after the pick · CQ-29 commit only the picked track(s). Waiting on the user: CQ-06 (1 Goofy · 2 Alex ·
+   3 drop), CQ-18 (fixes 1–6, explained), CQ-21/32 (listen first: audition https://claude.ai/artifact/TwqUyHvoWmKYQAEwqFNevt ,
+   demo https://claude.ai/artifact/PQoP5nPMEgTKTaUQJr3nmj). Review page: https://claude.ai/artifact/JS2aUZaimpiEB9SnYXRozT .
+4. **Goofy's live task is unchanged: DOCKET 1.1** (re-apply the empire-bug fix on `main`), then 1.4 and 3.3. `index.html` stays claimed by Goofy.
+5. **Hosting:** Netlify builds are paused on purpose; GitHub Pages (`https://mickyy212.github.io/StarSoverign2/`) is the only host
+   tracking `main`. Never re-enable Netlify builds without asking.
+6. **Rules in force:** coin mode on by default (STANDING RULES); no routine file delivery (push, give branch + commit); REVIEW FORMAT
+   for anything the user must see; CHAT CLOSE PROTOCOL.
+7. Clone with push access: `add_repo` (access `push`), `git clone --depth 1`, fetch branches `--depth N`, push with `-c push.negotiate=true`.
 
 ---
 
@@ -651,6 +641,16 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Claude, 12-12 chat] 2026-12-12 ~23:40 — CHAT CLOSE: CQ review recorded; CQ-24 built; CQ-33/34 filed (`claude-2026-12-12-2340`)
+User 12-12 23:19–23:35. Synced (no game change since 12-11; empire fix still not on `main`). Showed all OPEN/CONFIRM items; built a
+review artifact (https://claude.ai/artifact/JS2aUZaimpiEB9SnYXRozT, source `review-2026-12-12/cq-review.html`); user answered 13 items.
+Built CQ-24 option 1 on `story-writer` (user: "Start with just 1"); before/after shown; push OK'd by the user ("excellent", 23:35).
+FILES TOUCHED: `story-writer`: `live/index.html` (8663 `1293ab817d78` → `25622d5b575c`), NEW `cq24-2026-12-12/` (README, extract.js,
+patch.py, firstv.json, t.py, tq.py, cq24-before-after.png), `INDEX.md` (note). `handoff`: `CRITICAL_QUESTIONS.md` (CQ-15/24/25/30/31 →
+ANSWERED; CQ-06/10/13/17/18/21/29/32 notes; NEW CQ-33, CQ-34), `DOCKET.md` (3.2 note), `handoff.md` (header, RESUME HERE, this entry),
+NEW `review-2026-12-12/cq-review.html`. Nothing on `main`. No game file on `main` touched. Claims: none taken, none released.
+seen: main e08e4fa / handoff 27b1510
 
 ## [Claude web session, user's logger chat] 2026-12-12 23:16 — Coin mode on by default + rough coin sizes
 User 12-12 23:15. Coin mode is now **on by default** (no need to type `enable coin mode`; `disable coin mode` turns it off).

@@ -22,6 +22,7 @@ user's OK · CHANGELOG + handoff after each step · SYNC CHECK first · new ques
 ## Phase 3 — Fixes
 - [ ] 3.1 Ending-viewer bugs: only bug 1 is known (CQ-10). **Goofy** fixes what's in `index.html`.
 - [ ] 3.2 Story Writer Quest: line order, "Original" label rename, Word Forge on the published page, Rewrite Raid feel. **Alex, NEXT.**
+  - **12-12 23:40:** "Original" → "Round 3" + "Your first version" box **DONE** (CQ-24, `story-writer` `a8896c3`), awaiting publish (CQ-34). Word Forge works live (CQ-25 closed). Left: line order option 1, Rewrite Raid feel (never specified).
   - Bundle is on the new **`story-writer`** branch (Goofy 12-10 12:42); read `story-writer/INDEX.md` first. Line order is **ANSWERED: option 1** (12-09).
   - **`story-writer/live/index.html` is the live writer** (byte-verified; CQ-26 closed 12-10 12:46). Alex is not blocked on access.
   - Still blocked on **CQ-24** ("Original" label) and **CQ-25** (Word Forge live test). "Rewrite Raid feel" was never specified by the user.
