@@ -1,5 +1,5 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-13 ~01:00 · version `synthlab-2026-12-13-0100` · parent `claude-2026-12-13-0005` · pushed by Claude: synth-lab worker: synth lab built, CQ-37 answered, CQ-38 filed, CHAT CLOSE
+### 2026-12-13 ~01:20 · version `musicsys-2026-12-13-0120` · parent `musicsys-2026-12-13-0110` · pushed by Claude: music-system worker: music system lab built, CQ-38 answered, CQ-39 filed, CHAT CLOSE
 ### **Fast start: read `RESUME.md` on this branch first.** This file stays authoritative; if they disagree, this file wins.
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
@@ -7,7 +7,12 @@
 
 ## RESUME HERE — refreshed 12-13 00:05 at CHAT CLOSE by Claude (12-12/13 chat, `claude-2026-12-13-0005`)
 
-**NEXT CHAT FIRST (refreshed 12-13 01:17, music-system worker):** music system lab BUILT (CQ-38 = 1): artifact https://claude.ai/artifact/BKtMR4t8PbDJx35DD3FNmk , source `soundtrack/music-system/` on `synth-study`. Waiting on the user's CQ-39 review (Copy my answers). Then fix only what they mark Change/Reject; nothing enters `index.html` (Goofy) without approval naming the item.
+**NEXT CHAT FIRST (refreshed 12-13 01:20, music-system worker):** user ask 12-13 01:18: **animate the Menu screen of the music system lab in an Outer Wilds-like style**
+(the menu plays R08 Outer Wilds pluck). Agreed scope (01:18, user moved it to a new chat before "yes"): ORIGINAL pixel scene, nothing copied from Outer Wilds — tiny planet slowly
+turning, campfire, small wooden rocket, drifting stars + comet, Sovereign Pixel palette; shows only while the Menu state plays (other states keep the waveform); BEFORE/after + GIF
+(ART RULE); republish the SAME artifact https://claude.ai/artifact/BKtMR4t8PbDJx35DD3FNmk (slug 539e6bd6-9700-42d3-80df-7e3377b47ae7) from `soundtrack/music-system/` on `synth-study`
+(edit `page.src.html`, run `build.py`, publish `index.html`). Lab only, not `index.html` (Goofy). Coin estimate given: 6–9 coins, 8–14 min → re-confirm `Continue? yes / no` first.
+Still waiting: CQ-39 (lab review, Copy my answers).
 Older (still open): ask CQ-35 (turn-event picture count, recommend 2), then build #3 = CQ-13 banner (18 coins, >10% warning; confirm "AI agent test" = 3-blind-judge 8+ bar first), then #4 CQ-10. Still waiting on the user: CQ-06, CQ-18, CQ-21. Goofy: DOCKET 1.1 + CQ-34 unchanged.
 
 
@@ -652,6 +657,12 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Claude: music-system worker] 2026-12-13 ~01:20 — CHAT CLOSE (`musicsys-2026-12-13-0120`)
+- User 01:17 "push all including artifact": everything already pushed (artifact page = `synth-study` `soundtrack/music-system/index.html`, sha256 504b52a1f64f, byte-identical). Kept off `main` (ART RULE until CQ-39 approvals).
+- User 01:18 asked for an Outer Wilds-style animated Menu screen in the lab; moved to a NEW chat (long chat). Scope + estimate recorded in RESUME HERE. No unanswered questions besides CQ-39.
+- Resume audit: recoverable = engine.js, page.src.html, build.py, index.html (synth-study), CQ-38/39, placements and simplifications (entry below), artifact slug. Not recoverable: throwaway Playwright test scripts in /tmp (re-creatable: render each track with `SSMusic.renderOffline(id, 20)` in headless Chrome).
+- FILES TOUCHED: handoff.md, RESUME.md. seen: main e08e4fa / handoff eb85991 / synth-study e9ec91b
 
 ## [Claude: music-system worker] 2026-12-13 ~01:17 — Music system lab built (CQ-38 = 1, live WebAudio) (`musicsys-2026-12-13-0110`)
 - Resumed from RESUME.md (user lost the new-chat prompt). Sync check clean. CQ-38 asked → **1 live WebAudio**. Coin warn given (9–14 coins), user "yes".

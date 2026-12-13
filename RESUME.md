@@ -1,13 +1,14 @@
 # RESUME.md — fast start (index only). If this file and `handoff.md` disagree, **handoff.md wins.**
-Refreshed 2026-12-13 01:17 · `musicsys-2026-12-13-0110` (Claude: music-system worker) · refresh at every CHAT CLOSE (protocol step 2). Read this, not the whole repo.
+Refreshed 2026-12-13 01:20 · `musicsys-2026-12-13-0120` (Claude: music-system worker) · refresh at every CHAT CLOSE (protocol step 2). Read this, not the whole repo.
 
 **Heads:** `main` `e08e4fa` · `handoff` (this push) · `synth-study` `e9ec91b` · `art` `6349414` · `story-writer` `a8896c3`. If `git ls-remote` shows other heads,
 read handoff.md header + FILE OWNERSHIP + INBOX + newest CHANGELOG entry before anything else.
 **Game state:** `index.html` on `main` = `7ed39fb5c538` (1,453,207 B). Empire-bug fix (DOCKET 1.1) has NOT landed. Live host = GitHub Pages.
 
 ## Next action
-0. Waiting on CQ-39: user reviews the music system lab (https://claude.ai/artifact/BKtMR4t8PbDJx35DD3FNmk) and pastes "Copy my answers". Record in one update, then fix only Change/Reject items in `soundtrack/music-system/` (`synth-study`).
-1. Later: CQ-35 (turn-event pictures), #3 CQ-13 banner, #4 CQ-10 viewer.
+0. Build the **Outer Wilds-style animated Menu screen** in the music system lab (user 12-13 01:18): original pixel scene (tiny turning planet, campfire, wooden rocket,
+   stars + comet), Menu state only, BEFORE/after + GIF, republish the same artifact BKtMR4t8PbDJx35DD3FNmk. Full scope: handoff.md RESUME HERE. Coin warn first (6–9 coins).
+1. Waiting on CQ-39 (lab review). 2. Later: CQ-35, #3 CQ-13 banner, #4 CQ-10 viewer.
 
 ## Open / confirm questions (full text: `CRITICAL_QUESTIONS.md`)
 - CQ-06 Nightfall staged build owner: 1 Goofy · 2 Alex · 3 drop DOCKET 4.4. Waiting on user.
