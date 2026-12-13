@@ -5,6 +5,37 @@ entries from different accounts can be merged without ambiguity.
 
 ---
 
+## 2026-12-13 ~00:50 — Claude: synth-lab worker
+
+**Sound lab built: all 14 recipes from RESEARCH-2026-12-13-synths.md rendered, measured and put on one audition page (CQ-36).**
+Build id: `synthlab-2026-12-13-0030` · seen: main `e08e4fa` / handoff `6b02fb1` / synth-study `7cf69ff`.
+Experiment only; nothing wired into the game (ART RULE). Audio stays out of the repo (CQ-29): the mp3s live only in the
+audition artifact https://claude.ai/artifact/QixJ9AiMAiT2UXjCQdrkUN (14 × 20 s, 192 kbps, players at ≈ −16 LUFS).
+
+- `src/synths.py`: 12 new helpers (§6.2) + `r01_vangelis` … `r14_hyperpop`, seeds 101–114, stereo `(N, 2)`, imports variants2.
+  Run `python3 synths.py OUTDIR` (≈20 s on 2 cores). Melodies/rhythms generated from mode degrees; nothing transcribed.
+- `src/synth-metrics.json`: target, measured, pass/flag per check, native + playback loudness. **17 flags, 3 patches clean
+  (R01, R02, R06).** 11 of the flags are magnitude-weighted brightness, which broadband noise (hats, snare noise, hiss,
+  9-bit DAC) pulls up hard; the power-weighted centroid is reported beside it.
+- Deviations from §5 (also on each card): R05 accents 2+3+3+2 (3+3+2+2 is the Halloween grouping, §6.7); master "glue"
+  tanh stage on R02/03/04/06/07/11/12/13; R06's 50 Hz check reads the spectral-flux envelope (the Hilbert envelope peaks at
+  beat frequencies); R08 excitation also low-passed 6 kHz; R10 drone up an octave; R11 distortion at 4× oversampling;
+  12 Hz DC blocker on all but R14. R13's LUFS and crest targets cannot both pass (needs peaks above 0 dBFS).
+- `src/build_synth_page.py` + `synth-lab-audition.html`: REVIEW FORMAT page (player, style line, target-vs-measured table,
+  Pick / No / Maybe, note, Copy my answers). The page expects `mp3/` beside it; those files are in the artifact only.
+
+FILES TOUCHED:
+
+```
+soundtrack/src/synths.py              (new)
+soundtrack/src/synth-metrics.json     (new)
+soundtrack/src/build_synth_page.py    (new)
+soundtrack/synth-lab-audition.html    (new)
+soundtrack/CHANGELOG.md               (this entry)
+```
+
+---
+
 ## 2026-12-13 — Claude: synth-study worker
 
 **Added the sci-fi synth study (research + 14 patch recipes). Midpoint stop: no audio rendered yet.**

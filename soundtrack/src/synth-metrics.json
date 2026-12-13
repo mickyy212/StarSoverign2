@@ -1,0 +1,967 @@
+{
+ "build": "synthlab-2026-12-13-0030",
+ "sr": 44100,
+ "duration_s": 20.0,
+ "recipes": [
+  {
+   "code": "R01",
+   "name": "vangelis",
+   "seed": 101,
+   "bpm": 60,
+   "mode": "aeolian",
+   "duration_s": 20.0,
+   "native": {
+    "centroid": 1225.0,
+    "lufs": -17.38,
+    "crest": 14.24,
+    "width": 0.575,
+    "loudness_swing": 3.66,
+    "high_pct": 1.06,
+    "sub_pct": 3.1,
+    "peak_dbfs": -1.01,
+    "width_below_150": 0.546,
+    "centroid_power": 512.1,
+    "glue": 0
+   },
+   "checks": {
+    "centroid": {
+     "target": [
+      1100,
+      1700
+     ],
+     "measured": 1225.0,
+     "ok": true
+    },
+    "lufs": {
+     "target": [
+      -18,
+      -15
+     ],
+     "measured": -17.38,
+     "ok": true
+    },
+    "crest": {
+     "target": [
+      13,
+      17
+     ],
+     "measured": 14.24,
+     "ok": true
+    },
+    "width": {
+     "target": [
+      0.35,
+      0.6
+     ],
+     "measured": 0.575,
+     "ok": true
+    },
+    "loudness_swing": {
+     "target": [
+      2.5,
+      null
+     ],
+     "measured": 3.66,
+     "ok": true
+    }
+   },
+   "playback_lufs": -16.64,
+   "flags": []
+  },
+  {
+   "code": "R02",
+   "name": "radiophonic",
+   "seed": 102,
+   "bpm": 132,
+   "mode": "aeolian",
+   "duration_s": 20.0,
+   "native": {
+    "centroid": 1103.6,
+    "lufs": -15.18,
+    "crest": 13.46,
+    "width": 0.0,
+    "loudness_swing": 4.98,
+    "high_pct": 0.98,
+    "sub_pct": 0.6,
+    "peak_dbfs": -1.01,
+    "width_below_150": 0.0,
+    "centroid_power": 438.7,
+    "glue": 2.0
+   },
+   "checks": {
+    "centroid": {
+     "target": [
+      900,
+      1500
+     ],
+     "measured": 1103.6,
+     "ok": true
+    },
+    "lufs": {
+     "target": [
+      -17,
+      -14
+     ],
+     "measured": -15.18,
+     "ok": true
+    },
+    "crest": {
+     "target": [
+      12,
+      16
+     ],
+     "measured": 13.46,
+     "ok": true
+    },
+    "width": {
+     "target": [
+      0,
+      0.15
+     ],
+     "measured": 0.0,
+     "ok": true
+    },
+    "high_pct": {
+     "target": [
+      null,
+      4.0
+     ],
+     "measured": 0.98,
+     "ok": true
+    }
+   },
+   "playback_lufs": -16.0,
+   "flags": []
+  },
+  {
+   "code": "R03",
+   "name": "berlin",
+   "seed": 103,
+   "bpm": 116,
+   "mode": "aeolian",
+   "duration_s": 20.0,
+   "native": {
+    "centroid": 1154.4,
+    "lufs": -14.83,
+    "crest": 12.46,
+    "width": 0.362,
+    "loudness_swing": 1.62,
+    "high_pct": 1.26,
+    "sub_pct": 10.9,
+    "peak_dbfs": -1.01,
+    "width_below_150": 0.306,
+    "centroid_power": 485.9,
+    "glue": 1.5
+   },
+   "checks": {
+    "centroid": {
+     "target": [
+      1400,
+      2200
+     ],
+     "measured": 1154.4,
+     "ok": false
+    },
+    "lufs": {
+     "target": [
+      -16,
+      -13
+     ],
+     "measured": -14.83,
+     "ok": true
+    },
+    "crest": {
+     "target": [
+      11,
+      14
+     ],
+     "measured": 12.46,
+     "ok": true
+    },
+    "width": {
+     "target": [
+      0.3,
+      0.55
+     ],
+     "measured": 0.362,
+     "ok": true
+    },
+    "loudness_swing": {
+     "target": [
+      1.3,
+      2.0
+     ],
+     "measured": 1.62,
+     "ok": true
+    }
+   },
+   "playback_lufs": -16.0,
+   "flags": [
+    "centroid"
+   ]
+  },
+  {
+   "code": "R04",
+   "name": "jarre",
+   "seed": 104,
+   "bpm": 98,
+   "mode": "dorian",
+   "duration_s": 20.0,
+   "native": {
+    "centroid": 2476.5,
+    "lufs": -15.0,
+    "crest": 12.57,
+    "width": 0.52,
+    "loudness_swing": 1.86,
+    "high_pct": 3.37,
+    "sub_pct": 19.6,
+    "peak_dbfs": -1.01,
+    "width_below_150": 0.458,
+    "centroid_power": 490.7,
+    "glue": 1.5,
+    "notch_motion": 0.469
+   },
+   "checks": {
+    "centroid": {
+     "target": [
+      1500,
+      2400
+     ],
+     "measured": 2476.5,
+     "ok": false
+    },
+    "lufs": {
+     "target": [
+      -17,
+      -14
+     ],
+     "measured": -15.0,
+     "ok": true
+    },
+    "crest": {
+     "target": [
+      12,
+      15
+     ],
+     "measured": 12.57,
+     "ok": true
+    },
+    "width": {
+     "target": [
+      0.45,
+      0.75
+     ],
+     "measured": 0.52,
+     "ok": true
+    },
+    "notch_motion": {
+     "target": [
+      0.15,
+      null
+     ],
+     "measured": 0.469,
+     "ok": true
+    }
+   },
+   "playback_lufs": -16.0,
+   "flags": [
+    "centroid"
+   ]
+  },
+  {
+   "code": "R05",
+   "name": "carpenter",
+   "seed": 105,
+   "bpm": 140,
+   "mode": "phrygian",
+   "duration_s": 20.0,
+   "native": {
+    "centroid": 1079.1,
+    "lufs": -15.0,
+    "crest": 12.73,
+    "width": 0.158,
+    "loudness_swing": 1.82,
+    "high_pct": 1.07,
+    "sub_pct": 10.9,
+    "peak_dbfs": -1.01,
+    "width_below_150": 0.12,
+    "centroid_power": 323.2,
+    "glue": 0,
+    "acf_peak_eighths": 10,
+    "accent_groups": "2+3+3+2"
+   },
+   "checks": {
+    "centroid": {
+     "target": [
+      1200,
+      1900
+     ],
+     "measured": 1079.1,
+     "ok": false
+    },
+    "lufs": {
+     "target": [
+      -16,
+      -13
+     ],
+     "measured": -15.0,
+     "ok": true
+    },
+    "crest": {
+     "target": [
+      12,
+      15
+     ],
+     "measured": 12.73,
+     "ok": true
+    },
+    "width": {
+     "target": [
+      0.1,
+      0.3
+     ],
+     "measured": 0.158,
+     "ok": true
+    },
+    "acf_peak_eighths": {
+     "target": [
+      10,
+      10
+     ],
+     "measured": 10,
+     "ok": true
+    }
+   },
+   "playback_lufs": -16.0,
+   "flags": [
+    "centroid"
+   ]
+  },
+  {
+   "code": "R06",
+   "name": "sid",
+   "seed": 106,
+   "bpm": 125,
+   "mode": "dorian",
+   "duration_s": 20.0,
+   "native": {
+    "centroid": 2658.4,
+    "lufs": -13.08,
+    "crest": 11.35,
+    "width": 0.0,
+    "loudness_swing": 2.54,
+    "high_pct": 2.59,
+    "sub_pct": 1.6,
+    "peak_dbfs": -1.01,
+    "width_below_150": 0.0,
+    "centroid_power": 640.9,
+    "glue": 2.2,
+    "v2_am_peak_hz": 49.982,
+    "v2_hilbert_am_peak_hz": 103.8,
+    "voices": 3
+   },
+   "checks": {
+    "centroid": {
+     "target": [
+      1800,
+      3000
+     ],
+     "measured": 2658.4,
+     "ok": true
+    },
+    "lufs": {
+     "target": [
+      -15,
+      -12
+     ],
+     "measured": -13.08,
+     "ok": true
+    },
+    "crest": {
+     "target": [
+      9,
+      13
+     ],
+     "measured": 11.35,
+     "ok": true
+    },
+    "width": {
+     "target": [
+      0,
+      0.05
+     ],
+     "measured": 0.0,
+     "ok": true
+    },
+    "v2_am_peak_hz": {
+     "target": [
+      48,
+      52
+     ],
+     "measured": 49.982,
+     "ok": true
+    }
+   },
+   "playback_lufs": -16.0,
+   "flags": []
+  },
+  {
+   "code": "R07",
+   "name": "ym2612",
+   "seed": 107,
+   "bpm": 150,
+   "mode": "dorian",
+   "duration_s": 20.0,
+   "native": {
+    "centroid": 4923.7,
+    "lufs": -13.36,
+    "crest": 10.45,
+    "width": 0.364,
+    "loudness_swing": 1.58,
+    "high_pct": 2.7,
+    "sub_pct": 40.3,
+    "peak_dbfs": -1.01,
+    "width_below_150": 0.046,
+    "centroid_power": 415.7,
+    "glue": 1.5,
+    "hi8k_pct": 0.615
+   },
+   "checks": {
+    "centroid": {
+     "target": [
+      2000,
+      3200
+     ],
+     "measured": 4923.7,
+     "ok": false
+    },
+    "lufs": {
+     "target": [
+      -14,
+      -11
+     ],
+     "measured": -13.36,
+     "ok": true
+    },
+    "crest": {
+     "target": [
+      9,
+      12
+     ],
+     "measured": 10.45,
+     "ok": true
+    },
+    "width": {
+     "target": [
+      0.2,
+      0.5
+     ],
+     "measured": 0.364,
+     "ok": true
+    },
+    "hi8k_pct": {
+     "target": [
+      1.0,
+      null
+     ],
+     "measured": 0.615,
+     "ok": false
+    }
+   },
+   "playback_lufs": -16.0,
+   "flags": [
+    "centroid",
+    "hi8k_pct"
+   ]
+  },
+  {
+   "code": "R08",
+   "name": "outer-wilds",
+   "seed": 108,
+   "bpm": 84,
+   "mode": "mixolydian",
+   "duration_s": 20.0,
+   "native": {
+    "centroid": 3765.1,
+    "lufs": -19.01,
+    "crest": 16.64,
+    "width": 0.483,
+    "loudness_swing": 2.67,
+    "high_pct": 19.37,
+    "sub_pct": 18.7,
+    "peak_dbfs": -1.01,
+    "width_below_150": 0.518,
+    "centroid_power": 925.6,
+    "glue": 0
+   },
+   "checks": {
+    "centroid": {
+     "target": [
+      1600,
+      2600
+     ],
+     "measured": 3765.1,
+     "ok": false
+    },
+    "lufs": {
+     "target": [
+      -19,
+      -16
+     ],
+     "measured": -19.01,
+     "ok": false
+    },
+    "crest": {
+     "target": [
+      15,
+      19
+     ],
+     "measured": 16.64,
+     "ok": true
+    },
+    "width": {
+     "target": [
+      0.4,
+      0.7
+     ],
+     "measured": 0.483,
+     "ok": true
+    },
+    "loudness_swing": {
+     "target": [
+      2.0,
+      null
+     ],
+     "measured": 2.67,
+     "ok": true
+    }
+   },
+   "playback_lufs": -18.27,
+   "flags": [
+    "centroid",
+    "lufs"
+   ]
+  },
+  {
+   "code": "R09",
+   "name": "ftl",
+   "seed": 109,
+   "bpm": 92,
+   "mode": "lydian",
+   "duration_s": 20.0,
+   "native": {
+    "centroid": 2720.4,
+    "lufs": -17.53,
+    "crest": 15.0,
+    "width": 0.57,
+    "loudness_swing": 2.35,
+    "high_pct": 29.21,
+    "sub_pct": 3.6,
+    "peak_dbfs": -1.01,
+    "width_below_150": 0.476,
+    "centroid_power": 1616.8,
+    "glue": 0,
+    "distinct_chords": 3
+   },
+   "checks": {
+    "centroid": {
+     "target": [
+      1700,
+      2700
+     ],
+     "measured": 2720.4,
+     "ok": false
+    },
+    "lufs": {
+     "target": [
+      -18,
+      -15
+     ],
+     "measured": -17.53,
+     "ok": true
+    },
+    "crest": {
+     "target": [
+      14,
+      18
+     ],
+     "measured": 15.0,
+     "ok": true
+    },
+    "width": {
+     "target": [
+      0.5,
+      0.8
+     ],
+     "measured": 0.57,
+     "ok": true
+    },
+    "distinct_chords": {
+     "target": [
+      3,
+      3
+     ],
+     "measured": 3,
+     "ok": true
+    }
+   },
+   "playback_lufs": -16.78,
+   "flags": [
+    "centroid"
+   ]
+  },
+  {
+   "code": "R10",
+   "name": "signalis",
+   "seed": 110,
+   "bpm": 60,
+   "mode": "locrian",
+   "duration_s": 20.0,
+   "native": {
+    "centroid": 5897.0,
+    "lufs": -19.6,
+    "crest": 15.34,
+    "width": 0.519,
+    "loudness_swing": 2.53,
+    "high_pct": 1.15,
+    "sub_pct": 32.5,
+    "peak_dbfs": -0.97,
+    "width_below_150": 0.481,
+    "centroid_power": 484.0,
+    "glue": 0,
+    "bed_only_pct": 22.5
+   },
+   "checks": {
+    "centroid": {
+     "target": [
+      600,
+      1200
+     ],
+     "measured": 5897.0,
+     "ok": false
+    },
+    "lufs": {
+     "target": [
+      -22,
+      -18
+     ],
+     "measured": -19.6,
+     "ok": true
+    },
+    "crest": {
+     "target": [
+      15,
+      20
+     ],
+     "measured": 15.34,
+     "ok": true
+    },
+    "width": {
+     "target": [
+      0.3,
+      0.6
+     ],
+     "measured": 0.519,
+     "ok": true
+    },
+    "sub_pct": {
+     "target": [
+      20,
+      40
+     ],
+     "measured": 32.5,
+     "ok": true
+    }
+   },
+   "playback_lufs": -18.9,
+   "flags": [
+    "centroid"
+   ]
+  },
+  {
+   "code": "R11",
+   "name": "cyber",
+   "seed": 111,
+   "bpm": 95,
+   "mode": "phrygian",
+   "duration_s": 20.0,
+   "native": {
+    "centroid": 4174.7,
+    "lufs": -12.43,
+    "crest": 9.2,
+    "width": 0.351,
+    "loudness_swing": 1.4,
+    "high_pct": 3.11,
+    "sub_pct": 51.2,
+    "peak_dbfs": -1.01,
+    "width_below_150": 0.045,
+    "centroid_power": 433.7,
+    "glue": 1.8,
+    "bass_odd_even": 21.253
+   },
+   "checks": {
+    "centroid": {
+     "target": [
+      1300,
+      2200
+     ],
+     "measured": 4174.7,
+     "ok": false
+    },
+    "lufs": {
+     "target": [
+      -13,
+      -10
+     ],
+     "measured": -12.43,
+     "ok": true
+    },
+    "crest": {
+     "target": [
+      8,
+      11
+     ],
+     "measured": 9.2,
+     "ok": true
+    },
+    "width": {
+     "target": [
+      0.25,
+      0.5
+     ],
+     "measured": 0.351,
+     "ok": true
+    },
+    "bass_odd_even": {
+     "target": [
+      2.0,
+      null
+     ],
+     "measured": 21.253,
+     "ok": true
+    }
+   },
+   "playback_lufs": -16.0,
+   "flags": [
+    "centroid"
+   ]
+  },
+  {
+   "code": "R12",
+   "name": "darksynth",
+   "seed": 112,
+   "bpm": 118,
+   "mode": "aeolian",
+   "duration_s": 20.0,
+   "native": {
+    "centroid": 6997.9,
+    "lufs": -11.69,
+    "crest": 8.65,
+    "width": 0.441,
+    "loudness_swing": 1.32,
+    "high_pct": 5.43,
+    "sub_pct": 55.1,
+    "peak_dbfs": -1.01,
+    "width_below_150": 0.046,
+    "centroid_power": 751.8,
+    "glue": 3.0,
+    "pad_duck_db": 6.606
+   },
+   "checks": {
+    "centroid": {
+     "target": [
+      1600,
+      2600
+     ],
+     "measured": 6997.9,
+     "ok": false
+    },
+    "lufs": {
+     "target": [
+      -12,
+      -9
+     ],
+     "measured": -11.69,
+     "ok": true
+    },
+    "crest": {
+     "target": [
+      8,
+      11
+     ],
+     "measured": 8.65,
+     "ok": true
+    },
+    "width": {
+     "target": [
+      0.4,
+      0.7
+     ],
+     "measured": 0.441,
+     "ok": true
+    },
+    "pad_duck_db": {
+     "target": [
+      6,
+      10
+     ],
+     "measured": 6.606,
+     "ok": true
+    },
+    "width_below_150": {
+     "target": [
+      null,
+      0.05
+     ],
+     "measured": 0.046,
+     "ok": true
+    }
+   },
+   "playback_lufs": -16.0,
+   "flags": [
+    "centroid"
+   ]
+  },
+  {
+   "code": "R13",
+   "name": "sophie",
+   "seed": 113,
+   "bpm": 130,
+   "mode": "ionian",
+   "duration_s": 20.0,
+   "native": {
+    "centroid": 6294.4,
+    "lufs": -15.96,
+    "crest": 10.84,
+    "width": 0.216,
+    "loudness_swing": 385188390.89,
+    "high_pct": 5.76,
+    "sub_pct": 86.2,
+    "peak_dbfs": -1.01,
+    "width_below_150": 0.035,
+    "centroid_power": 506.0,
+    "glue": 2.5,
+    "silence_pct": 10.965,
+    "gesture_s": 9.69
+   },
+   "checks": {
+    "centroid": {
+     "target": [
+      1800,
+      3500
+     ],
+     "measured": 6294.4,
+     "ok": false
+    },
+    "lufs": {
+     "target": [
+      -12,
+      -9
+     ],
+     "measured": -15.96,
+     "ok": false
+    },
+    "crest": {
+     "target": [
+      12,
+      16
+     ],
+     "measured": 10.84,
+     "ok": false
+    },
+    "width": {
+     "target": [
+      0.1,
+      0.35
+     ],
+     "measured": 0.216,
+     "ok": true
+    },
+    "loudness_swing": {
+     "target": [
+      4.0,
+      null
+     ],
+     "measured": 385188390.89,
+     "ok": true
+    }
+   },
+   "playback_lufs": -16.0,
+   "flags": [
+    "centroid",
+    "lufs",
+    "crest"
+   ]
+  },
+  {
+   "code": "R14",
+   "name": "hyperpop",
+   "seed": 114,
+   "bpm": 160,
+   "mode": "lydian",
+   "duration_s": 20.0,
+   "native": {
+    "centroid": 5467.6,
+    "lufs": -10.65,
+    "crest": 7.29,
+    "width": 0.274,
+    "loudness_swing": 1.16,
+    "high_pct": 3.86,
+    "sub_pct": 60.7,
+    "peak_dbfs": -0.92,
+    "width_below_150": 0.024,
+    "centroid_power": 589.1,
+    "glue": 0,
+    "clip_pct": 2.236
+   },
+   "checks": {
+    "centroid": {
+     "target": [
+      2500,
+      4000
+     ],
+     "measured": 5467.6,
+     "ok": false
+    },
+    "lufs": {
+     "target": [
+      -9,
+      -6
+     ],
+     "measured": -10.65,
+     "ok": false
+    },
+    "crest": {
+     "target": [
+      5,
+      8
+     ],
+     "measured": 7.29,
+     "ok": true
+    },
+    "width": {
+     "target": [
+      0.4,
+      0.8
+     ],
+     "measured": 0.274,
+     "ok": false
+    },
+    "clip_pct": {
+     "target": [
+      0.5,
+      3.0
+     ],
+     "measured": 2.236,
+     "ok": true
+    }
+   },
+   "playback_lufs": -16.0,
+   "flags": [
+    "centroid",
+    "lufs",
+    "width"
+   ]
+  }
+ ]
+}
