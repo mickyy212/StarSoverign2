@@ -1,11 +1,12 @@
 # RESUME.md — fast start (index only). If this file and `handoff.md` disagree, **handoff.md wins.**
-Refreshed 2026-12-12 23:45 · `claude-2026-12-12-2345` · refresh at every CHAT CLOSE (protocol step 2). Read this, not the whole repo.
+Refreshed 2026-12-13 00:05 · `claude-2026-12-13-0005` · refresh at every CHAT CLOSE (protocol step 2). Read this, not the whole repo.
 
-**Heads:** `main` `e08e4fa` · `handoff` (this push) · `art` `6349414` · `story-writer` `a8896c3`. If `git ls-remote` shows other heads,
+**Heads:** `main` `e08e4fa` · `handoff` (this push; review commit `e471946`) · `art` `6349414` · `story-writer` `a8896c3`. If `git ls-remote` shows other heads,
 read handoff.md header + FILE OWNERSHIP + INBOX + newest CHANGELOG entry before anything else.
 **Game state:** `index.html` on `main` = `7ed39fb5c538` (1,453,207 B). Empire-bug fix (DOCKET 1.1) has NOT landed. Live host = GitHub Pages.
 
 ## Next action
+0. Ask CQ-35 first (one question).
 1. ~~Build #2 (CQ-17)~~ DONE 12-13: all 14 screens approved for one large illustration each → DOCKET 2.6; CQ-35 (turn-event count) open.
 2. Next: #3 CQ-13 banner (18 coins, >10% warning; confirm "AI agent test" = 3-blind-judge 8+ bar first), #4 CQ-10 viewer rebuild (15 coins).
 

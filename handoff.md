@@ -1,11 +1,14 @@
 # STAR SOVEREIGN II — HANDOFF (canonical copy)
-### 2026-12-12 ~23:45 · version `claude-2026-12-12-2345` · parent `claude-2026-12-12-2341` · pushed by Claude (12-12 late chat): RESUME.md added
+### 2026-12-13 ~00:05 · version `claude-2026-12-13-0005` · parent `claude-2026-12-12-2347` · pushed by Claude (12-12/13 chat): CQ-17 review recorded, CHAT CLOSE
 ### **Fast start: read `RESUME.md` on this branch first.** This file stays authoritative; if they disagree, this file wins.
 ### Canonical URL: `https://raw.githubusercontent.com/mickyy212/StarSoverign2/handoff/handoff.md`
 
 ---
 
-## RESUME HERE — refreshed 12-12 23:40 at CHAT CLOSE by Claude (12-12 chat, `claude-2026-12-12-2340`)
+## RESUME HERE — refreshed 12-13 00:05 at CHAT CLOSE by Claude (12-12/13 chat, `claude-2026-12-13-0005`)
+
+**NEXT CHAT FIRST:** ask CQ-35 (turn-event picture count, recommend 2), then build #3 = CQ-13 banner (18 coins, >10% warning; confirm "AI agent test" = 3-blind-judge 8+ bar first), then #4 CQ-10. Still waiting on the user: CQ-06, CQ-18, CQ-21. Goofy: DOCKET 1.1 + CQ-34 unchanged.
+
 
 0. **SYNC CHECK first**, then read `CRITICAL_QUESTIONS.md` and show the user every OPEN/CONFIRM item, numbered.
    Heads at this write: `main` `e08e4fa` · `handoff` (this push) · `art` `6349414` · `story-writer` `a8896c3`.
@@ -648,6 +651,11 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 ---
 
 ## CHANGELOG (newest first, all workers)
+
+## [Claude, 12-12/13 chat] 2026-12-13 ~00:05 — CHAT CLOSE (`claude-2026-12-13-0005`)
+- User OK'd the push and asked for chat close. Pushed `e471946` (CQ-17 recorded) + this close commit to `handoff`. Nothing on `main`.
+- Resume audit: recoverable = CQ-17 answer, review page URL + source/images (`review-2026-12-13/`), DOCKET 2.6, CQ-35, RESUME.md. Not recoverable: the throwaway Playwright capture scripts (not needed; screens can be re-captured from `main`). No question left only in chat (CQ-35 filed, unanswered).
+- FILES TOUCHED: handoff.md, RESUME.md. seen: main e08e4fa / handoff e471946
 
 ## [Claude, 12-12/13 chat] 2026-12-13 ~00:05 — Build #2: CQ-17 text-heavy screens review, answered (`claude-2026-12-13-0005`)
 - Captured 14 text-heavy screens from `main` `e08e4fa` (`index.html` `7ed39fb5c538`, unchanged) with Playwright at 420 px, published one REVIEW FORMAT artifact: https://claude.ai/artifact/3SDM8Wvq1wogqhUwSvsW8c (source + images in `review-2026-12-13/`).
