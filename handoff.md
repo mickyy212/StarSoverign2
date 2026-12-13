@@ -668,6 +668,14 @@ is used by `nightfall.html`. `__FONT__` in `index.html` is a runtime placeholder
 
 ## CHANGELOG (newest first, all workers)
 
+## [Claude: music-system worker] 2026-12-13 ~13:14 — Edge of the Void menu wired into the game (CQ-41 = 1 Approve) (`musicsys-2026-12-13-1310`)
+FILES TOUCHED: `main`: `index.html` only — one block `<!--MENU-VOID-BEGIN … END-->` before `</body>` = `synth-study`
+`soundtrack/music-system/engine.js` + `menu-preview/menu-mod.js` (header comments updated only). index.html 7ed39fb5c538 (1,453,207 B) →
+b0b485b5ddc6 (1,505,124 B). `handoff`: this entry, CQ file, RESUME. DOCKET 1.1 empire fix still NOT in; this change does not touch it.
+TESTED headless (1280×800 + 390×844): name → rules popup → menu; void canvas on, intro box hidden, chip "Tap to play music" → "Music on";
+Play → void off, chip hidden; no page errors (only local-server 501s for online POSTs). Other music placements stay unplaced until CQ-39.
+seen: main e08e4fa / handoff e59924c
+
 ## [Claude: music-system worker] 2026-12-13 ~13:08 — Agent ownership removed (CQ-42) (`musicsys-2026-12-13-1308`)
 FILES TOUCHED: `handoff`: `handoff.md` (header, RESUME HERE item 4, FILE OWNERSHIP → removed with history kept, SYNC CHECK steps 1/3/4/6,
 this entry), `RESUME.md`, `CRITICAL_QUESTIONS.md` (CQ-42 answered, CQ-41 reframed, CQ-06 narrowed), `DOCKET.md` (owners line). No site file touched.
