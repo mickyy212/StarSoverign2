@@ -10,3 +10,4 @@ Before doing anything in this repo, read `AI_TOOLKIT/START_HERE.md` and follow i
 
 ## Changelog
 - 2026-12-13 14:35 · Claude · `alex-2026-12-13-1435`: added this file so every session loads the rules and lean mode automatically.
+- 2026-12-21 · Claude · `claude-2026-12-21-2035`: AI_TOOLKIT/START_HERE.md: corrected the out-of-date "Audio: None" row.

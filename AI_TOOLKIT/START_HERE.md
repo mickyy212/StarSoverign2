@@ -39,7 +39,7 @@ This folder is for any future Claude session that works on Star Sovereign II art
 | Server | Netlify Functions in `netlify/functions/` (`scores`, `systems`, `tick`, `nightfall` + `_shared/`), storing data in Netlify Blobs. The only dependency is `@netlify/blobs`. |
 | Image files | **None**, apart from `icon-192.png` and `icon-512.png`. All game art is drawn by code. |
 | Font | `SovereignPixel.ttf` (a custom pixel font). There is also one `Chakra Petch` fallback. |
-| Audio | **None.** There's no `AudioContext`, no `<audio>` tags and no sound files. |
+| Audio | Background music only, generated live with WebAudio (`SS-MUSIC` block in `index.html`, in since 12-13). Sound effects were rejected. |
 | Saves | `localStorage` (61 uses in `index.html`). Never rename these keys. |
 
 ### How art is made in the code (keep doing it this way)
