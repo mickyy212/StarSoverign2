@@ -22,18 +22,8 @@
 
 ---
 
-## STANDING RULES (unchanged, still outrank any task)
-
-**ART RULE.** No art change enters the main game without the user's explicit approval **naming the item**.
-All art work is **EXPERIMENT ONLY** by default. Do not edit `site/index.html` or any `site/` file for art.
-Deliver as standalone artifacts or clips, BEFORE first, and wait. Approval can be revoked.
-
-Short replies. Number every question and option. One question at a time. Rate Opus need (1-5) + ETA before any
-build; ask before anything over ~4 min. Show a recording whenever an animation changes. BEFORE first in every
-comparison. Review artifacts show only items still needing approval. Send the site zip + handoff bundle after each
-change. Time-dated changelog with files touched. Say when a new chat would save usage.
-
----
+## RULE
+- Ask the user before pushing anything to GitHub.
 
 ## THE REQUEST AS IT NOW STANDS
 
