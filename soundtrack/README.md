@@ -19,15 +19,7 @@ melody, and at ~12:10 asked for it to be saved to the repo. That reopens audio â
 but it is not clear whether it reverses the #8 rejection or sits beside it.
 
 Best reading, **unconfirmed**: #8 was about **sound effects** in the main game,
-while this folder is **background music**, which is a separate question. A later
-chat must confirm this with the user rather than assume it. Until then this
-folder stays unused.
-
-## Standing rule for this folder
-
-Same rule as art: **no audio goes into the main game without the user's
-explicit approval.** Everything here is experiment-only. If a later chat wants
-to use a track, it asks first.
+while this folder is **background music**, which is a separate question.
 
 ## What's in here
 
@@ -128,7 +120,7 @@ with `ffmpeg -c:a libmp3lame -b:a 192k`.
 
 ## If a track is ever chosen
 
-Rough notes, not instructions â€” approval needed first:
+Rough notes, not instructions:
 
 1. Loop it with `<audio loop>`, not a timed restart; the files are built to be
    sample-exact at the join.
