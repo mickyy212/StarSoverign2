@@ -28,28 +28,5 @@ read the newest CHANGELOG entry in handoff.md before anything else.
 - CQ-33 Build order: #2 done 12-13 → #3 → #4 (this file's Next action).
 - CQ-34 Goofy's account publishes the CQ-24 writer (`story-writer/live/index.html` `25622d5b575c`) to artifact EodeQqiDu6iRuPHkYVZkgB.
 
-## Hard rules (one line each; detail in handoff.md STANDING RULES)
-- SYNC CHECK: `git ls-remote` at chat start and before any push; a moved head → pull it, read newest CHANGELOG + CQ file.
-- Push only on the user's OK (CHAT CLOSE counts as OK for docs on `handoff`). Never force-push; merge a divergent remote.
-- ONE AGENT AT A TIME (user 12-13 13:41); the user will say ahead of time before running several again → then agree a split.
-- NO OWNERSHIP (CQ-42, 12-13 13:08): all dev runs on Claude; any worker edits any file, `index.html` included. Main game stays as is; no DLC feature in the main game.
-- ART RULE (covers audio): nothing enters the game without approval naming the item; experiment only; BEFORE first; GIF if it moves.
-- REVIEW FORMAT: anything the user must see = one artifact, Approve/Reject/Change + notes + Copy my answers; record answers in one update.
-- CRITICAL_QUESTIONS.md is the only question store: file every new question the same turn; never delete; next free CQ id (next = CQ-43).
-- CHAT CLOSE PROTOCOL when the user ends a chat: push all, update handoff + RESUME.md, file CQs, resume audit, new-chat prompt.
-- No routine file delivery: push, then give branch + commit. Zip only on ask or if the repo is unreachable (SITE ZIP FORMAT).
-- Netlify builds paused on purpose: never re-enable; verify on Pages. Online features can't be live-tested now.
-- Site files on `handoff` are a frozen snapshot: never build, diff or deploy from them.
-- Coin mode on: silent unless ≥5% of 5-hour limit (≈8.4 coins) or ≥5 min → estimate/ETA + typed `Continue? yes / no`.
-- BIG-TASK LIST (12-13): several tasks each ≥5% → number them 1. cheapest → last most expensive, each with coins, % of limit, ETA range.
-- Short replies; number every question and option; one question at a time.
-- Every change: CHANGELOG entry (worker, build id, FILES TOUCHED). No paid tools, keys or `.env`.
-
-## Before doing X, read handoff.md section Y
-- Art or UI visuals → STANDING RULES: REVIEW FORMAT + ART RULE; `AI_TOOLKIT/START_HERE.md` §3 (Sovereign Pixel identity).
-- Any push → HOW TO SYNC (3 lines).
-- Audio / soundtrack → ART RULE (audio clause, CQ-22) + `soundtrack/README.md` on `main`; CQ-21/29/30/32.
-- Empire-bug fix → URGENT QUESTIONS item 1 + HISTORY (old INBOX "→Alex, from Goofy, 12-09 22:20").
-- Story writer → `story-writer/INDEX.md` (never rebuild from `build.py`); DOCKET 3.2.
-- Moving an artifact file into the repo → MOVING AN ARTIFACT FILE (use `read_file` with `paths` plural).
-- Ending a chat → CHAT CLOSE PROTOCOL (includes the new-chat prompt template).
+## Rule
+- Ask the user before pushing anything to GitHub.

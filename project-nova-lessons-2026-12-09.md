@@ -1,4 +1,7 @@
 # PROJECT NOVA — LESSONS LEARNED FROM STAR SOVEREIGN II
+
+> Kept as reference. Rules described below no longer apply; the only rule is to ask the user before pushing to GitHub.
+
 ### Handoff v1 · 2026-12-09 · produced by **Claude: Goofy**
 ### Status: Nova is untitled, repo not yet created. Star Sovereign II is **NOT** abandoned.
 

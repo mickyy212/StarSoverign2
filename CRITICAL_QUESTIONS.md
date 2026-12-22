@@ -5,16 +5,6 @@
 
 **This file is the only place open questions for the user are stored.** Chat, handoff zips and docs are copies, never the record.
 
-## RULES (both workers, always)
-1. **Never delete a question.** When it's answered, move it to ANSWERED with the date, the user's words (short) and what happened.
-2. **File every new question here in the same turn you ask it in chat.** Give it the next free `CQ-` number. Numbers are never reused.
-3. **Read this file during every SYNC CHECK** (handoff STANDING RULES). If a question touches your task, ask the user before you build.
-4. Each question records: when it was asked, who asked, who it blocks, and any recommendation. Status is one of: **OPEN** (ask) ·
-   **HOLD** (the user said don't ask yet) · **CONFIRM** (we think it's settled, but the user never said so).
-5. When showing the user "current critical questions", show every OPEN and CONFIRM item, numbered by CQ id.
-6. **Anything the user must SEE to decide goes through the REVIEW FORMAT** (handoff STANDING RULES): one artifact, Approve / Reject /
-   Change per item, answers recorded here only after the whole review comes back.
-
 ---
 
 ## OPEN

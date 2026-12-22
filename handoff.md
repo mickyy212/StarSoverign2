@@ -25,36 +25,7 @@ stale Netlify deploys (see CLOSED, 16:19). Do not repeat that with this branch.
 ## HOW TO SYNC (simplified 12-13 13:40; old protocol in HISTORY)
 - Clone: `add_repo` (access `push`), then `git clone --depth 1 [--branch <b>] https://github.com/mickyy212/starsoverign2 <dir>`; fetch other branches with `--depth N`.
 - Push: `git -c push.negotiate=true push origin HEAD:<branch>`, only on the user's OK.
-- Divergent remote → fetch, merge, push again. Never force-push.
-
----
-
-## FILE OWNERSHIP — REMOVED (user 12-13 13:08, CQ-42)
-
-**Ownership no longer exists as a concept for agents.** User: "Remove all ownership. All dev is currently running on you —
-remove ownership as a concept for agents." There are no claims, no owners, no "propose in the INBOX instead of editing".
-All development runs in Claude chats; any Claude worker may edit any file, `index.html` on `main` included. What still applies:
-SYNC CHECK before editing/pushing, merge (never force-push) on divergence, CHANGELOG every change, ART RULE (nothing enters
-the game without the user's approval naming the item), push only on the user's OK. Worker names ("Goofy", "Alex",
-"music-system worker") are now just labels in the history, not owners. Former table kept for the record only:
-
-<details><summary>History (obsolete)</summary>
-
-A worker claims a file before editing it and releases it in the changelog when the work lands or is dropped.
-If a file is claimed, the other worker does not touch it — propose the change in the INBOX instead.
-
-| file | owner | since | for |
-|---|---|---|---|
-| `site/index.html` | **Claude:Goofy** | 12-10 12:02 | empire re-base onto `5d88e0f` + `header()` `emp` follow-up + dead `R3.detente` `detenteScene()` + ending-viewer bugs (split OK'd by the user 12-10 ~12:00) |
-| everything else | unclaimed | — | — |
-
-**Claimed 12-10 12:02 [Goofy].** Alex: do not touch `index.html` until the CHANGELOG records the release.
-**[Goofy 12-11 13:50] CLAIM BREACH, logged not disputed:** Alex edited claimed `index.html` at 12-10 13:05 (`b6ec664`,
-one `<script src="offline.js">` line). Harmless, kept. Claim STILL HELD by Goofy for Phase 1.1/1.4/3.3; re-base on `92440c0`. Propose changes in the INBOX.
-
----
-
-</details>
+- Divergent remote → fetch, merge, push again.
 
 ---
 
@@ -71,18 +42,6 @@ one `<script src="offline.js">` line). Harmless, kept. Claim STILL HELD by Goofy
 | **Version** | `alex-2026-12-09-2250` |
 | **Parents** | `goofy-2026-12-09-2224` (branch `handoff`, commit `0d53d07`); Alex only added entries, nothing of Goofy's changed |
 | **Model** | Claude Opus 5.5 |
-
-**STANDING POLICY — WORKER LABELLING (user, 12-09 15:51 to Alex, 16:21 to Goofy). NO EXCEPTIONS.**
-- Every handoff carries this block and a `<worker>-<date>-<time>` version id (e.g. `alex-2026-12-09-1630`).
-  Alex's earlier `ALEX-A1` id is retired; it is the same build as `alex-2026-12-09-1555`.
-- Every changelog entry is prefixed `[Alex]`, `[Goofy]` or `[user]`. Never strip or rewrite another
-  worker's attribution.
-- Every handoff carries the **file fingerprint table** (bytes + first 12 of SHA-256), refreshed each build.
-  Same hash = same file, whoever made it.
-- `site/README.md` "Build version" names the current version id.
-- **Merging:** sort changelogs by time across workers; compare fingerprints file by file. If both workers
-  changed the same file since their last shared version, stop and ask the user which wins. Record the
-  merge in the MERGE LOG with both parent ids.
 
 ### MERGE LOG
 - **17:30 [Alex]** merged `goofy-2026-12-09-1722` (git clone of `handoff`) + `alex-2026-12-09-1715`. No site/ conflict: neither worker
@@ -121,22 +80,9 @@ Upload it with the root upload button (README lives at the repo root).
 
 ## URGENT QUESTIONS — ALWAYS SHOW BEFORE GITHUB
 
-> **[Goofy 12-11 13:58] POLICY CHANGE: NO ROUTINE FILE DELIVERY.** The user no longer wants the site zip or a handoff
-> file after each change — the repo is the delivery mechanism. Send files **only** on an explicit ask, or if the repo is
-> unreachable (then use the SITE ZIP FORMAT and say why). Full rule in STANDING RULES.
-
-> **[Goofy 12-10 12:20] NEW HARD RULE: CHAT CLOSE PROTOCOL** (STANDING RULES). When the user says they are ending a chat,
-> both workers must push everything, update this handoff, file every open question as a CQ, audit what is recoverable, and hand
-> the user a ready-to-paste new-chat prompt. It is a command, not small talk. Never ask whether they want it.
-
-> **[Goofy 12-10 12:15] NEW: `soundtrack/` is on `main`, experiment-only and unused.** Audio now follows the art rule —
-> nothing enters the main game without the user's explicit approval. **CQ-20 flags a conflict with the 12-10 00:32
-> rejection of preview #8 "sound"**; CQ-21 is which of 7 tracks, CQ-22 is whether to make the audio rule official.
-> None of this touches `index.html` or the empire-bug hold.
-
 > **[Alex 12-10 12:20] The canonical list of open questions is now `CRITICAL_QUESTIONS.md` on this branch** (user: "make sure there's a better
 > persistent storage of them, in the repo itself"). It holds 18 open/hold/confirm items, including 3 that were LOST from this file
-> (CQ-07, CQ-08, CQ-09). The items below are kept for context. **Add new questions to that file, never only here.**
+> (CQ-07, CQ-08, CQ-09). The items below are kept for context.
 
 > **[Goofy 12-11 13:52] HOSTING IS SETTLED (user 12-11 13:49). READ THIS BEFORE ANY DEPLOY OR LIVE CHECK.**
 > **Netlify is still up but its BUILDS ARE PAUSED on purpose** (saving Netlify credits while the game is under construction).
@@ -144,7 +90,7 @@ Upload it with the root upload button (README lives at the repo root).
 > only host that reflects `main`.** Consequences both workers must honour: (a) after a push to `main`, verify on **Pages**, not
 > Netlify; (b) the Netlify Functions (`/api/scores`, Systems, Nightfall) are the frozen copy, and on Pages `offline.js` stubs
 > them with the "under construction" toast — so **online features cannot be live-tested on either host right now**;
-> (c) **never re-enable Netlify builds without asking.** CQ-27 and CQ-28 are ANSWERED.
+> CQ-27 and CQ-28 are ANSWERED.
 
 > **[Goofy 12-11 13:50] The game is now ALSO on GitHub Pages**, and `main` carries a static-host mode that no
 > handoff recorded until this entry. Nothing destructive: Netlify untouched, `netlify.toml` unchanged, `offline.js` is a
@@ -197,83 +143,9 @@ Upload it with the root upload button (README lives at the repo root).
 
 ---
 
-## STANDING RULES (still outrank any task)
+## RULE
 
-**SYNC CHECK (simplified 12-13 13:40).** `git ls-remote https://github.com/mickyy212/starsoverign2` at chat start and right before any push.
-If a head moved, pull it before editing; read the newest CHANGELOG entry and `CRITICAL_QUESTIONS.md`. File every new user question there the same turn.
-Push rejected as divergent → fetch, merge, push again. Never force-push. Every change gets a CHANGELOG entry (worker, build id, FILES TOUCHED).
-
-**CHAT CLOSE PROTOCOL — HARD RULE (user 12-10 12:19). Both workers. No exceptions.**
-Trigger: the user says in any words that they are ending, leaving, closing or deleting this chat, or moving to a new one
-("I'm done", "picking this up in a new chat", "can I delete this chat", "ending here"). Treat it as a command, not small talk.
-Run these five steps BEFORE replying with anything else. Do not ask whether they want it — they always do.
-1. **PUSH EVERYTHING.** No work-in-progress may exist only in the chat. Files, decisions, links, artifact URLs, source URLs,
-   numbers the user would otherwise have to re-derive — all into the repo. If something cannot be pushed, say so plainly.
-2. **UPDATE THE HANDOFF.** New CHANGELOG entry (dated, worker-attributed, FILES TOUCHED listed), bump the header version,
-   and refresh `RESUME.md` (heads, next action, one line per OPEN/CONFIRM CQ, rules). RESUME.md is the only resume note.
-3. **FILE THE QUESTIONS.** Every unanswered question from the chat goes into `CRITICAL_QUESTIONS.md` with the next free CQ id —
-   including questions the user did not answer, and conflicts with earlier decisions. A question only in chat is a lost question.
-4. **RESUME AUDIT.** State explicitly what IS recoverable from the repo and what IS NOT. Never claim a clean handoff without
-   checking. If a gap exists, close it in the same turn rather than reporting it.
-5. **HAND OVER A NEW-CHAT PROMPT.** Give the user a ready-to-paste block, in a fenced code box, naming the worker role. Template below. The user should not have to write it or remember any context themselves.
-
-```
-NEW CHAT PROMPT TEMPLATE — fill in and hand to the user verbatim, in a code box
-
-Star Sovereign II — resuming work. You are Claude: <worker role>.
-
-First, sync: add_repo mickyy212/StarSoverign2 (push access), then
-  git clone --depth 1 --branch handoff https://github.com/mickyy212/starsoverign2 sov-handoff
-Read RESUME.md on that branch first (handoff.md wins if they disagree), then CRITICAL_QUESTIONS.md on the same branch and show me every OPEN/CONFIRM item, numbered.
-
-Last chat (<date time>, <worker>) left off here:
-  DONE: <one line>
-  ON MAIN: <commit hashes + what they are>
-  NOT DONE / NEXT: <one line>
-  BLOCKED ON ME: <CQ ids, or "nothing">
-
-Start with: <the single next action>
-```
-
-**REVIEW FORMAT — standing rule (user 12-10 12:25, "typical review format").** Whenever the user must SEE something to decide
-(art previews, endings, mockups, colours), put ALL of it in **one artifact** for that review round: each item gets its CQ id, a short
-context line, the preview, **Approve / Reject / Change** buttons and a notes box, plus a **Copy my answers** button that gives one
-paste-back message. **Do not write the user's responses to the repo until the whole review comes back; then record them all in one
-update** (CRITICAL_QUESTIONS + DOCKET + handoff). Change = file a follow-up CQ with the user's note.
-
-**ACCESS (user 12-10 12:25).** The user has both a desktop with Claude Code and Chrome. Ask for desktop or Chrome access when it
-would genuinely help; don't assume it.
-
-**MOVING AN ARTIFACT FILE INTO THE REPO (user 12-10 12:47, after CQ-26). Both workers.**
-A worker CAN put a large artifact file straight into the repo. **Do not ask the user to hand-carry it, and do not call it blocked.**
-- **Use `read_file` with `paths` (PLURAL, an array)**, even for one file. It saves each file to disk as a resource, unwrapped, so the
-  bytes never pass through a reply. Cost is a ~100-token summary. Then `cp` it into the tree, verify, commit.
-- **Never use `path` (singular) for this.** It prints the file into the reply: a 3.2 MB file is ~800k tokens in and more than one reply
-  can emit, so it fails. This is the mistake that produced CQ-26.
-- **Always verify before committing:** `sha256sum` the copy against the hash `list_files`/`read_file` reported, and check the byte count.
-  A silently truncated 3.2 MB file pushed as "the live writer" is worse than no file. CQ-26's copy matched `1293ab817d78` exactly.
-- **The cap is 4,194,304 bytes** (`paths` total; `max_bytes` can raise a non-text file to that). **Only above that cap** is the user's
-  manual transfer needed — they download from the artifact (`downloads` capability) and hand it to a worker chat, naming the worker.
-- **Publishing back needs the account that owns the artifact.** Keep all the artifact's capabilities on any republish.
-- Reporting a size limit as if it were a permission rule is itself the error here. Say which limit, and whether a route around it exists.
-
-**ART RULE (also covers AUDIO, CQ-22 12-10).** No art or audio change enters the main game without the user's explicit approval **naming the item**.
-All art work is **EXPERIMENT ONLY** by default. Do not edit `site/index.html` or any `site/` file for art.
-Deliver as standalone artifacts or clips, BEFORE first, and wait. Approval can be revoked.
-
-**NO ROUTINE FILE DELIVERY — POLICY CHANGE (user, 12-11 13:57). SUPERSEDES the 12-09 "send after each change" rule.**
-The repo is now fully integrated, so **the repo is the delivery mechanism.** Both workers:
-- **Do NOT send the site zip or a handoff file after a change.** Push to the repo and give the user the branch/commit instead.
-- **Send files only when (a) the user explicitly asks for a backup or a file, or (b) the repo is unreachable** — a push that
-  cannot be made, a clone or fetch that fails. Then fall back to the format below, and say plainly why you are sending it.
-- The user asks explicitly when they want a backup. Do not offer one every turn.
-
-**SITE ZIP (only when the user asks, or the repo is unreachable):** `star-sovereign-site.zip`, one `site/` folder holding every file on `main`, never partial; name any missing or changed file in the reply.
-
-**FILE NAMING (user, 12-09 15:30).** Short, plain, lowercase-with-hyphens. Dates only on handoff files.
-
-Short replies. Number every question and option. One question at a time. **Coin mode** (`enable coin mode` / `disable coin mode`; **on by default** since user 12-12 23:15, no need to type it; replaces the Opus 1–5 rating, ETA mode and Opus-vs-Sonnet rules, user 12-12 16:35): say nothing about cost or time for normal work. Only when a task is expected to use 5%+ of the 5-hour limit (≈8.4 coins, 1 coin ≈ 0.59%) or take 5+ minutes, give `Estimate N coins (x% of 5-hour limit)` and/or `ETA ~N min (range a–b min)`, then `Continue? yes / no` as typed text and wait; range top over 10% of the 5-hour limit or 30+ min → add a plain warning. **BIG-TASK LIST (user 12-13 13:36):** when there are several tasks to offer and each is predicted at 5%+ of the 5-hour limit, list them numbered from cheapest (1.) to most expensive (last), each with its coin estimate, % of the 5-hour limit and ETA range, e.g. `1. CQ-10 viewer — 15 coins (9%), ~25 min (15–40)`. Rough sizes (Claude Logger data, 12-12): chat reply 0.5 coin · web search 1 · reading repo files 1.5 · page, doc or artifact 2 · 4+ tool steps 2.5 · 8+ tool steps 4 · animation or video 6; long chats +0.7 coin per 100k tokens of chat above 40k. Time: 8+ tool steps ~1.5 min (up to 4–5); builds, renders and pushes add more. Most error is the unknown step count, so give a range. No tool calls, no logging, no pushes for it (the Claude Logger browser add-on measures everything). Detail: `github.com/mickyy212/Claude-Logger` STAR-SOVEREIGN-REF.md, only if needed. Show a recording whenever an animation changes. BEFORE first in
-every comparison. Review artifacts show only items still needing approval.  Say when a new chat would save usage. Name yourself (worker role) once when you hand the user a step.
+- Ask the user before pushing anything to GitHub.
 
 ---
 
