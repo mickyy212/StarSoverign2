@@ -1,7 +1,7 @@
 # STAR SOVEREIGN II — CRITICAL QUESTIONS (canonical, persistent)
 ### Lives on the `handoff` branch. Started 2026-12-10 12:20 by Claude:Alex at the user's request ("some critical questions were definitely lost").
 
-### Last updated 2026-12-13 ~13:06 by **Claude: music-system worker (`musicsys-2026-12-13-1306`)** — CQ-40 answered (4 Edge of the Void), NEW CQ-41 (menu preview → Goofy?)
+### Last updated 2026-12-27 by **Claude (Opus 5.6)** — NEW URGENT CQ-43 (redo all animations); Détente replaced on `main`
 
 **This file is the only place open questions for the user are stored.** Chat, handoff zips and docs are copies, never the record.
 
@@ -11,6 +11,7 @@
 
 | id | question | asked | blocks | recommendation |
 |---|---|---|---|---|
+| **CQ-43 URGENT** | **Redo all animations with Opus 5.6.** *12-27 user: "make a note for the project that opus 5.6 is far superior for animation urgent question redo all animations".* **Done:** Détente (replaced on `main` 12-27 at the user's request, six shots, all three story versions; old vs new: https://claude.ai/artifact/7Q64htjMLNgVnqiwDXmjUA). **Not started:** Olive Branch (`olive`, still 360x200; see CQ-02 and CQ-23) · fleet battle ending (`fleet`) · Ysk under the tree (`ysk`) · Halvane 1, B and 2 (`halvane1`, `halvaneB`, `halvane2`) · Tav's goodbye (`tavbye`) · main menu Edge of the Void · main-game battle endings (`arena()`). **To answer:** which one is next, and does each need a before/after OK before it goes in? | 12-27 21:54 | all animation work | Olive Branch next: it is the only cutscene still at the old low resolution, and its redraw is already approved. One scene at a time, each shown side by side before it goes in |
 | CQ-06 | **Nightfall staged build owner: Goofy, Alex, or drop it?** *12-13 13:08: owner part moot (CQ-42, no ownership) → now 1 build it (Claude) · 2 drop 4.4.* DOCKET 4.4 = Nightfall multiplayer games moving through stages ("eras") up to Types 4/5. *12-12: user "I don't remember even requesting this" — explained (it came from the 12-10 docket split, not from a user ask); options 1 Goofy · 2 Alex · 3 drop 4.4; no answer yet.* | 12-10 12:00 | Phase 4.4 | One owner only, or drop |
 | CQ-10 | **Ending viewer: rebuild with the bug-1 fix and show the endings.** *12-12 user: "Fix with recommended, show me new."* `ending-viewer.html` is in no surviving bundle, so this is a rebuild (fix = re-run setup() and replay to the seek time instead of scrubbing absolute time). Estimate given 12-12: 15 coins, ~25 min (15–40). Also unresolved: halvaneB fully black frame at t=3.6 s — intended? | 12-10 12:06 | build #4 (CQ-33) | Rebuild as a private artifact, show, then ask |
 | CQ-13 | **Fleet DLC result banner "Fire Over the Hegemony" looks AI-made.** *12-12 user: "It looks AI. Recall AI agent test to remove AI look."* Needs: (a) confirm "AI agent test" = the 3-blind-judge 8+ art bar (DOCKET 4.3 / CDICB) — asked 12-12, not answered; (b) redraw + before/after. Banner text lives in index.html ~line 4187 (Goofy holds the claim → preview only). Estimate: 18 coins, ~30 min (20–45). | 11-2x (memory) | build #3 (CQ-33), DLC art | Run the 3-judge test on today's banner first, then redraw |
