@@ -15,6 +15,8 @@ This folder is for any future Claude session that works on Star Sovereign II art
 
 - Ask the user before pushing anything to GitHub.
 
+**User note, 2026-12-27: Opus 5.6 is far superior for animation. Use it for animation work.** This is the user's verdict after seeing the Détente ending redone (old and new side by side: https://claude.ai/artifact/7Q64htjMLNgVnqiwDXmjUA). That scene is the reference for quality: the `DETENTE-V4` block in `index.html`. Redoing the other animations is the urgent open question CQ-43 in `CRITICAL_QUESTIONS.md` on the `handoff` branch.
+
 ---
 
 ## 2. How the game is built (checked 2026-12-09 at commit `38a5564`)
